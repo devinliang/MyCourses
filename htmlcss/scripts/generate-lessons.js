@@ -86,19 +86,30 @@ ${lessons.join("\n")}
 		.join("\n");
 }
 
-function renderDirectory(lessons) {
-	return lessons
-		.map(
-			(lesson) => `<li>
-	<a class="directory-card" href="${escapeHtml(lesson.file)}">
-		<span class="directory-number" aria-hidden="true">${escapeHtml(lesson.number)}</span>
-		<div>
-			<h3>${escapeHtml(lesson.title)}</h3>
-			<p>${escapeHtml(lesson.description)}</p>
-		</div>
-	</a>
-</li>`,
-		)
+function renderDirectory(parts) {
+	return parts
+			.map((part) => {
+				const lessons = part.lessons
+					.map(
+						(lesson) => `\t\t<li>
+\t\t\t<a class="directory-card" href="${escapeHtml(lesson.file)}">
+\t\t\t\t<span class="directory-number" aria-hidden="true">${escapeHtml(lesson.number)}</span>
+\t\t\t\t<div>
+\t\t\t\t\t<h3>${escapeHtml(lesson.title)}</h3>
+\t\t\t\t\t<p>${escapeHtml(lesson.description)}</p>
+\t\t\t\t</div>
+\t\t\t</a>
+\t\t</li>`,
+					)
+					.join("\n");
+
+				return `<section aria-labelledby="directory-${escapeHtml(part.id)}-title">
+	<h2 id="directory-${escapeHtml(part.id)}-title">${escapeHtml(part.title)}</h2>
+	<ol class="directory-grid">
+${lessons}
+	</ol>
+</section>`;
+			})
 		.join("\n");
 }
 
@@ -192,7 +203,7 @@ function readLessons() {
 
 function main() {
 	const parts = readLessons();
-	const htmlPart = parts.find((part) => part.id === "html");
+	const lessonCount = parts.reduce((total, part) => total + part.lessons.length, 0);
 	const updates = [];
 	const indexPath = path.join(projectRoot, "index.html");
 
@@ -201,7 +212,13 @@ function main() {
 	}
 
 	let indexHtml = fs.readFileSync(indexPath, "utf8");
-	indexHtml = replaceGeneratedSection(indexHtml, "DIRECTORY", renderDirectory(htmlPart.lessons), indexPath);
+	indexHtml = replaceGeneratedSection(
+		indexHtml,
+		"LESSON_COUNT",
+		`共 ${lessonCount} 個教材單元`,
+		indexPath,
+	);
+	indexHtml = replaceGeneratedSection(indexHtml, "DIRECTORY", renderDirectory(parts), indexPath);
 	updates.push([indexPath, indexHtml]);
 
 	for (const part of parts) {
@@ -226,7 +243,6 @@ function main() {
 		}
 	}
 
-	const lessonCount = parts.reduce((total, part) => total + part.lessons.length, 0);
 	console.log(
 		`Generated directory and navigation for ${lessonCount} lessons across ${parts.length} parts (${updatedCount} files updated).`,
 	);
