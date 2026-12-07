@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 偽類與偽元素｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+					stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">CSS 基礎</span>
+				<span class="text-sm font-semibold text-slate-500">單元 05</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 偽類與偽元素</h1>
+			<p class="text-lg md:text-xl">偽類與偽元素能讓選擇器依元素狀態、位置或特定內容部分套用樣式。掌握兩者的差異，就能用更精簡的 CSS 處理互動狀態與細部排版。</p>
+
+			<section aria-labelledby="pseudo-introduction">
+				<h2 id="pseudo-introduction">偽類和偽元素有什麼不同？</h2>
+				<div class="grid gap-3 md:grid-cols-2">
+					<div class="min-w-0 rounded-xl border border-blue-100 bg-blue-50/70 p-5">
+						<h3 class="mb-2 mt-0 text-lg font-bold text-blue-900">偽類（pseudo-class）</h3>
+						<p class="m-0">選取符合特定狀態或條件的既有元素，例如連結被指標指向、表單欄位取得焦點，或元素位於父元素中的特定位置。</p>
+					</div>
+					<div class="min-w-0 rounded-xl border border-cyan-100 bg-cyan-50/70 p-5">
+						<h3 class="mb-2 mt-0 text-lg font-bold text-cyan-900">偽元素（pseudo-element）</h3>
+						<p class="m-0">選取既有元素的特定部分，或建立由 CSS 呈現的虛擬內容，例如段落首行、清單標記或元素前後的裝飾。</p>
+					</div>
+				</div>
+				<p>偽類以單冒號 <code>:</code> 開頭；偽元素以雙冒號 <code>::</code> 開頭。部分早期偽元素仍支援單冒號寫法，但新程式建議使用雙冒號，以清楚區分兩者。</p>
+				<pre data-enlighter-language="css"><code>/* 偽類：選取滑鼠指標位於其上的連結 */
+a:hover {
+  color: #3156c7;
+}
+
+/* 偽元素：選取段落的首行 */
+p::first-line {
+  font-weight: 700;
+}</code></pre>
+			</section>
+
+			<section aria-labelledby="pseudo-classes">
+				<h2 id="pseudo-classes">偽類（pseudo-class）</h2>
+				<p>偽類不需要在 HTML 中額外加上類別名稱，而是依瀏覽器當下偵測到的狀態或元素在文件中的條件進行比對。</p>
+
+				<h3 id="link-state-pseudo-classes">連結與互動狀態</h3>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">偽類</th>
+								<th scope="col">例子</th>
+								<th scope="col">說明</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>:link</code></th>
+								<td><code>a:link</code></td>
+								<td>尚未造訪的連結。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:visited</code></th>
+								<td><code>a:visited</code></td>
+								<td>已造訪的連結；為保護瀏覽隱私，可設定的樣式屬性受到限制。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:hover</code></th>
+								<td><code>a:hover</code></td>
+								<td>指標目前位於元素上方；觸控裝置不一定有對應的懸停狀態。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:active</code></th>
+								<td><code>a:active</code></td>
+								<td>元素正在被使用者啟用，例如按住滑鼠按鍵期間，不是點擊完成後的持續狀態。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:focus</code></th>
+								<td><code>input:focus</code></td>
+								<td>元素目前具有焦點；不限於鍵盤操作取得焦點。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:focus-visible</code></th>
+								<td><code>button:focus-visible</code></td>
+								<td>瀏覽器判斷應顯示焦點提示時比對，常用於鍵盤操作的焦點樣式。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:target</code></th>
+								<td><code>#news:target</code></td>
+								<td>網址片段（井字號後的內容）指向其 <code>id</code> 時符合的元素。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="break-words">若同一連結要設定不同互動狀態，且選擇器的特異性相同，可依 <code>:link</code>、<code>:visited</code>、<code>:hover</code>、<code>:active</code> 的順序撰寫，避免後面的規則意外覆蓋前面的樣式。</p>
+
+				<h3 id="form-state-pseudo-classes">表單與使用者介面狀態</h3>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">偽類</th>
+								<th scope="col">例子</th>
+								<th scope="col">說明</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>:checked</code></th>
+								<td><code>input:checked</code></td>
+								<td>已勾選的核取方塊或選項按鈕。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:enabled</code> / <code>:disabled</code></th>
+								<td><code>input:disabled</code></td>
+								<td>分別選取可操作或目前停用的表單控制項。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:valid</code> / <code>:invalid</code></th>
+								<td><code>input:invalid</code></td>
+								<td>依表單控制項是否符合 HTML 欄位驗證條件比對。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:required</code> / <code>:optional</code></th>
+								<td><code>input:required</code></td>
+								<td>分別選取必填欄位與非必填欄位。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:in-range</code> / <code>:out-of-range</code></th>
+								<td><code>input:out-of-range</code></td>
+								<td>依支援範圍限制的欄位值是否落在 <code>min</code> 與 <code>max</code> 範圍內比對。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:read-only</code> / <code>:read-write</code></th>
+								<td><code>input:read-only</code></td>
+								<td>分別選取唯讀或可由使用者編輯的欄位。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>input:focus-visible {
+  outline: 3px solid #3156c7;
+  outline-offset: 2px;
+}
+
+input:invalid {
+  border-color: #dc2626;
+}</code></pre>
+
+				<h3 id="structural-pseudo-classes">結構與條件偽類</h3>
+				<p>結構偽類依元素在父元素中的位置比對；<code>:nth-child()</code> 從所有元素子節點計數，<code>:nth-of-type()</code> 則只計算相同標籤類型。詳細說明與 <code>:root</code>、<code>:target</code> 的範例，請參考<a href="u02-selector.html#structural-pseudo-classes">第 04 單元「CSS 選擇器進階」</a>。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">偽類</th>
+								<th scope="col">例子</th>
+								<th scope="col">說明</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>:first-child</code> / <code>:last-child</code></th>
+								<td><code>p:first-child</code></td>
+								<td>選取父元素中的第一個或最後一個元素子節點；搭配 <code>p</code> 時，該位置的子節點也必須是段落。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:first-of-type</code> / <code>:last-of-type</code></th>
+								<td><code>p:last-of-type</code></td>
+								<td>選取父元素中同標籤類型的第一個或最後一個元素。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:nth-child(An+B)</code> / <code>:nth-last-child(An+B)</code></th>
+								<td><code>li:nth-child(even)</code></td>
+								<td>由前往後或由後往前，依所有元素子節點的位置計數。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:nth-of-type(An+B)</code> / <code>:nth-last-of-type(An+B)</code></th>
+								<td><code>p:nth-of-type(2)</code></td>
+								<td>由前往後或由後往前，只依相同標籤類型的兄弟元素計數。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:only-child</code> / <code>:only-of-type</code></th>
+								<td><code>p:only-of-type</code></td>
+								<td>分別選取父元素中唯一的子元素，或唯一的該標籤類型元素。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:empty</code></th>
+								<td><code>div:empty</code></td>
+								<td>沒有元素或文字子節點的元素；空白文字也算文字，註解則不影響是否為空。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:not(selector)</code></th>
+								<td><code>p:not(.notice)</code></td>
+								<td>選取不符合括號內選擇器的元素。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:lang(language)</code></th>
+								<td><code>:lang(en)</code></td>
+								<td>依語言標籤規則比對；例如 <code>en-US</code> 也符合 <code>:lang(en)</code>。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>:root</code></th>
+								<td><code>:root</code></td>
+								<td>選取文件的根元素；在 HTML 文件中即 <code>&lt;html&gt;</code>。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section aria-labelledby="pseudo-elements">
+				<h2 id="pseudo-elements">偽元素（pseudo-element）</h2>
+				<p>偽元素用來設定元素的特定部分，或建立由 CSS 呈現的前置、後置內容。偽元素不會成為 HTML 原始碼中的真實節點。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">偽元素</th>
+								<th scope="col">例子</th>
+								<th scope="col">說明</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>::before</code></th>
+								<td><code>.note::before</code></td>
+								<td>在元素內容之前建立虛擬內容；必須設定 <code>content</code> 才會產生。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>::after</code></th>
+								<td><code>.note::after</code></td>
+								<td>在元素內容之後建立虛擬內容；必須設定 <code>content</code> 才會產生。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>::first-letter</code></th>
+								<td><code>p::first-letter</code></td>
+								<td>選取段落排版後的首字母或首字元。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>::first-line</code></th>
+								<td><code>p::first-line</code></td>
+								<td>選取段落目前排版的第一行；視窗或元素寬度改變時，第一行內容也可能改變。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>::marker</code></th>
+								<td><code>li::marker</code></td>
+								<td>選取清單項目前的項目符號或編號。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>::selection</code></th>
+								<td><code>p::selection</code></td>
+								<td>選取使用者反白選取的文字部分。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>.note::before {
+  content: "提示：";
+  font-weight: 700;
+  color: #3156c7;
+}
+
+p::first-letter {
+  font-size: 1.5em;
+}</code></pre>
+				<p class="rounded-xl border-l-4 border-amber-400 bg-amber-50 p-4">提醒：<code>::before</code> 與 <code>::after</code> 適合用於裝飾，不要把理解內容所必需的文字只放在 CSS 的 <code>content</code> 中。</p>
+			</section>
+
+			<section aria-labelledby="pseudo-references">
+				<h2 id="pseudo-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/Pseudo-classes">MDN：偽類</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/Pseudo-elements">MDN：偽元素</a></li>
+					<li><a href="u02-syntax.html#pseudo-selectors">第 03 單元：CSS 語法與選擇器</a></li>
+					<li><a href="u02-selector.html#structural-pseudo-classes">第 04 單元：CSS 選擇器進階</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

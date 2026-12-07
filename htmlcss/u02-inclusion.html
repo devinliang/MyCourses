@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 引用方式｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+					stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main"
+			class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">CSS 基礎</span>
+				<span class="text-sm font-semibold text-slate-500">單元 02</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 引用方式</h1>
+			<p class="text-lg md:text-xl">認識如何在 HTML 中加入 CSS：直接設定單一元素、在頁面內撰寫樣式，或連結共用的外部樣式表。最後再看多條規則同時作用時，瀏覽器如何決定結果。</p>
+
+			<section aria-labelledby="css-rule">
+				<h2 id="css-rule">先看懂一條 CSS 規則</h2>
+				<p>CSS 規則由「選擇器」和「宣告區塊」組成。宣告用屬性和值描述外觀，屬性和值以冒號分隔，多個宣告以分號分隔；最後一個分號雖可省略，通常仍建議保留。</p>
+				<pre data-enlighter-language="css"><code>p {
+  color: red;
+  font-size: 1.125rem;
+}</code></pre>
+				<ul>
+					<li><code>p</code> 是選擇器，指定要套用規則的段落元素。</li>
+					<li><code>color</code>、<code>font-size</code> 是屬性；<code>red</code>、<code>1.125rem</code> 是對應的值。</li>
+					<li>大括號 <code>{ }</code> 包住宣告區塊；每個宣告以分號結尾。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="ways-to-add-css">
+				<h2 id="ways-to-add-css">三種套用 CSS 的方式</h2>
+				<div class="grid gap-4 md:grid-cols-3">
+					<div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
+						<h3 class="mb-2 mt-0 text-lg font-bold text-blue-900">行內樣式</h3>
+						<p class="m-0">寫在 HTML 元素的 <code>style</code> 屬性中，只設定該元素。</p>
+					</div>
+					<div class="rounded-2xl border border-cyan-100 bg-cyan-50/70 p-5">
+						<h3 class="mb-2 mt-0 text-lg font-bold text-cyan-900">內部樣式表</h3>
+						<p class="m-0">在 HTML 文件的 <code>&lt;head&gt;</code> 中用 <code>&lt;style&gt;</code> 撰寫規則。</p>
+					</div>
+					<div class="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
+						<h3 class="mb-2 mt-0 text-lg font-bold text-blue-900">外部樣式表</h3>
+						<p class="m-0">將規則放在獨立的 <code>.css</code> 檔案，再用 <code>&lt;link&gt;</code> 連結。</p>
+					</div>
+				</div>
+				<p class="mt-5 rounded-xl border-l-4 border-cyan-400 bg-cyan-50 px-5 py-4">一般而言，共用或較大型的網站樣式適合放在外部樣式表；單頁專用規則可放在內部樣式表。行內樣式較適合少數特殊情況，不宜用來管理整站設計。</p>
+			</section>
+
+			<section aria-labelledby="inline-styles">
+				<h2 id="inline-styles">行內樣式（Inline styles）</h2>
+				<p>行內樣式寫在元素的 <code>style</code> 屬性中。屬性值是一組以分號分隔的 CSS 宣告，直接設定該元素；若設定的是可繼承屬性（例如文字顏色），子元素也可能繼承呈現該值。</p>
+				<pre data-enlighter-language="html"><code>&lt;h1 style="color: blue;"&gt;This is a heading&lt;/h1&gt;
+&lt;p style="color: red; font-size: 20px;"&gt;這是一段紅色、20px 的文字。&lt;/p&gt;</code></pre>
+				<div class="my-5 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+					<p class="m-0" style="color: blue;">This is a heading</p>
+					<p class="m-0" style="color: red; font-size: 20px;">這是一段紅色、20px 的文字。</p>
+				</div>
+				<ul>
+					<li><strong>適用情境：</strong>只需調整少數特定元素，或由程式動態設定單一元素樣式時。</li>
+					<li><strong>限制：</strong>樣式與 HTML 混在一起，重複套用不方便，日後也較難集中維護。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="internal-styles">
+				<h2 id="internal-styles">內部樣式表（Internal stylesheet）</h2>
+				<p>將 CSS 規則寫在 HTML 文件 <code>&lt;head&gt;</code> 中的 <code>&lt;style&gt;</code> 元素內。規則會套用到該頁面中符合選擇器的元素，不會自動套用到其他 HTML 文件。</p>
+				<pre data-enlighter-language="html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-Hant"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;內部樣式表範例&lt;/title&gt;
+    &lt;style&gt;
+      body {
+        background-color: #f8fafc;
+      }
+      h1 {
+        color: #1e3a8a;
+      }
+      p {
+        color: #b91c1c;
+        font-size: 1.125rem;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;標題文字&lt;/h1&gt;
+    &lt;p&gt;這是一段文字。&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+				<p>內部樣式表方便快速設定單一頁面的外觀，也不必另外維護 CSS 檔案；若多個頁面要共用同一組規則，重複貼上會增加維護成本，通常改用外部樣式表較合適。</p>
+			</section>
+
+			<section aria-labelledby="external-styles">
+				<h2 id="external-styles">外部樣式表（External stylesheet）</h2>
+				<p>外部樣式表是獨立的純文字檔案，副檔名通常為 <code>.css</code>。HTML 文件在 <code>&lt;head&gt;</code> 中使用 <code>&lt;link&gt;</code> 引用它。</p>
+				<div class="grid gap-4">
+					<div>
+						<p class="font-bold text-slate-800">mystyle.css</p>
+						<pre data-enlighter-language="css"><code>body {
+  background-color: cornsilk;
+}
+
+h2 {
+  color: #b91c1c;
+  font-size: 2rem;
+}
+
+p {
+  color: #166534;
+  font-size: 1.125rem;
+}</code></pre>
+					</div>
+					<div>
+						<p class="font-bold text-slate-800">HTML 文件</p>
+						<pre data-enlighter-language="html"><code>&lt;head&gt;
+  &lt;link rel="stylesheet" href="mystyle.css"&gt;
+&lt;/head&gt;</code></pre>
+					</div>
+				</div>
+				<ul>
+					<li><code>rel="stylesheet"</code> 表示連結的資源是樣式表。</li>
+					<li><code>href</code> 指定 CSS 檔案的位置；相對路徑會以 HTML 文件的位置為基準。</li>
+					<li>在 HTML 中，<code>type="text/css"</code> 通常可省略，<code>&lt;link&gt;</code> 也不需要寫成自我閉合標籤。</li>
+				</ul>
+				<p>外部樣式表便於多個頁面共用，也方便集中維護。瀏覽器可能快取已載入的 CSS；是否重新下載會依快取設定與資源更新狀況而定。</p>
+			</section>
+
+			<section aria-labelledby="cdn-styles">
+				<h2 id="cdn-styles">透過 CDN 載入樣式表</h2>
+				<p>CDN（Content Delivery Network，內容傳遞網路）是由多個分散節點提供內容的網路服務，通常會嘗試從較接近使用者的節點傳送檔案。若 CSS 檔案由 CDN 提供，可以用外部樣式表的方式連結；但「連到外部網址」本身不代表該主機一定是 CDN，也不保證每種情況都會更快。</p>
+				<pre data-enlighter-language="html"><code>&lt;link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"&gt;</code></pre>
+				<p>這個範例透過 jsDelivr 載入 Bootstrap 樣式表。使用第三方資源時，應確認來源、版本與可用性；若依賴特定版本，應明確指定版本號。</p>
+			</section>
+
+			<section aria-labelledby="cascade">
+				<h2 id="cascade">CSS 層疊與規則優先順序</h2>
+				<p>行內、內部與外部是 CSS 放置位置的不同方式，不能簡化成「行內永遠最高、內部一定高於外部」。當多條規則設定同一元素的同一屬性時，瀏覽器會先排除不適用的規則，再依來源與重要性、層疊層、選擇器優先度等條件比較；在其他條件相同時，較後出現的宣告通常生效。以下先介紹一般網頁樣式的常見情況；<code>@scope</code>、動畫與轉場等進階層疊規則暫不展開。</p>
+				<div class="grid gap-3 md:grid-cols-2">
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+						<h3 class="mb-2 mt-0 text-lg font-bold text-slate-800">先比較選擇器優先度</h3>
+						<p class="m-0">在來源、重要性與層疊層相同時，ID 選擇器通常高於 class／屬性／偽類選擇器，而它們通常高於元素選擇器。若優先度相同，才由較後出現的宣告決定。一般作者樣式中，行內普通宣告通常高於樣式表中的普通宣告；但來源、重要性、動畫或轉場等仍可能改變結果。外部和內部樣式表不會只因放置位置不同就有固定高低。</p>
+					</div>
+					<div class="rounded-xl border border-amber-200 bg-amber-50 p-5">
+						<h3 class="mb-2 mt-0 text-lg font-bold text-amber-900">謹慎使用 !important</h3>
+						<p class="m-0"><code>!important</code> 會提高宣告在層疊中的重要性，但不是「永遠無法覆蓋」；重要宣告仍要比較來源、層疊層與優先度，而且重要宣告的層疊層順序會反轉。</p>
+					</div>
+				</div>
+				<pre data-enlighter-language="css"><code>p {
+  color: blue;
+}
+
+p {
+  color: green; /* 同條件下，較後面的宣告生效 */
+}</code></pre>
+				<p>選擇器優先度可能比原始碼順序更早決定結果：以下段落符合兩條規則，即使元素選擇器 <code>p</code> 寫在後面，class 選擇器 <code>.notice</code> 的優先度仍較高。</p>
+				<pre data-enlighter-language="css"><code>.notice {
+  color: green;
+}
+
+p {
+  color: blue;
+}</code></pre>
+				<p>實務上優先使用清楚的選擇器與一致的樣式表結構，避免依賴大量行內樣式或 <code>!important</code>。</p>
+			</section>
+
+			<section aria-labelledby="css-comments">
+				<h2 id="css-comments">CSS 註解</h2>
+				<p>CSS 註解以 <code>/*</code> 開始、以 <code>*/</code> 結束，可用於補充說明。瀏覽器解析時會忽略註解，因此註解不會套用樣式；CSS 註解不能巢狀，也不能用 JavaScript 的 <code>//</code> 寫法。</p>
+				<pre data-enlighter-language="css"><code>p {
+  color: red;
+  /* 將段落文字置中 */
+  text-align: center;
+}
+
+/*
+  這是多行註解，
+  可用來說明一組樣式。
+*/</code></pre>
+			</section>
+
+			<section aria-labelledby="inclusion-references">
+				<h2 id="inclusion-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Cascade">MDN：CSS cascade</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link">MDN：&lt;link&gt; 元素</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/style">MDN：style 全域屬性</a></li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="inclusion-quiz">
+				<h2 id="inclusion-quiz">課後測驗</h2>
+				<form id="quiz-form" data-quiz-key="inclusion">
+					<div id="quiz-container">
+						<fieldset aria-labelledby="inclusion-question-1">
+							<p class="question-title" id="inclusion-question-1">1. 要在多個 HTML 頁面共用同一份 CSS，通常最適合使用哪種方式？</p>
+							<label><input type="radio" name="q1" value="a" required> 每個元素都加入行內樣式</label>
+							<label><input type="radio" name="q1" value="b"> 使用外部樣式表，再由各頁面連結</label>
+							<label><input type="radio" name="q1" value="c"> 把 CSS 寫在每個頁面的標題文字中</label>
+							<label><input type="radio" name="q1" value="d"> 將相同的內部樣式表複製到每個頁面</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-2">
+							<p class="question-title" id="inclusion-question-2">2. 內部樣式表通常寫在哪裡？</p>
+							<label><input type="radio" name="q2" value="a" required> HTML 的 &lt;head&gt; 中，以 &lt;style&gt; 包住 CSS 規則</label>
+							<label><input type="radio" name="q2" value="b"> 每個段落的結束標籤之後</label>
+							<label><input type="radio" name="q2" value="c"> 只能寫在外部伺服器</label>
+							<label><input type="radio" name="q2" value="d"> 放在 HTML 文件的 &lt;title&gt; 元素內</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-3">
+							<p class="question-title" id="inclusion-question-3">3. 下列哪個是正確的 CSS 註解寫法？</p>
+							<label><input type="radio" name="q3" value="a" required> &lt;!-- 註解 --&gt;</label>
+							<label><input type="radio" name="q3" value="b"> // 註解</label>
+							<label><input type="radio" name="q3" value="c"> /* 註解 */</label>
+							<label><input type="radio" name="q3" value="d"> # 註解</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-4">
+							<p class="question-title" id="inclusion-question-4">4. 在未使用 <code>@scope</code> 的一般情況下，當來源、重要性、層疊層及選擇器優先度相同時，通常哪一條宣告生效？</p>
+							<label><input type="radio" name="q4" value="a" required> 原始碼中較後出現的宣告</label>
+							<label><input type="radio" name="q4" value="b"> 一定是外部樣式表中的宣告</label>
+							<label><input type="radio" name="q4" value="c"> 一定是內部樣式表中的宣告</label>
+							<label><input type="radio" name="q4" value="d"> 原始碼中較先出現的宣告</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-5">
+							<p class="question-title" id="inclusion-question-5">5. 關於 <code>!important</code>，哪一項正確？</p>
+							<label><input type="radio" name="q5" value="a" required> 加上後就不可能被任何宣告覆蓋</label>
+							<label><input type="radio" name="q5" value="b"> 會提高宣告的重要性，但仍須依 CSS 層疊規則比較</label>
+							<label><input type="radio" name="q5" value="c"> 只能用在 HTML 的 style 屬性中</label>
+							<label><input type="radio" name="q5" value="d"> 只用來提高選擇器的 specificity</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-6">
+							<p class="question-title" id="inclusion-question-6">6. 未使用 <code>@scope</code> 時，元素同時符合 <code>.notice</code> 和較後出現的 <code>p</code> 規則，且其他層疊條件相同時，哪個選擇器的優先度較高？</p>
+							<label><input type="radio" name="q6" value="a" required> .notice</label>
+							<label><input type="radio" name="q6" value="b"> p</label>
+							<label><input type="radio" name="q6" value="c"> 一定是較後出現的 p</label>
+							<label><input type="radio" name="q6" value="d"> 兩個選擇器優先度一定相同</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-7">
+							<p class="question-title" id="inclusion-question-7">7. 若父元素以行內樣式設定 <code>color: blue</code>，且子元素沒有自己的文字顏色設定，通常會如何呈現？</p>
+							<label><input type="radio" name="q7" value="a" required> 子元素可能繼承父元素的藍色文字</label>
+							<label><input type="radio" name="q7" value="b"> 子元素一定變成紅色</label>
+							<label><input type="radio" name="q7" value="c"> 行內樣式只能設定背景，不能設定文字顏色</label>
+							<label><input type="radio" name="q7" value="d"> 父元素的樣式永遠不會影響子元素</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-8">
+							<p class="question-title" id="inclusion-question-8">8. 在 CSS 規則 <code>p { color: red; }</code> 中，<code>red</code> 是什麼？</p>
+							<label><input type="radio" name="q8" value="a" required> color 屬性的值</label>
+							<label><input type="radio" name="q8" value="b"> 選擇器</label>
+							<label><input type="radio" name="q8" value="c"> CSS 註解</label>
+							<label><input type="radio" name="q8" value="d"> CSS 屬性的名稱</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-9">
+							<p class="question-title" id="inclusion-question-9">9. 在 <code>&lt;link rel="stylesheet" href="mystyle.css"&gt;</code> 中，<code>href</code> 的用途是什麼？</p>
+							<label><input type="radio" name="q9" value="a" required> 指定 CSS 宣告的重要性</label>
+							<label><input type="radio" name="q9" value="b"> 說明目前 HTML 的語言</label>
+							<label><input type="radio" name="q9" value="c"> 指定要連結的 CSS 檔案位置</label>
+							<label><input type="radio" name="q9" value="d"> 指定連結資源與文件的關係</label>
+						</fieldset>
+						<fieldset aria-labelledby="inclusion-question-10">
+							<p class="question-title" id="inclusion-question-10">10. 關於 CDN 與外部樣式表，哪一項正確？</p>
+							<label><input type="radio" name="q10" value="a" required> CDN 使用分散節點傳送內容；外部網址不一定就是 CDN</label>
+							<label><input type="radio" name="q10" value="b"> 只要 CSS 放在外部主機，就一定使用 CDN</label>
+							<label><input type="radio" name="q10" value="c"> CDN 樣式表一定會覆蓋本機 CSS</label>
+							<label><input type="radio" name="q10" value="d"> CDN 一定能讓所有使用者更快取得檔案</label>
+						</fieldset>
+					</div>
+					<button class="mr-2 rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+						id="submit-button" type="submit">提交測驗</button>
+					<button class="rounded-lg bg-slate-200 px-5 py-2.5 font-semibold text-slate-800 transition hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
+						id="reset-button" type="reset">重新作答</button>
+				</form>
+				<div id="results-container" class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4" hidden>
+					<p id="results" class="m-0 font-semibold text-slate-800" role="status" aria-live="polite"></p>
+				</div>
+			</section>
+
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/quiz.js"></script>
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

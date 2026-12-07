@@ -57,11 +57,31 @@ function replaceGeneratedSection(html, section, generated, filePath) {
 	);
 }
 
-function renderSidebar(lessons, currentFile) {
-	return lessons
-		.map((lesson) => {
-			const current = lesson.file === currentFile ? ' aria-current="page"' : "";
-			return `<li><a href="${escapeHtml(lesson.file)}"${current}><span class="lesson-sidebar-number" aria-hidden="true">${escapeHtml(lesson.number)}</span>${escapeHtml(lesson.title)}</a></li>`;
+function renderSidebar(parts, currentFile) {
+	return parts
+		.map((part, partIndex) => {
+			const sectionClass = partIndex === 0 ? "" : ' class="mt-4 border-t border-slate-200 pt-3"';
+			const headingColor = part.id === "css" ? "text-blue-800" : "text-slate-500";
+			const lessons = part.lessons
+				.map((lesson) => {
+					const current = lesson.file === currentFile ? ' aria-current="page"' : "";
+					return `<li><a href="${escapeHtml(lesson.file)}"${current}><span class="lesson-sidebar-number" aria-hidden="true">${escapeHtml(lesson.number)}</span>${escapeHtml(lesson.title)}</a></li>`;
+				})
+				.map((link) => `\t\t${link}`);
+
+			return `<section${sectionClass} aria-labelledby="lesson-part-${escapeHtml(part.id)}-title">
+	<h3 id="lesson-part-${escapeHtml(part.id)}-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide ${headingColor}">
+		<button class="lesson-part-toggle" type="button" data-part="${escapeHtml(part.id)}" aria-expanded="true" aria-controls="lesson-part-${escapeHtml(part.id)}-lessons">
+			${escapeHtml(part.title)}
+			<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<path d="m6 9 6 6 6-6"></path>
+			</svg>
+		</button>
+	</h3>
+	<ol id="lesson-part-${escapeHtml(part.id)}-lessons">
+${lessons.join("\n")}
+	</ol>
+</section>`;
 		})
 		.join("\n");
 }
@@ -91,58 +111,88 @@ function readLessons() {
 		fail(`Could not read lessons.json: ${error.message}`);
 	}
 
-	if (!manifest || !Array.isArray(manifest.lessons) || manifest.lessons.length === 0) {
-		fail("lessons.json must contain a non-empty lessons array.");
+	if (!manifest || !Array.isArray(manifest.parts) || manifest.parts.length === 0) {
+		fail("lessons.json must contain a non-empty parts array.");
 	}
 
-	const numbers = new Set();
+	const partIds = new Set();
 	const files = new Set();
 
-	for (const [index, lesson] of manifest.lessons.entries()) {
-		const entry = `lessons[${index}]`;
+	for (const [partIndex, part] of manifest.parts.entries()) {
+		const partEntry = `parts[${partIndex}]`;
 
-		if (!lesson || typeof lesson !== "object") {
-			fail(`${entry} must be an object.`);
+		if (!part || typeof part !== "object") {
+			fail(`${partEntry} must be an object.`);
+		}
+		if (typeof part.id !== "string" || !/^[a-z][a-z0-9-]*$/.test(part.id)) {
+			fail(`${partEntry}.id must be a lowercase identifier.`);
+		}
+		if (typeof part.title !== "string" || part.title.trim() === "") {
+			fail(`${partEntry}.title must be a non-empty string.`);
+		}
+		if (!Array.isArray(part.lessons) || part.lessons.length === 0) {
+			fail(`${partEntry}.lessons must be a non-empty array.`);
 		}
 
-		for (const key of ["number", "title", "file", "description"]) {
-			if (typeof lesson[key] !== "string" || lesson[key].trim() === "") {
-				fail(`${entry}.${key} must be a non-empty string.`);
+		if (partIds.has(part.id)) {
+			fail(`Duplicate part id: ${part.id}`);
+		}
+		partIds.add(part.id);
+
+		const numbers = new Set();
+		for (const [lessonIndex, lesson] of part.lessons.entries()) {
+			const entry = `${partEntry}.lessons[${lessonIndex}]`;
+
+			if (!lesson || typeof lesson !== "object") {
+				fail(`${entry} must be an object.`);
 			}
-		}
 
-		if (!/^\d{2}$/.test(lesson.number)) {
-			fail(`${entry}.number must contain exactly two digits.`);
-		}
+			for (const key of ["number", "title", "file", "description"]) {
+				if (typeof lesson[key] !== "string" || lesson[key].trim() === "") {
+					fail(`${entry}.${key} must be a non-empty string.`);
+				}
+			}
 
-		if (
-			lesson.file === "index.html" ||
-			path.basename(lesson.file) !== lesson.file ||
-			!lesson.file.endsWith(".html")
-		) {
-			fail(`${entry}.file must be an HTML filename in the project root.`);
-		}
+			if (!/^\d{2}$/.test(lesson.number)) {
+				fail(`${entry}.number must contain exactly two digits.`);
+			}
 
-		if (numbers.has(lesson.number)) {
-			fail(`Duplicate lesson number: ${lesson.number}`);
-		}
-		if (files.has(lesson.file)) {
-			fail(`Duplicate lesson file: ${lesson.file}`);
-		}
+			if (
+				lesson.file === "index.html" ||
+				path.basename(lesson.file) !== lesson.file ||
+				!lesson.file.endsWith(".html")
+			) {
+				fail(`${entry}.file must be an HTML filename in the project root.`);
+			}
 
-		numbers.add(lesson.number);
-		files.add(lesson.file);
+			if (numbers.has(lesson.number)) {
+				fail(`Duplicate lesson number in ${part.id}: ${lesson.number}`);
+			}
+			if (files.has(lesson.file)) {
+				fail(`Duplicate lesson file: ${lesson.file}`);
+			}
 
-		if (!fs.existsSync(path.join(projectRoot, lesson.file))) {
-			fail(`Lesson page does not exist: ${lesson.file}`);
+			numbers.add(lesson.number);
+			files.add(lesson.file);
+
+			if (!fs.existsSync(path.join(projectRoot, lesson.file))) {
+				fail(`Lesson page does not exist: ${lesson.file}`);
+			}
 		}
 	}
 
-	return manifest.lessons;
+	for (const requiredPart of ["html", "css"]) {
+		if (!partIds.has(requiredPart)) {
+			fail(`lessons.json must include the ${requiredPart} part.`);
+		}
+	}
+
+	return manifest.parts;
 }
 
 function main() {
-	const lessons = readLessons();
+	const parts = readLessons();
+	const htmlPart = parts.find((part) => part.id === "html");
 	const updates = [];
 	const indexPath = path.join(projectRoot, "index.html");
 
@@ -151,19 +201,21 @@ function main() {
 	}
 
 	let indexHtml = fs.readFileSync(indexPath, "utf8");
-	indexHtml = replaceGeneratedSection(indexHtml, "DIRECTORY", renderDirectory(lessons), indexPath);
+	indexHtml = replaceGeneratedSection(indexHtml, "DIRECTORY", renderDirectory(htmlPart.lessons), indexPath);
 	updates.push([indexPath, indexHtml]);
 
-	for (const lesson of lessons) {
-		const pagePath = path.join(projectRoot, lesson.file);
-		let pageHtml = fs.readFileSync(pagePath, "utf8");
-		pageHtml = replaceGeneratedSection(
-			pageHtml,
-			"LESSON_LINKS",
-			renderSidebar(lessons, lesson.file),
-			pagePath,
-		);
-		updates.push([pagePath, pageHtml]);
+	for (const part of parts) {
+		for (const lesson of part.lessons) {
+			const pagePath = path.join(projectRoot, lesson.file);
+			let pageHtml = fs.readFileSync(pagePath, "utf8");
+			pageHtml = replaceGeneratedSection(
+				pageHtml,
+				"LESSON_LINKS",
+				renderSidebar(parts, lesson.file),
+				pagePath,
+			);
+			updates.push([pagePath, pageHtml]);
+		}
 	}
 
 	let updatedCount = 0;
@@ -174,7 +226,10 @@ function main() {
 		}
 	}
 
-	console.log(`Generated directory and navigation for ${lessons.length} lessons (${updatedCount} files updated).`);
+	const lessonCount = parts.reduce((total, part) => total + part.lessons.length, 0);
+	console.log(
+		`Generated directory and navigation for ${lessonCount} lessons across ${parts.length} parts (${updatedCount} files updated).`,
+	);
 }
 
 try {

@@ -1,76 +1,124 @@
 {
-  "lessons": [
+  "parts": [
     {
-      "number": "01",
-      "title": "認識 HTML",
-      "file": "u01_introduction.html",
-      "description": "了解 HTML 的用途，以及 HTML、CSS 與 JavaScript 的分工。"
+      "id": "html",
+      "title": "第一部分・HTML",
+      "lessons": [
+        {
+          "number": "01",
+          "title": "認識 HTML",
+          "file": "u01_introduction.html",
+          "description": "了解 HTML 的用途，以及 HTML、CSS 與 JavaScript 的分工。"
+        },
+        {
+          "number": "02",
+          "title": "網站與網頁",
+          "file": "u01_webconcept.html",
+          "description": "認識全球資訊網、網站與網頁的基本概念。"
+        },
+        {
+          "number": "03",
+          "title": "元素、標籤、屬性",
+          "file": "u01_elementTagAtt.html",
+          "description": "了解 HTML 元素的組成，以及標籤和屬性的寫法。"
+        },
+        {
+          "number": "04",
+          "title": "檔案命名與路徑",
+          "file": "u01_filepathname.html",
+          "description": "學習檔案命名、資料夾規劃與網頁路徑設定。"
+        },
+        {
+          "number": "05",
+          "title": "常用的文字標籤",
+          "file": "u01_textTag.html",
+          "description": "使用標題、段落與其他文字元素組織網頁內容。"
+        },
+        {
+          "number": "06",
+          "title": "列表項目",
+          "file": "u01_list.html",
+          "description": "依內容關係選用無序、有序或描述列表。"
+        },
+        {
+          "number": "07",
+          "title": "網頁影像",
+          "file": "u01_image.html",
+          "description": "加入圖片、撰寫替代文字並了解常用影像格式。"
+        },
+        {
+          "number": "08",
+          "title": "超連結",
+          "file": "u01_hyperlink.html",
+          "description": "建立頁面連結、區段連結與常見聯絡方式連結。"
+        },
+        {
+          "number": "09",
+          "title": "表格",
+          "file": "u01-table.html",
+          "description": "建立資料表格，並認識表頭、合併儲存格與表格分區。"
+        },
+        {
+          "number": "10",
+          "title": "網頁特殊字元",
+          "file": "u01-spechar.html",
+          "description": "查找常用符號，並比較 HTML、JavaScript 與 CSS 的表示方式。"
+        },
+        {
+          "number": "11",
+          "title": "內嵌框架 iframe",
+          "file": "u01-iframe.html",
+          "description": "嵌入影片與地圖，並讓 iframe 配合不同螢幕寬度。"
+        },
+        {
+          "number": "12",
+          "title": "div 與 span",
+          "file": "u01-divspan.html",
+          "description": "使用通用區塊與行內容器分組或標記局部內容。"
+        }
+      ]
     },
     {
-      "number": "02",
-      "title": "網站與網頁",
-      "file": "u01_webconcept.html",
-      "description": "認識全球資訊網、網站與網頁的基本概念。"
-    },
-    {
-      "number": "03",
-      "title": "元素、標籤、屬性",
-      "file": "u01_elementTagAtt.html",
-      "description": "了解 HTML 元素的組成，以及標籤和屬性的寫法。"
-    },
-    {
-      "number": "04",
-      "title": "檔案命名與路徑",
-      "file": "u01_filepathname.html",
-      "description": "學習檔案命名、資料夾規劃與網頁路徑設定。"
-    },
-    {
-      "number": "05",
-      "title": "常用的文字標籤",
-      "file": "u01_textTag.html",
-      "description": "使用標題、段落與其他文字元素組織網頁內容。"
-    },
-    {
-      "number": "06",
-      "title": "列表項目",
-      "file": "u01_list.html",
-      "description": "依內容關係選用無序、有序或描述列表。"
-    },
-    {
-      "number": "07",
-      "title": "網頁影像",
-      "file": "u01_image.html",
-      "description": "加入圖片、撰寫替代文字並了解常用影像格式。"
-    },
-    {
-      "number": "08",
-      "title": "超連結",
-      "file": "u01_hyperlink.html",
-      "description": "建立頁面連結、區段連結與常見聯絡方式連結。"
-    },
-    {
-      "number": "09",
-      "title": "表格",
-      "file": "u01-table.html",
-      "description": "建立資料表格，並認識表頭、合併儲存格與表格分區。"
-    },
-    {
-      "number": "10",
-      "title": "網頁特殊字元",
-      "file": "u01-spechar.html",
-      "description": "查找常用符號，並比較 HTML、JavaScript 與 CSS 的表示方式。"
-    },
-    {
-      "number": "11",
-      "title": "內嵌框架 iframe",
-      "file": "u01-iframe.html",
-      "description": "嵌入影片與地圖，並讓 iframe 配合不同螢幕寬度。"
-    },
-    {
-      "number": "12",
-      "title": "div 與 span",
-      "file": "u01-divspan.html",
-      "description": "使用通用區塊與行內容器分組或標記局部內容。"
+      "id": "css",
+      "title": "第二部分・CSS",
+      "lessons": [
+        {
+          "number": "01",
+          "title": "認識 CSS",
+          "file": "u02-cssintro.html",
+          "description": "了解 CSS 的用途，並認識規則集、選擇器與宣告。"
+        },
+        {
+          "number": "02",
+          "title": "CSS 引用方式",
+          "file": "u02-inclusion.html",
+          "description": "比較行內、內部與外部樣式表，並理解 CSS 層疊與優先順序。"
+        },
+        {
+          "number": "03",
+          "title": "CSS 語法與選擇器",
+          "file": "u02-syntax.html",
+          "description": "學習 CSS 規則的基本語法，以及常用元素、類別與 ID 選擇器。"
+        },
+        {
+          "number": "04",
+          "title": "CSS 選擇器進階",
+          "file": "u02-selector.html",
+          "description": "理解組合、屬性與結構偽類等進階選擇器的用法。"
+        },
+        {
+          "number": "05",
+          "title": "CSS 偽類與偽元素",
+          "file": "u02-pseudo.html",
+          "description": "使用偽類選取狀態或結構，並用偽元素設定特定內容。"
+        },
+        {
+          "number": "06",
+          "title": "CSS 文字、字型與版面",
+          "file": "u02-textfont.html",
+          "description": "運用字型、文字屬性、定位與尺寸調整版面。"
+        }
+      ]
     }
   ]
 }

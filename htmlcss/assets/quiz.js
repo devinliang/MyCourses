@@ -2,6 +2,18 @@ const quizForm = document.getElementById("quiz-form");
 const resultsContainer = document.getElementById("results-container");
 const results = document.getElementById("results");
 const answerKeys = {
+	inclusion: [
+		{ value: "b", explanation: "外部樣式表可由多個 HTML 頁面連結共用。" },
+		{ value: "a", explanation: "內部樣式表通常放在文件 head 中的 style 元素裡。" },
+		{ value: "c", explanation: "CSS 註解以 /* 開始並以 */ 結束。" },
+		{ value: "a", explanation: "在其他層疊條件都相同時，較後出現的宣告生效。" },
+		{ value: "b", explanation: "!important 會改變層疊優先性，但重要宣告之間仍須依層疊規則比較。" },
+		{ value: "a", explanation: "在來源與層疊層等條件相同時，class 選擇器的優先度高於單一元素選擇器。" },
+		{ value: "a", explanation: "color 是可繼承屬性；子元素未另行指定顏色時，可能沿用父元素的值。" },
+		{ value: "a", explanation: "在 p { color: red; } 中，color 是屬性，red 是該屬性的值。" },
+		{ value: "c", explanation: "href 指定連結資源的位置；rel 說明該資源與目前文件的關係。" },
+		{ value: "a", explanation: "CDN 透過分散節點傳送內容；連到外部主機本身不代表該主機是 CDN。" },
+	],
 	introduction: [
 		{ value: "c", explanation: "HTML 是以標籤標示內容結構與語意的標記語言。" },
 		{ value: "c", explanation: "HTML 用來描述標題、段落和清單等網頁內容結構。" },

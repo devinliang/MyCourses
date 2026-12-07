@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 文字、字型與版面｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+					stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">CSS 基礎</span>
+				<span class="text-sm font-semibold text-slate-500">單元 06</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 文字、字型與版面</h1>
+			<p class="text-lg md:text-xl">本單元介紹字型與文字排版常用屬性，並整理元素定位及尺寸設定。透過範例練習控制文字外觀、處理溢出內容，以及安排頁面中的元素位置。</p>
+
+			<section aria-labelledby="font-properties">
+				<h2 id="font-properties">字型屬性（font）</h2>
+				<p>字型屬性控制文字使用的字體、大小、粗細與樣式。指定字體時，建議提供由優先到備援的字體清單，最後再列出通用字體系列，避免使用者裝置沒有指定字體時無法正常顯示。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">屬性</th>
+								<th scope="col">用途與常見值</th>
+								<th scope="col">範例</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>font-family</code></th>
+								<td>設定字體清單；瀏覽器會依序使用可取得的字體。</td>
+								<td><code>"Noto Sans TC", "Microsoft JhengHei", sans-serif</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>font-size</code></th>
+								<td>設定字級，可使用關鍵字、長度或百分比。<code>rem</code> 以根元素字級為基準，適合建立可縮放的版面。</td>
+								<td><code>1rem</code>、<code>1.25rem</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>font-weight</code></th>
+								<td>設定字重；常見關鍵字為 <code>normal</code>、<code>bold</code>，數值常用 100 至 900，400 約為一般字重、700 約為粗體。</td>
+								<td><code>400</code>、<code>700</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>font-style</code></th>
+								<td>設定一般、斜體或傾斜樣式。</td>
+								<td><code>normal</code>、<code>italic</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>font-variant</code></th>
+								<td>設定字體變體，例如小型大寫字母。</td>
+								<td><code>small-caps</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>font-stretch</code></th>
+								<td>選用字體所提供的窄體或寬體字形；實際效果取決於該字體是否包含相應字形。</td>
+								<td><code>condensed</code>、<code>expanded</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>font-size-adjust</code></th>
+								<td>進階屬性，可在替代字體時調整小寫字母高度比例，讓不同字體的可讀性較一致。</td>
+								<td><code>0.5</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>body {
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}</code></pre>
+				<p>字體種類很多，不同作業系統未必安裝相同字體，字體的使用授權也各有規定。<code>font-family</code> 可列出多個字體名稱，瀏覽器會依序尋找可用字體；字體名稱含空格時要加上引號，清單最後則應放通用字體類別作為備援。</p>
+				<h3 id="generic-font-families">五種常見通用字體類別</h3>
+				<p>通用字體類別不指定某一款字體，而是告訴瀏覽器需要哪一種字體風格；瀏覽器會選用系統中相符的字體。不同系統和語言環境下，實際顯示的字體可能不同。</p>
+				<p>字體類別參考：<a href="https://www.w3.org/Style/Examples/007/fonts" target="_blank">W3C：CSS 字型與通用字體類別</a></p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">類別</th>
+								<th scope="col">外觀與常見用途</th>
+								<th scope="col">清單寫法</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>serif</code>（襯線體）</th>
+								<td>筆畫末端帶有襯線，常用於正式風格或印刷感的文字。</td>
+								<td><code>"Noto Serif TC", serif</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>sans-serif</code>（無襯線體）</th>
+								<td>筆畫末端沒有襯線，常用於介面與一般螢幕閱讀。</td>
+								<td><code>"Noto Sans TC", sans-serif</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>monospace</code>（等寬體）</th>
+								<td>每個字元占用相同寬度，常用於程式碼與需要對齊的資料。</td>
+								<td><code>"Cascadia Code", monospace</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>cursive</code>（草書體）</th>
+								<td>模仿手寫或連筆字體，適合短標題或裝飾性文字。</td>
+								<td><code>cursive</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>fantasy</code>（幻想體）</th>
+								<td>造型較特殊、裝飾性較強，適合短標題，不建議用於大量內文。</td>
+								<td><code>fantasy</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>body {
+  /* 先嘗試指定字體，再退回通用無襯線體 */
+  font-family: "Noto Sans TC", "Microsoft JhengHei",
+    "PingFang TC", sans-serif;
+}
+
+code, pre {
+  /* 程式碼優先使用等寬字體 */
+  font-family: "Cascadia Code", Consolas, monospace;
+}</code></pre>
+				<p>上例中的字體名稱是具體字體，瀏覽器會依序嘗試；最後的 <code>sans-serif</code> 和 <code>monospace</code> 是通用類別名稱，不加引號。若某款字體缺少特定字元，瀏覽器也可能改用其他備援字體顯示該字元。</p>
+				<div class="rounded-xl border-l-4 border-blue-400 bg-blue-50 p-4">
+					<p class="m-0"><strong>簡寫屬性：</strong><code>font</code> 可一次設定多項字型屬性，必須包含字級與字體系列；若要設定行高，以斜線接在字級後方。</p>
+					<pre data-enlighter-language="css"><code>p {
+  font: italic 700 1rem/1.7 "Noto Sans TC", sans-serif;
+}</code></pre>
+				</div>
+			</section>
+
+			<section aria-labelledby="text-properties">
+				<h2 id="text-properties">文字排版屬性（text）</h2>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">屬性</th>
+								<th scope="col">用途與常見值</th>
+								<th scope="col">範例</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>color</code></th>
+								<td>設定文字顏色。</td>
+								<td><code>#334155</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>text-align</code></th>
+								<td>設定行內內容在區塊中的對齊方式；<code>start</code>、<code>end</code> 會依文字方向調整。</td>
+								<td><code>start</code>、<code>center</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>line-height</code></th>
+								<td>設定行高。使用不帶單位的數值，會依目前字級計算，通常較容易調整與繼承。</td>
+								<td><code>1.6</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>letter-spacing</code> / <code>word-spacing</code></th>
+								<td>調整字元間距或單字間距；可使用長度值，也可用 <code>normal</code>。</td>
+								<td><code>0.05em</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>text-indent</code></th>
+								<td>設定區塊第一行的縮排。</td>
+								<td><code>2em</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>text-decoration</code></th>
+								<td>設定文字底線、刪除線等裝飾，可組合線條樣式與顏色。</td>
+								<td><code>underline</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>text-transform</code></th>
+								<td>轉換拉丁字母大小寫；不會改變原始文字內容。</td>
+								<td><code>uppercase</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>text-shadow</code></th>
+								<td>設定文字陰影，至少指定水平與垂直位移，也可加入模糊半徑及顏色。</td>
+								<td><code>1px 2px 4px #94a3b8</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>text-overflow</code></th>
+								<td>設定行內文字溢出時如何提示；常與 <code>overflow</code>、<code>white-space</code> 一起使用。</td>
+								<td><code>ellipsis</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>white-space</code></th>
+								<td>控制空白字元和換行的處理方式；例如 <code>normal</code> 會折疊空白並允許換行，<code>pre-wrap</code> 會保留空白並允許換行。</td>
+								<td><code>normal</code>、<code>pre-wrap</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>word-break</code></th>
+								<td>控制文字在單字或字元間的斷行方式；<code>break-all</code> 可能在任意字元間斷行，使用時要注意可讀性。</td>
+								<td><code>normal</code>、<code>keep-all</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>overflow-wrap</code></th>
+								<td>在長網址或其他不可分割字串超出容器時，允許瀏覽器尋找斷行位置；舊名稱 <code>word-wrap</code> 是其相容別名。</td>
+								<td><code>anywhere</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>direction</code></th>
+								<td>設定文字方向，例如由左至右或由右至左；描述內容方向時，建議同時在 HTML 使用 <code>dir</code> 屬性。</td>
+								<td><code>ltr</code>、<code>rtl</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>.article-copy {
+  color: #334155;
+  text-align: start;
+  line-height: 1.75;
+  text-indent: 2em;
+  letter-spacing: 0.02em;
+}
+
+.long-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.long-url {
+  overflow-wrap: anywhere;
+}</code></pre>
+				<p><code>text-overflow: ellipsis</code> 不會自行把文字變成單行或隱藏溢出內容；範例中的三個屬性需要搭配使用，才能顯示省略號。</p>
+			</section>
+
+			<section aria-labelledby="position-properties">
+				<h2 id="position-properties">元素定位（position）</h2>
+				<p><code>position</code> 決定元素如何參與一般文件流，以及是否能透過偏移值調整位置。除了 <code>static</code>，其餘常見定位方式都可搭配 <code>top</code>、<code>right</code>、<code>bottom</code>、<code>left</code> 或邏輯方向的偏移屬性。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col" class="w-28 whitespace-nowrap">值</th>
+								<th scope="col">定位方式</th>
+								<th scope="col">使用重點</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row" class="whitespace-nowrap"><code>static</code></th>
+								<td>靜態定位，預設值。</td>
+								<td>依一般文件流排列；<code>top</code>、<code>left</code> 等偏移值不會生效。</td>
+							</tr>
+							<tr>
+								<th scope="row" class="whitespace-nowrap"><code>relative</code></th>
+								<td>相對定位。</td>
+								<td>相對元素原本位置偏移，原本在文件流中占用的空間仍保留。</td>
+							</tr>
+							<tr>
+								<th scope="row" class="whitespace-nowrap"><code>absolute</code></th>
+								<td>絕對定位。</td>
+								<td>脫離一般文件流，依最近建立定位參考區域的祖先元素定位；常以父元素設為 <code>relative</code> 來建立參考區域。</td>
+							</tr>
+							<tr>
+								<th scope="row" class="whitespace-nowrap"><code>fixed</code></th>
+								<td>固定定位。</td>
+								<td>通常相對瀏覽器視窗定位，捲動頁面時仍停留在相同位置。</td>
+							</tr>
+							<tr>
+								<th scope="row" class="whitespace-nowrap"><code>sticky</code></th>
+								<td>黏性定位。</td>
+								<td>平時仍在一般文件流中；捲動到指定偏移位置後，在其捲動容器範圍內暫時黏住。至少要設定一個方向偏移，例如 <code>top</code>。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="html"><code>&lt;div class="card"&gt;
+  &lt;span class="badge"&gt;新品&lt;/span&gt;
+  &lt;p&gt;這張卡片是定位參考區域。&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+				<pre data-enlighter-language="css"><code>.card {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.sticky-heading {
+  position: sticky;
+  top: 0;
+}</code></pre>
+				<p>設定 <code>position: absolute</code> 時，最近的定位祖先通常是設有非 <code>static</code> 定位值的祖先。若找不到合適的祖先，定位參考區域會改為初始包含區塊；實際定位還可能受其他建立包含區塊的屬性影響。</p>
+			</section>
+
+			<section aria-labelledby="dimension-properties">
+				<h2 id="dimension-properties">尺寸屬性（dimension）</h2>
+				<p>寬度與高度可以使用長度、百分比或 <code>auto</code> 等值；<code>min-*</code> 與 <code>max-*</code> 則用來限制尺寸範圍，常用於製作能配合不同螢幕的版面。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">屬性</th>
+								<th scope="col">用途</th>
+								<th scope="col">常見範例</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>width</code> / <code>height</code></th>
+								<td>設定元素寬度或高度。</td>
+								<td><code>width: 100%</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>min-width</code> / <code>min-height</code></th>
+								<td>設定元素可縮小到的最小寬度或高度。</td>
+								<td><code>min-width: 12rem</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>max-width</code> / <code>max-height</code></th>
+								<td>設定元素可放大到的最大寬度或高度。</td>
+								<td><code>max-width: 42rem</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>.content {
+  width: 100%;
+  max-width: 42rem;
+  min-height: 12rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+				<p>預設的 <code>content-box</code> 會把內距與邊框加在設定的寬高之外；範例中的 <code>box-sizing: border-box</code> 則讓指定尺寸包含內距與邊框。圖片同時設定 <code>max-width: 100%</code> 和 <code>height: auto</code>，可避免圖片超出容器或變形。</p>
+			</section>
+
+			<section aria-labelledby="textfont-references">
+				<h2 id="textfont-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/font-family">MDN：font-family</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/text-align">MDN：text-align</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/position">MDN：position</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/box-sizing">MDN：box-sizing</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

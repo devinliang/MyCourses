@@ -496,6 +496,41 @@ body {
 	list-style: none;
 }
 
+.lesson-sidebar ol[hidden] {
+	display: none;
+}
+
+.lesson-part-toggle {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: space-between;
+	border: 0;
+	background: transparent;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.lesson-part-toggle:focus-visible {
+	outline: 3px solid rgba(65, 105, 225, 0.4);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.lesson-part-toggle-icon {
+	width: 16px;
+	height: 16px;
+	flex: none;
+	transition: transform 0.18s ease;
+}
+
+.lesson-part-toggle[aria-expanded="false"] .lesson-part-toggle-icon {
+	transform: rotate(-90deg);
+}
+
 .lesson-sidebar li {
 	min-width: 0;
 	margin: 0;
@@ -584,7 +619,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.lesson-sidebar a {
+	.lesson-sidebar a,
+	.lesson-part-toggle-icon {
 		transition: none;
 	}
 }
