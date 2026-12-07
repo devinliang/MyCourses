@@ -118,6 +118,16 @@ body {
 	min-width: 0;
 }
 
+#main.table-lesson .font-properties-table th:first-child {
+	width: 11rem;
+	white-space: nowrap;
+}
+
+#main.table-lesson .font-properties-table th:first-child code {
+	overflow-wrap: normal;
+	white-space: nowrap;
+}
+
 #main .lesson-table th,
 #main .lesson-table td {
 	border: 1px solid #dbe3ef;
