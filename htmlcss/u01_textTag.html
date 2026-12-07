@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML & CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header" class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+    <div class="relative z-10 flex items-center justify-center p-5">
+        <img src="assets/images/web.svg" alt="web" class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+    </div>
+    <div class="head_text relative z-10 text-center md:text-left">
+        <p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl lg:text-5xl">HTML & CSS 教學課程</p>
+        <p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+    </div>
+</div>
+	<!-- Content Start here -->
+	<div class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout" id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+		<div id="main" class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<!-- --------------------------------------------------------  -->
+
+
+			<h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">常用的文字標籤</h1>
+			<h2>段落 p</h2>
+			<p>&lt;p&gt;（paragraph）元素用來標記一個段落。一般文字排版中，連續的空格、定位字元與換行通常會合併為一個空白；原始碼中的空行也不會自動形成新段落，因此應以開始標籤 &lt;p&gt; 和結束標籤 &lt;/p&gt; 標示段落。
+			</p>
+			<p>需要保留空格與換行時，可使用 &lt;pre&gt; 或 CSS 的 white-space 屬性。不要用空的 &lt;p&gt; 或多個 &lt;br&gt; 製造段落間距；段落間距應交由 CSS 設定。使用有意義的段落結構也方便讀者與輔助科技理解內容。</p>
+			<p>範例一：原始標籤</p>
+			<pre>
+&lt;p&gt;這是第一個段落，用來示範 p 元素。&lt;/p&gt;
+
+&lt;p&gt;這是第二個段落；每個 p 元素代表一段獨立內容。&lt;/p&gt;
+</pre>
+<p>呈現結果</p>
+<div
+				class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+<p>這是第一個段落，用來示範 p 元素。</p>
+
+<p>這是第二個段落；每個 p 元素代表一段獨立內容。</p>
+</div>
+
+			
+			<p>範例二：原始標籤</p>
+			<pre>
+&lt;p&gt;
+這段文字在原始碼中分成多行，
+但一般排版下，瀏覽器會將換行
+與連續空白折疊成空白。
+&lt;/p&gt;
+&lt;p&gt;
+連續空格      通常會折疊成一個空白。
+原始碼中的空行也不會自動產生新段落。
+&lt;/p&gt;
+&lt;p&gt;
+段落實際顯示的行數會依可用寬度而改變；調整瀏覽器視窗大小時，文字可能重新換行。
+&lt;/p&gt;
+</pre>
+
+<p>呈現結果</p>
+
+<div class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+<p>
+這段文字在原始碼中分成多行，
+但一般排版下，瀏覽器會將換行
+與連續空白折疊成空白。
+</p>
+<p>
+連續空格      通常會折疊成一個空白。
+原始碼中的空行也不會自動產生新段落。
+</p>
+<p>
+段落實際顯示的行數會依可用寬度而改變；調整瀏覽器視窗大小時，文字可能重新換行。
+</p>
+</div>
+
+
+
+			
+			<h2>強制換行 br</h2>
+			<p>&lt;br&gt; 是 void element（空元素），可在同一段文字中插入有意義的換行，例如地址或詩句。它沒有結束標籤；不應用來分隔段落或製造版面間距，段落請使用 &lt;p&gt;，間距則用 CSS 設定。</p>
+
+			<p>範例三：原始標籤</p>
+			<pre>
+&lt;p&gt;第一行&lt;br&gt;第二行&lt;/p&gt;
+</pre>
+<p>呈現結果</p>
+<div class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+<p>第一行<br>第二行</p>
+</div>
+
+
+
+
+			<h2>標題 h1~h6</h2>
+			<p>&lt;h1&gt; 至 &lt;h6&gt; 是六個層級的區段標題：h1 層級最高，h6 最低。標題層級應反映內容的從屬關係，例如主題使用 h1、子主題使用 h2；不要只為了字體大小選擇標籤，也避免為了視覺效果跳過層級，字體外觀應以 CSS 調整。</p>
+			<p>清楚的標題階層能幫助讀者快速瀏覽，也方便螢幕閱讀器等輔助科技導覽文件。頁面通常應有一個清楚的 h1 主標題；搜尋引擎可能將標題作為理解內容的訊號之一，但使用標題不保證頁面一定會被收錄或提高排名。</p>
+
+			<p>範例四：原始標籤</p>
+			<pre>
+&lt;h1&gt;網頁主標題&lt;/h1&gt;
+&lt;h2&gt;主要章節&lt;/h2&gt;
+&lt;h3&gt;次要章節&lt;/h3&gt;
+</pre>
+<p>呈現結果</p>
+<div class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+<div class="mb-3 text-[2em] font-bold leading-normal text-slate-900">網頁主標題</div>
+<div class="mb-3 text-[1.5em] font-bold leading-normal text-slate-900">主要章節</div>
+<div class="text-[1.17em] font-bold leading-normal text-slate-900">次要章節</div>
+</div>
+
+
+			<h2>水平分隔線 hr </h2>
+			<p>&lt;hr&gt; 是 void element，用來表示內容中的主題轉換或段落層級的分隔；瀏覽器通常把它呈現為水平線。若只是需要裝飾線條，應使用 CSS，而不是把 &lt;hr&gt; 當作純視覺元素。</p>
+			<p>範例五：在兩個相關但不同的主題之間標示分隔。</p>
+			<pre>
+&lt;p&gt;第一個主題的內容。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;另一個主題的內容。&lt;/p&gt;
+</pre>
+<p>呈現結果</p>
+<blockquote class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+
+	
+		<p>第一個主題的內容。</p>
+		<hr>
+		<p>另一個主題的內容。</p>
+			
+</blockquote>
+
+			<h2>常用文字標籤</h2>
+			<p>下列標籤用來表達文字的語意或用途，不應只為了取得粗體、斜體等外觀而選用；若只需改變外觀，請使用 CSS。</p>
+			<ul>
+				<li>&lt;b&gt; - 吸引注意但不額外表示重要性，例如關鍵字或產品名稱。</li>
+				<li>&lt;strong&gt; - 表示內容具有重要性、嚴重性或急迫性；通常呈現為粗體。</li>
+				<li>&lt;i&gt; - 表示不同語氣、術語或其他慣例上以斜體呈現的文字，不只是「斜體」外觀。</li>
+				<li>&lt;em&gt; - 標示語句中的重音或強調；巢狀使用可表示更強的強調。</li>
+				<li>&lt;mark&gt; - 標示與目前情境相關、值得注意的文字。</li>
+				<li>&lt;small&gt; - 表示旁註或細則等次要資訊，例如著作權聲明。</li>
+				<li>&lt;del&gt; - 表示已從文件中刪除的內容；&lt;ins&gt; 表示新增的內容。</li>
+				<li>&lt;sub&gt; - 下標；&lt;sup&gt; - 上標，常用於化學式、數學式或註腳標記。</li>
+			</ul>
+			<p>範例六：用 strong 表達重要性、用 em 表達語句重音，並以 sub 和 sup 呈現下標與上標。</p>
+			<pre>
+&lt;p&gt;&lt;strong&gt;重要提示：&lt;/strong&gt;請 &lt;em&gt;特別注意&lt;/em&gt; 標記內容。&lt;/p&gt;
+&lt;p&gt;水的化學式是 H&lt;sub&gt;2&lt;/sub&gt;O，平方可寫成 x&lt;sup&gt;2&lt;/sup&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;del&gt;舊內容&lt;/del&gt; &lt;ins&gt;更新內容&lt;/ins&gt;&lt;/p&gt;
+</pre>
+			<div class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 p-4 text-slate-700">
+				<p><strong>重要提示：</strong>請 <em>特別注意</em> 標記內容。</p>
+				<p>水的化學式是 H<sub>2</sub>O，平方可寫成 x<sup>2</sup>。</p>
+				<p><del>舊內容</del> <ins>更新內容</ins></p>
+			</div>
+
+			<h2>保留文字排列格式：pre 與 code</h2>
+			<p>&lt;pre&gt; 會依原始碼保留文字中的空格與換行，常用於呈現程式碼或預先排版的文字；&lt;code&gt; 則標示內容是程式碼。兩者可搭配使用。要注意，&lt;pre&gt; 裡的內容仍會依 HTML 解析；若要顯示字面上的標籤，須將 &lt; 和 &gt; 寫成 &amp;lt; 和 &amp;gt;。</p>
+			<p>例如，下列原始碼使用 &lt;pre&gt; 和 &lt;code&gt;，並以字元參照顯示一段 HTML 標籤：</p>
+			<pre>
+&lt;pre&gt;&lt;code&gt;&amp;lt;p&amp;gt;文字&amp;lt;/p&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+</pre>
+			<p>瀏覽器會在程式碼區塊中顯示 <span class="keyitem">&lt;p&gt;文字&lt;/p&gt;</span>，而不是把它當成段落元素呈現。</p>
+
+			<h2>註解</h2>
+			<p>HTML 註解以 <span class="keyitem">&lt;!--</span> 開始、以 <span class="keyitem">--&gt;</span> 結束，可寫在單行或多行中。註解不會顯示在一般頁面呈現結果，但仍存在於 HTML 原始碼中，因此不要把密碼或其他機密資料放進註解。註解不是 HTML 標籤；符號內外的空格不是必要語法，但留空格通常較容易閱讀。</p>
+			<p>範例：</p>
+			<pre>
+&lt;!-- 單行註解 --&gt;
+
+&lt;!--
+這是多行註解。
+瀏覽器不會將註解文字呈現在頁面上。
+--&gt;
+</pre>
+			<p>註解不能巢狀使用；遇到第一個 <span class="keyitem">--&gt;</span> 就會結束目前註解。</p>
+			<p>在 Visual Studio Code 的 Windows 預設快捷鍵中，選取內容後按 <span class="keyitem">Alt + Shift + A</span> 可切換區塊註解；快捷鍵可能依作業系統、鍵盤設定或語言擴充套件而異。</p>
+			<p>其他常用快捷鍵：<span class="keyitem">Alt + ↑</span> 或 <span class="keyitem">Alt + ↓</span> 可將目前行或選取的多行上下移動。</p>
+
+			<h2>參考資料與工具</h2>
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">HTML 參考資料</h3>
+			<ul>
+				<li>MDN - <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/p" target="_blank" rel="noopener noreferrer">段落元素 p</a></li>
+				<li>MDN - <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/br" target="_blank" rel="noopener noreferrer">換行元素 br</a></li>
+				<li>MDN - <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements" target="_blank" rel="noopener noreferrer">標題元素 h1–h6</a></li>
+				<li>MDN - <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/pre" target="_blank" rel="noopener noreferrer">預先格式化文字 pre</a></li>
+				<li>MDN - <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Comments" target="_blank" rel="noopener noreferrer">HTML 註解</a></li>
+				<li>MDN - <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements" target="_blank" rel="noopener noreferrer">HTML 元素參考（含文字語意元素）</a></li>
+			</ul>
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">文字範例工具</h3>
+			<ul>
+				<li>Lorem Ipsum - <a href="https://www.lipsum.com" target="_blank" rel="noopener noreferrer">https://www.lipsum.com</a></li>
+				<li><a href="http://www.richyli.com/tool/loremipsum/wordcount.asp" target="_blank" rel="noopener noreferrer">亂數假文產生器 Chinese Lorem
+						Ipsum</a></li>
+				<li><a href="http://more.handlino.com" target="_blank" rel="noopener noreferrer">MoreText - 一用就愛上的中文假文產生器</a></li>
+				<li><a href="https://textgen.cqd.tw" target="_blank" rel="noopener noreferrer">中文假文產生器</a></li>
+			</ul>
+
+			<!-- --------------------------------------------------------  -->
+		</div> <!-- #main End Here -->
+	</div> <!-- Content End here -->
+	<div id="footer" class="bg-slate-900 px-6 py-7 text-center text-sm text-slate-300">
+    <p class="my-1">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+    <p class="my-1">Department of Digital Content Application & Management, Wenzao Ursuline University of Languages</p>
+</div>
+
+
+<script src="assets/lesson-nav.js"></script>
+</body>
+</html>

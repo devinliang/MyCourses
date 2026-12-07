@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML &amp; CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.6fr_1.4fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</div>
+
+	<main class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout" id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+		<article id="main" class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">通用容器：div 與 span</h1>
+			<p>當內容需要分組或局部套用樣式，而沒有更合適的語意元素時，可以使用 <code>&lt;div&gt;</code> 或 <code>&lt;span&gt;</code>。這兩個元素本身不表示內容的特殊意義，通常搭配 class 與 CSS 使用。</p>
+
+			<div class="info-grid md:grid-cols-2">
+				<div class="info-card">
+					<h3 class="m-0 mb-2 text-xl font-bold text-blue-900"><code>&lt;div&gt;</code> 區塊容器</h3>
+					<p class="m-0">預設為 <code>display: block</code>，適合將多個區塊內容組成一組。</p>
+				</div>
+				<div class="info-card">
+					<h3 class="m-0 mb-2 text-xl font-bold text-blue-900"><code>&lt;span&gt;</code> 行內容器</h3>
+					<p class="m-0">預設為 <code>display: inline</code>，適合標記一段文字或其他行內內容。</p>
+				</div>
+			</div>
+
+			<h2><code>&lt;div&gt;</code> 區塊容器</h2>
+			<p><code>&lt;div&gt;</code> 是通用的區塊容器。瀏覽器預設以區塊方式排版，通常會從新的一行開始；可用來將標題、段落等相關內容分組，再透過 class 套用樣式。</p>
+			<pre class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm leading-6 text-slate-100"><code>&lt;div class="div-demo"&gt;
+  &lt;h3&gt;課程公告&lt;/h3&gt;
+  &lt;p&gt;本週主題是 CSS 版面配置。&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+			<div class="div-demo">
+				<h3>課程公告</h3>
+				<p>本週主題是 CSS 版面配置。</p>
+			</div>
+			<figure class="my-7">
+				<img src="assets/images/divblock.png" alt="示意多個 div 區塊在網頁中依序排列並可再分組"
+					class="mx-auto block h-auto w-full max-w-[820px] rounded-xl border border-slate-200 shadow-sm">
+				<figcaption class="mt-2 text-center text-sm text-slate-500">div 可將相關內容包在同一個區塊中，也可以巢狀分組。</figcaption>
+			</figure>
+
+			<h2><code>&lt;span&gt;</code> 行內容器</h2>
+			<p><code>&lt;span&gt;</code> 是通用的行內容器，常用來在段落中標記一小段文字，方便套用樣式或供腳本選取。它預設不會另起一行，也不會自行改變文字外觀。</p>
+
+			<pre class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm leading-6 text-slate-100"><code>&lt;p&gt;
+  本週主題：&lt;span class="keyitem"&gt;CSS 版面配置&lt;/span&gt;，下週開始練習。
+&lt;/p&gt;</code></pre>
+
+             <div class="div-demo">
+			<p>本週主題：<span class="keyitem">CSS 版面配置</span>，下週開始練習。</p>
+            </div>
+            
+			<figure class="my-7">
+				<img src="assets/images/span.png" alt="段落文字中的 span 標記局部內容，整段文字仍維持連續排列"
+					class="mx-auto block h-auto w-full max-w-[820px] rounded-xl border border-slate-200 shadow-sm">
+				<figcaption class="mt-2 text-center text-sm text-slate-500">span 可標記行內文字；是否改變外觀由 CSS 決定。</figcaption>
+			</figure>
+
+			<h2>使用原則與重點整理</h2>
+			<ul class="lesson-list">
+				<li><code>&lt;div&gt;</code> 和 <code>&lt;span&gt;</code> 都是通用容器，本身不提供特定語意；若 <code>&lt;header&gt;</code>、<code>&lt;main&gt;</code>、<code>&lt;section&gt;</code> 等語意元素更符合內容用途，應優先使用語意元素。</li>
+				<li><code>&lt;span&gt;</code> 的內容模型是措辭內容（phrasing content），可包含文字、連結等行內內容；不能把 <code>&lt;div&gt;</code> 放在 <code>&lt;span&gt;</code> 裡，反過來則可以。</li>
+				<li><code>block</code> 與 <code>inline</code> 是兩者的預設顯示方式，可由 CSS 的 <code>display</code> 屬性調整。</li>
+				<li>若要表達重要性或語氣強調，應使用 <code>&lt;strong&gt;</code> 或 <code>&lt;em&gt;</code>；不要只靠 <code>&lt;span&gt;</code> 傳達語意。</li>
+			</ul>
+
+			<h2>延伸閱讀</h2>
+			<ul>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div">MDN：&lt;div&gt; 元素</a></li>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/span">MDN：&lt;span&gt; 元素</a></li>
+			</ul>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+<script src="assets/lesson-nav.js"></script>
+</body>
+</html>

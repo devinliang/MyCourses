@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+  <title id="title">瀏覽器如何取得並呈現網頁</title>
+  <desc id="description">流程分為三步：瀏覽器透過 HTTP 或 HTTPS 請求網頁資源、接收伺服器回應、解析內容並呈現網頁畫面。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#0891b2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </marker>
+  </defs>
+  <rect width="920" height="500" rx="24" fill="#f8fafc"/>
+  <text x="460" y="46" fill="#0f172a" font-family="'Noto Sans TC', sans-serif" font-size="28" font-weight="700" text-anchor="middle">瀏覽器如何取得並呈現網頁？</text>
+
+  <g font-family="'Noto Sans TC', sans-serif">
+    <rect x="44" y="76" width="832" height="112" rx="18" fill="#fff" stroke="#bae6fd" stroke-width="2"/>
+    <circle cx="101" cy="132" r="30" fill="#cffafe"/>
+    <text x="101" y="141" fill="#0e7490" font-size="27" font-weight="700" text-anchor="middle">1</text>
+    <text x="153" y="124" fill="#0f172a" font-size="25" font-weight="700">送出需求</text>
+    <text x="153" y="158" fill="#475569" font-size="19">透過 HTTP 或 HTTPS 向伺服器請求網頁資源</text>
+    <g transform="translate(720 101)" fill="none" stroke="#0891b2" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      <rect x="0" y="0" width="112" height="62" rx="8" fill="#ecfeff"/>
+      <path d="M0 17h112M14 9h2m9 0h2m9 0h2"/>
+      <path d="M40 40h40" marker-end="url(#arrow)"/>
+    </g>
+
+    <path d="M460 192v23" fill="none" marker-end="url(#arrow)" stroke="#0891b2" stroke-linecap="round" stroke-width="3"/>
+
+    <rect x="44" y="218" width="832" height="112" rx="18" fill="#fff" stroke="#bae6fd" stroke-width="2"/>
+    <circle cx="101" cy="274" r="30" fill="#cffafe"/>
+    <text x="101" y="283" fill="#0e7490" font-size="27" font-weight="700" text-anchor="middle">2</text>
+    <text x="153" y="266" fill="#0f172a" font-size="25" font-weight="700">接收資料</text>
+    <text x="153" y="300" fill="#475569" font-size="19">接收 HTML、CSS、JavaScript、圖片等資源</text>
+    <g transform="translate(750 243)" fill="none" stroke="#0891b2" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      <path d="M0 0h42l20 20v52H0z" fill="#ecfeff"/>
+      <path d="M42 0v20h20M13 38h35M13 51h35M13 64h25"/>
+    </g>
+
+    <path d="M460 334v23" fill="none" marker-end="url(#arrow)" stroke="#0891b2" stroke-linecap="round" stroke-width="3"/>
+
+    <rect x="44" y="360" width="832" height="112" rx="18" fill="#fff" stroke="#bae6fd" stroke-width="2"/>
+    <circle cx="101" cy="416" r="30" fill="#cffafe"/>
+    <text x="101" y="425" fill="#0e7490" font-size="27" font-weight="700" text-anchor="middle">3</text>
+    <text x="153" y="408" fill="#0f172a" font-size="25" font-weight="700">呈現畫面</text>
+    <text x="153" y="442" fill="#475569" font-size="19">解析文件及資源，繪製成使用者看到的網頁</text>
+    <g transform="translate(720 386)" fill="none" stroke="#0891b2" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      <rect x="0" y="0" width="112" height="61" rx="8" fill="#ecfeff"/>
+      <path d="M0 16h112m-56 45v12m-20 0h40"/>
+      <path d="M15 31h31m-31 10h22m32-9 10 10 17-18" stroke="#0e7490"/>
+    </g>
+  </g>
+</svg>

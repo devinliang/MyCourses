@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML & CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.6fr_1.4fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML & CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</div>
+	<!-- Content Start here -->
+	<div class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout" id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+		<div id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<!-- --------------------------------------------------------  -->
+
+
+			<h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">表格 Table</h1>
+
+			<h2>基本語法</h2>
+			<p>HTML 使用 <code>&lt;table&gt;</code> 建立二維資料表。表格由橫列（row）<code>&lt;tr&gt;</code> 組成；橫列中的資料儲存格使用 <code>&lt;td&gt;</code>，標題儲存格則使用 <code>&lt;th&gt;</code>。文字、圖片等內容應放在適當的儲存格中。</p>
+
+			<p>表格以直欄（column）與橫列（row）呈現資料，基本結構會用到以下標籤：</p>
+
+			<ul>
+				<li>&lt;table&gt;...&lt;/table&gt; - 標記表格開始與結束</li>
+				<li>&lt;tr&gt;...&lt;/tr&gt; — table row，標記表格中的橫列</li>
+				<li>&lt;td&gt;...&lt;/td&gt; — table data，標記橫列中的資料儲存格</li>
+			</ul>
+
+			<p>表格中的一般資料放在 <code>&lt;td&gt;</code>；欄列標題則使用 <code>&lt;th&gt;</code>。</p>
+
+			<h2>順序範圍</h2>
+			<p><code>table &gt; tr &gt; td</code></p>
+
+			<p><code>&lt;table&gt;</code> 是表格容器，<code>&lt;tr&gt;</code> 表示橫列，<code>&lt;td&gt;</code> 與 <code>&lt;th&gt;</code> 則是列中的儲存格。</p>
+
+			<p>例如要呈現以下的表格：</p>
+			<div class="table-scroll">
+			<table class="lesson-table">
+				<tr>
+					<th scope="col">國家</th>
+					<th scope="col">首都</th>
+					<th scope="col">人口（2020 年估計）</th>
+					<th scope="col">主要語言（示例）</th>
+				</tr>
+				<tr>
+					<td>美國</td>
+					<td>華盛頓哥倫比亞特區</td>
+					<td>331,002,651</td>
+					<td>英語</td>
+				</tr>
+				<tr>
+					<td>日本</td>
+					<td>東京</td>
+					<td>125,836,021</td>
+					<td>日語</td>
+				</tr>
+				<tr>
+					<td>法國</td>
+					<td>巴黎</td>
+					<td>65,273,511</td>
+					<td>法語</td>
+				</tr>
+				<tr>
+					<td>巴西</td>
+					<td>巴西利亞</td>
+					<td>212,559,417</td>
+					<td>葡萄牙語</td>
+				</tr>
+				<tr>
+					<td>加拿大</td>
+					<td>渥太華</td>
+					<td>37,742,154</td>
+					<td>英語、法語</td>
+				</tr>
+				<tr>
+					<td>印度</td>
+					<td>新德里</td>
+					<td>1,380,004,385</td>
+					<td>印地語、英語</td>
+				</tr>
+				<tr>
+					<td>澳洲</td>
+					<td>坎培拉</td>
+					<td>25,499,884</td>
+					<td>英語</td>
+				</tr>
+			</table>
+			</div>
+			<p class="example-note">本頁國家人口數字為 2020 年估計值，僅供表格示範，並非最新資料；參考來源：<a href="https://www.worldometers.info/world-population/population-by-country/">Worldometer 各國人口資料</a>。語言欄僅列舉部分主要語言，不代表該國所有語言。</p>
+
+			<p class="mt-3">可以使用以下語法</p>
+			<pre data-enlighter-language="HTML">
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;國家&lt;/th&gt;
+    &lt;th scope="col"&gt;首都&lt;/th&gt;
+    &lt;th scope="col"&gt;人口（2020 年估計）&lt;/th&gt;
+    &lt;th scope="col"&gt;主要語言（示例）&lt;/th&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;美國&lt;/td&gt;
+    &lt;td&gt;華盛頓哥倫比亞特區&lt;/td&gt;
+    &lt;td&gt;331,002,651&lt;/td&gt;
+    &lt;td&gt;英語&lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;日本&lt;/td&gt;
+    &lt;td&gt;東京&lt;/td&gt;
+    &lt;td&gt;125,836,021&lt;/td&gt;
+    &lt;td&gt;日語&lt;/td&gt;
+  &lt;/tr&gt;
+
+  &lt;tr&gt;
+    &lt;td&gt;法國&lt;/td&gt;
+    &lt;td&gt;巴黎&lt;/td&gt;
+    &lt;td&gt;65,273,511&lt;/td&gt;
+    &lt;td&gt;法語&lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;巴西&lt;/td&gt;
+    &lt;td&gt;巴西利亞&lt;/td&gt;
+    &lt;td&gt;212,559,417&lt;/td&gt;
+    &lt;td&gt;葡萄牙語&lt;/td&gt;
+  &lt;/tr&gt;
+ 
+  &lt;tr&gt;
+    &lt;td&gt;加拿大&lt;/td&gt;
+    &lt;td&gt;渥太華&lt;/td&gt;
+    &lt;td&gt;37,742,154&lt;/td&gt;
+    &lt;td&gt;英語、法語&lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;印度&lt;/td&gt;
+    &lt;td&gt;新德里&lt;/td&gt;
+    &lt;td&gt;1,380,004,385&lt;/td&gt;
+    &lt;td&gt;印地語、英語&lt;/td&gt;
+  &lt;/tr&gt;
+ 
+  &lt;tr&gt;
+    &lt;td&gt;澳洲&lt;/td&gt;
+    &lt;td&gt;坎培拉&lt;/td&gt;
+    &lt;td&gt;25,499,884&lt;/td&gt;
+    &lt;td&gt;英語&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+			</pre>
+			<p>範例中的表格有 8 個橫列（<code>&lt;tr&gt;</code>）和 4 個直欄。每一列有 4 個儲存格；標題列使用 <code>&lt;th&gt;</code>，資料列使用 <code>&lt;td&gt;</code>。一般表格各列的格數應相符，若使用 <code>colspan</code> 或 <code>rowspan</code>，則需一併計算合併的格數。</p>
+
+			<p>說明：表格預設沒有框線。雖然可以使用 <code>border="1"</code> 屬性設定框線，但這種作法已不建議使用；請改用 CSS 設定。</p>
+
+			<p class="item">練習範例：</p>
+
+			<div class="table-scroll">
+			<table class="lesson-table">
+				<tr>
+					<th scope="col">公司</th>
+					<th scope="col">負責人</th>
+					<th scope="col">地址</th>
+					<th scope="col">電話</th>
+				</tr>
+				<tr>
+					<td>ABC 有限公司</td>
+					<td>王小明</td>
+					<td>台北市中山區復興北路 123 號</td>
+					<td>(02) 1234-5678</td>
+				</tr>
+				<tr>
+					<td>XYZ 股份有限公司</td>
+					<td>李大同</td>
+					<td>新北市板橋區文化路一段 456 號</td>
+					<td>(02) 9876-5432</td>
+				</tr>
+				<tr>
+					<td>123工作室</td>
+					<td>陳曉華</td>
+					<td>高雄市苓雅區中華四路789號</td>
+					<td>(07) 321-6543</td>
+				</tr>
+			</table>
+			</div>
+
+			<h2>表格標題</h2>
+
+			<p>表格通常會有額外的標題文字，說明整個表格主要用途。在表格語法中，可以使用 caption 定義這個標題。</p>
+			
+			<p><code>&lt;caption&gt;</code> 用來簡潔說明表格主旨；若使用，應放在 <code>&lt;table&gt;</code> 內最前面，且每個表格只能有一個。預設位置在表格上方；可用 CSS 的 <code>caption-side</code> 設定上下位置，並用 <code>text-align</code> 控制水平對齊。</p>
+
+			<p>表格若能提供 caption 元素，可以清晰而簡潔地描述表格主旨。讓用戶決定是否要閱讀表格內容，還是略過就好。如此也能幫助螢幕閱讀器之類的輔具使用者、視力條件差、還有認知障礙的人。</p>
+
+			<h3>標題儲存格</h3>
+
+			<p>表格的第一列常用來標示各直欄的標題；若第一欄用來標示各橫列的標題，也可使用 <code>&lt;th&gt;</code>。<code>&lt;td&gt;</code> 代表資料儲存格（table data cell），<code>&lt;th&gt;</code> 代表標題儲存格（table header cell）。可加上 <code>scope="col"</code> 或 <code>scope="row"</code>，明確指出標題所對應的欄或列。</p>
+
+			<p>瀏覽器通常會以粗體置中呈現 <code>&lt;th&gt;</code>，但實際外觀可由 CSS 調整。<code>&lt;th&gt;</code> 必須放在 <code>&lt;tr&gt;</code> 內。</p>
+
+			<div class="table-scroll">
+			<table class="lesson-table">
+				<caption>國家與人口（2020 年估計）</caption>
+				<tr>
+					<th scope="col">國家</th>
+					<th scope="col">首都</th>
+					<th scope="col">人口（2020 年估計）</th>
+					<th scope="col">主要語言（示例）</th>
+				</tr>
+				<tr>
+					<td>美國</td>
+					<td>華盛頓哥倫比亞特區</td>
+					<td>331,002,651</td>
+					<td>英語</td>
+				</tr>
+				<tr>
+					<td>日本</td>
+					<td>東京</td>
+					<td>125,836,021</td>
+					<td>日語</td>
+				</tr>
+				<tr>
+					<td>法國</td>
+					<td>巴黎</td>
+					<td>65,273,511</td>
+					<td>法語</td>
+				</tr>
+				<tr>
+					<td>巴西</td>
+					<td>巴西利亞</td>
+					<td>212,559,417</td>
+					<td>葡萄牙語</td>
+				</tr>
+				<tr>
+					<td>加拿大</td>
+					<td>渥太華</td>
+					<td>37,742,154</td>
+					<td>英語、法語</td>
+				</tr>
+				<tr>
+					<td>印度</td>
+					<td>新德里</td>
+					<td>1,380,004,385</td>
+					<td>印地語、英語</td>
+				</tr>
+				<tr>
+					<td>澳洲</td>
+					<td>坎培拉</td>
+					<td>25,499,884</td>
+					<td>英語</td>
+				</tr>
+			</table>
+			</div>
+
+			<p>語法如下：</p>
+			<pre data-enlighter-language="HTML">
+&lt;table&gt;
+  
+  &lt;caption&gt;國家與人口（2020 年估計）&lt;/caption&gt;
+
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;國家&lt;/th&gt;
+    &lt;th scope="col"&gt;首都&lt;/th&gt;
+    &lt;th scope="col"&gt;人口（2020 年估計）&lt;/th&gt;
+    &lt;th scope="col"&gt;主要語言（示例）&lt;/th&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;美國&lt;/td&gt;
+    &lt;td&gt;華盛頓哥倫比亞特區&lt;/td&gt;
+    &lt;td&gt;331,002,651&lt;/td&gt;
+    &lt;td&gt;英語&lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;日本&lt;/td&gt;
+    &lt;td&gt;東京&lt;/td&gt;
+    &lt;td&gt;125,836,021&lt;/td&gt;
+    &lt;td&gt;日語&lt;/td&gt;
+  &lt;/tr&gt;
+
+  &lt;tr&gt;
+    &lt;td&gt;法國&lt;/td&gt;
+    &lt;td&gt;巴黎&lt;/td&gt;
+    &lt;td&gt;65,273,511&lt;/td&gt;
+    &lt;td&gt;法語&lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;巴西&lt;/td&gt;
+    &lt;td&gt;巴西利亞&lt;/td&gt;
+    &lt;td&gt;212,559,417&lt;/td&gt;
+    &lt;td&gt;葡萄牙語&lt;/td&gt;
+  &lt;/tr&gt;
+ 
+  &lt;tr&gt;
+    &lt;td&gt;加拿大&lt;/td&gt;
+    &lt;td&gt;渥太華&lt;/td&gt;
+    &lt;td&gt;37,742,154&lt;/td&gt;
+    &lt;td&gt;英語、法語&lt;/td&gt;
+  &lt;/tr&gt;
+  
+  &lt;tr&gt;
+    &lt;td&gt;印度&lt;/td&gt;
+    &lt;td&gt;新德里&lt;/td&gt;
+    &lt;td&gt;1,380,004,385&lt;/td&gt;
+    &lt;td&gt;印地語、英語&lt;/td&gt;
+  &lt;/tr&gt;
+ 
+  &lt;tr&gt;
+    &lt;td&gt;澳洲&lt;/td&gt;
+    &lt;td&gt;坎培拉&lt;/td&gt;
+    &lt;td&gt;25,499,884&lt;/td&gt;
+    &lt;td&gt;英語&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+</pre>
+
+
+			<h2>欄列合併</h2>
+
+			<p>當表格的資料內容需要跨越多個欄位或列時，可以使用 &lt;td&gt; 標籤的 colspan 和 rowspan 屬性來實現欄位和列的合併，說明如下：</p>
+			<ul>
+				<li><code>colspan</code>（column span）設定儲存格水平跨越的直欄數量。</li>
+				<li><code>rowspan</code>（row span）設定儲存格垂直跨越的橫列數量。</li>
+			</ul>
+
+			<p class="item">練習範例（2）：購物明細（colspan）</p>
+
+			<div class="table-scroll">
+			<table class="lesson-table">
+				<caption>購物明細</caption>
+				<thead>
+					<tr>
+						<th scope="col">品項</th>
+						<th scope="col">數量</th>
+						<th scope="col">單價</th>
+						<th scope="col">金額</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>筆記本</td>
+						<td>2</td>
+						<td>NT$45</td>
+						<td>NT$90</td>
+					</tr>
+					<tr>
+						<td>原子筆</td>
+						<td>3</td>
+						<td>NT$12</td>
+						<td>NT$36</td>
+					</tr>
+					<tr>
+						<td>螢光筆</td>
+						<td>1</td>
+						<td>NT$25</td>
+						<td>NT$25</td>
+					</tr>
+				</tbody>
+				<tfoot>
+					<tr>
+						<th scope="row" colspan="3">小計</th>
+						<td>NT$151</td>
+					</tr>
+					<tr>
+						<th scope="row" colspan="3">運費</th>
+						<td>NT$30</td>
+					</tr>
+					<tr>
+						<th scope="row" colspan="3">總計</th>
+						<td>NT$181</td>
+					</tr>
+				</tfoot>
+			</table>
+			</div>
+
+			<p class="item">練習範例（3）：餐點分類（rowspan）</p>
+
+			<div class="table-scroll">
+			<table class="lesson-table">
+				<caption>餐點分類與價格</caption>
+				<thead>
+					<tr>
+						<th scope="col">類別</th>
+						<th scope="col">品項</th>
+						<th scope="col">價格</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="rowgroup" rowspan="2">飲品</th>
+						<td>紅茶</td>
+						<td>NT$30</td>
+					</tr>
+					<tr>
+						<td>鮮奶茶</td>
+						<td>NT$45</td>
+					</tr>
+				</tbody>
+				<tbody>
+					<tr>
+						<th scope="rowgroup" rowspan="2">點心</th>
+						<td>奶油吐司</td>
+						<td>NT$40</td>
+					</tr>
+					<tr>
+						<td>鬆餅</td>
+						<td>NT$60</td>
+					</tr>
+				</tbody>
+			</table>
+			</div>
+
+
+
+			<h2>表格分區</h2>
+			<p>大型表格可依內容用途分為表頭、表身與表尾，分別使用以下標籤標記：</p>
+			<ul>
+				<li><code>&lt;thead&gt;</code> — 表頭區域，通常包含欄標題。</li>
+				<li><code>&lt;tbody&gt;</code> — 表格主要資料內容；同一張表可有多個表身區段。</li>
+				<li><code>&lt;tfoot&gt;</code> — 表尾區域，常用於合計或摘要資料。</li>
+			</ul>
+			<p>使用這些區段能讓表格結構更清楚，也方便套用 CSS。列印時若要重複顯示表頭或表尾，還需搭配列印樣式（例如 <code>@media print</code>），且呈現效果會受瀏覽器支援影響。</p>
+
+			<h2>表格樣式設定</h2>
+			<p>要使用樣式表設定表格時，要特別留意 border-collapse 屬性的設定，CSS border-collapse 屬性的參數值主要有二個，分別為 separate、collapse，寫法如下：</p>
+
+			<ul>
+				<li><code>border-collapse: separate;</code> — 預設值，儲存格邊框分開呈現。</li>
+				<li><code>border-collapse: collapse;</code> — 相鄰儲存格的邊框合併呈現。</li>
+			</ul>
+
+			<h2>直欄設定 colgroup</h2>
+			<p>若要將樣式套用到一個或多個直欄，可使用 <code>&lt;colgroup&gt;</code> 搭配 <code>&lt;col&gt;</code> 與 <code>span</code>。</p>
+			<p><code>&lt;col&gt;</code> 代表直欄；<code>span</code> 指定該設定涵蓋的直欄數，預設為 1。可用 <code>style</code> 或 CSS 設定支援的欄位樣式。</p>
+
+			<p><code>&lt;colgroup&gt;</code> 必須放在 <code>&lt;table&gt;</code> 內；若有 <code>&lt;caption&gt;</code>，則放在其後，並置於 <code>&lt;thead&gt;</code>、<code>&lt;tbody&gt;</code>、<code>&lt;tfoot&gt;</code> 或 <code>&lt;tr&gt;</code> 之前。</p>
+			<pre>
+&lt;table&gt;
+    &lt;colgroup&gt;
+      &lt;col style="background-color: lightyellow; width:15%;"/&gt;
+      &lt;col span="2" style="background-color: #d7d9f2; width:10%;" /&gt;
+      &lt;col span="3" style="background-color: #ffe8d4; width:20%" /&gt;
+    &lt;/colgroup&gt;
+	
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;姓名&lt;/th&gt;
+    &lt;th scope="col"&gt;城市&lt;/th&gt;
+    &lt;th scope="col"&gt;國家&lt;/th&gt;
+    &lt;th scope="col"&gt;電話&lt;/th&gt;
+    &lt;th scope="col"&gt;電子郵件&lt;/th&gt;
+    &lt;th scope="col"&gt;職稱&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;王小明&lt;/td&gt;
+    &lt;td&gt;紐約&lt;/td&gt;
+    &lt;td&gt;美國&lt;/td&gt;
+    &lt;td&gt;555-1234&lt;/td&gt;
+    &lt;td&gt;john.doe@example.com&lt;/td&gt;
+    &lt;td&gt;軟體工程師&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;陳曉華&lt;/td&gt;
+    &lt;td&gt;倫敦&lt;/td&gt;
+    &lt;td&gt;英國&lt;/td&gt;
+    &lt;td&gt;555-5678&lt;/td&gt;
+    &lt;td&gt;jane.smith@example.com&lt;/td&gt;
+    &lt;td&gt;資料科學家&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;李大同&lt;/td&gt;
+    &lt;td&gt;巴黎&lt;/td&gt;
+    &lt;td&gt;法國&lt;/td&gt;
+    &lt;td&gt;555-9012&lt;/td&gt;
+    &lt;td&gt;peter.jones@example.com&lt;/td&gt;
+    &lt;td&gt;專案經理&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;林美玲&lt;/td&gt;
+    &lt;td&gt;東京&lt;/td&gt;
+    &lt;td&gt;日本&lt;/td&gt;
+    &lt;td&gt;555-3456&lt;/td&gt;
+    &lt;td&gt;mary.brown@example.com&lt;/td&gt;
+    &lt;td&gt;行銷專員&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+			</pre>
+
+<div class="table-scroll">
+<table class="lesson-table">
+    <colgroup>
+      <col style="background-color: lightyellow; width:15%;"/>
+      <col span="2" style="background-color: #d7d9f2; width:10%;" />
+      <col span="3" style="background-color: #ffe8d4; width:20%" />
+    </colgroup>
+	
+  <tr>
+    <th scope="col">姓名</th>
+    <th scope="col">城市</th>
+    <th scope="col">國家</th>
+    <th scope="col">電話</th>
+    <th scope="col">電子郵件</th>
+    <th scope="col">職稱</th>
+  </tr>
+  <tr>
+    <td>王小明</td>
+    <td>紐約</td>
+    <td>美國</td>
+    <td>555-1234</td>
+    <td>john.doe@example.com</td>
+    <td>軟體工程師</td>
+  </tr>
+  <tr>
+    <td>陳曉華</td>
+    <td>倫敦</td>
+    <td>英國</td>
+    <td>555-5678</td>
+    <td>jane.smith@example.com</td>
+    <td>資料科學家</td>
+  </tr>
+  <tr>
+    <td>李大同</td>
+    <td>巴黎</td>
+    <td>法國</td>
+    <td>555-9012</td>
+    <td>peter.jones@example.com</td>
+    <td>專案經理</td>
+  </tr>
+  <tr>
+    <td>林美玲</td>
+    <td>東京</td>
+    <td>日本</td>
+    <td>555-3456</td>
+    <td>mary.brown@example.com</td>
+    <td>行銷專員</td>
+  </tr>
+</table>
+</div>
+
+  <p>colgroup 詳細設定可以參考：<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/colgroup">&lt;colgroup&gt;: The Table Column Group element</a></p>
+
+			<h2>參考</h2>
+			<ul>
+				<li>w3schools - <a href="https://www.w3schools.com/html/html_tables.asp">HTML Tables</a></li>
+			</ul>
+
+			<!-- --------------------------------------------------------  -->
+		</div> <!-- #main End Here -->
+	</div> <!-- Content End here -->
+	<div id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</div>
+
+<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

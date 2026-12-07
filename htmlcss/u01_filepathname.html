@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML & CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.6fr_1.4fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML & CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</div>
+	<!-- Content Start here -->
+	<div class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout" id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+		<div id="main" class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+		<!-- --------------------------------------------------------  -->
+
+        <h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">網頁檔案命名規則與路徑設定</h1>
+		
+        <h2>網頁檔案的命名慣例</h2>
+
+		<p>為了提升可讀性及跨平台維護性，本課程建議網頁檔案與資料夾名稱採用以下命名慣例：</p>
+
+		<p class="keyitem naming-rule">使用小寫英文字母、數字、連字號（-）及底線（_），並建議以英文字母開頭。</p>
+
+		<p>檔名與資料夾名稱在技術上可以包含空格或中文，但網址需要正確編碼，且跨平台處理較不方便，因此<span class="text-rose-700 font-semibold">建議避免使用空格及中文</span>。</p>
+
+		<p><code>id</code> 與 <code>class</code> 是 HTML 屬性，命名規則不完全等同檔名。建議也採用一致、易讀的英文命名；<code>class</code> 屬性可用空格分隔多個類別名稱。</p>
+
+		<p>網頁檔案的副檔名使用小寫的 html，其他的圖片等的副檔名，也建議一律使用小寫。</p>
+
+		<p class="desc">說明：在 Windows 檔案系統中，檔案名稱通常不區分大小寫，因此大小寫不同的同名檔案會被視為同一檔案。但大多數主機使用的系統（例如 Linux）會區分大小寫。因此，網站內的檔案名稱及副檔名建議一律使用小寫。</p>
+
+		<p>網站中已被設定連結使用的檔案，不能隨意改名換位，如果需要改名換位，所有相關使用到的路徑 與檔名也必須跟著修改。</p>
+
+
+        <section class="lesson-section">
+    <h2>網址與檔案的對應</h2>
+    <p>瀏覽器會依網址向伺服器提出請求；伺服器再依網站設定，決定要讀取哪個檔案或交由哪個程式處理。</p>
+
+    <section class="lesson-subsection">
+        <h3 class="lesson-subtitle">文件根目錄 Document Root</h3>
+        <p>文件根目錄是網頁伺服器為網站設定的公開檔案目錄。以一般靜態網站為例，伺服器會依網址路徑，在這個目錄中尋找對應檔案。實際位置與目錄名稱依主機或託管服務而異。</p>
+        <p>常見目錄名稱包括以下幾種，但名稱沒有固定標準：</p>
+        <ul class="root-name-list">
+            <li><code>htdocs</code></li>
+            <li><code>public_html</code></li>
+            <li><code>www</code></li>
+            <li><code>web</code></li>
+        </ul>
+        <p>若網址所對應的資源不存在，伺服器通常會回傳 HTTP <code>404 Not Found</code> 狀態；網站也可以另外設定自訂錯誤頁面。</p>
+    </section>
+
+    <div class="info-grid">
+        <section class="info-card">
+            <h3 class="lesson-subtitle">首頁名稱</h3>
+            <p>當網址指向某個目錄而未指定檔名時，伺服器通常會依設定尋找預設文件，例如 <code>index.html</code> 或 <code>index.php</code>。預設文件名稱由伺服器設定決定，並非瀏覽器固定指定。</p>
+            <p>多數網站使用 <code>index</code> 作為首頁檔名；若使用其他名稱，需確認伺服器或網站框架已設定相應的預設文件。</p>
+        </section>
+        <section class="info-card">
+            <h3 class="lesson-subtitle">網頁子目錄</h3>
+            <p>網站可以在文件根目錄下建立子目錄來整理網頁與資源。以根目錄中的 <code>images/</code> 為例，圖片網址可能是 <code>/images/logo.png</code>；伺服器再依其設定尋找對應檔案。</p>
+            <p>若網站部署在網域的子目錄，網址與實體檔案的對應方式可能不同，需依網站及伺服器設定確認。</p>
+        </section>
+    </div>
+
+    <section class="lesson-subsection">
+        <h3 class="lesson-subtitle">網址與實體檔案路徑的對應</h3>
+        <p>以下假設網站網址為 <code>https://example.com</code>，文件根目錄設定在主機的 <code>/var/www/html</code>，而且伺服器直接依路徑提供靜態檔案，沒有額外的路由或重寫規則：</p>
+        <div class="lesson-table-wrap">
+            <table class="lesson-table">
+                <thead><tr><th scope="col">瀏覽器請求的網址</th><th scope="col">伺服器對應的檔案</th><th scope="col">說明</th></tr></thead>
+                <tbody>
+                    <tr><td><code>https://example.com/</code></td><td><code>/var/www/html/index.html</code></td><td>目錄網址通常會依伺服器設定載入預設文件。</td></tr>
+                    <tr><td><code>https://example.com/about.html</code></td><td><code>/var/www/html/about.html</code></td><td>讀取文件根目錄中的 <code>about.html</code>。</td></tr>
+                    <tr><td><code>https://example.com/images/logo.png</code></td><td><code>/var/www/html/images/logo.png</code></td><td>讀取 <code>images</code> 子目錄中的圖片。</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="example-note">實際網站可能使用應用程式路由、URL 重寫或其他伺服器設定，因此網址不一定直接對應到同名的實體檔案。</p>
+    </section>
+
+    <section class="lesson-subsection">
+        <h3 class="lesson-subtitle">常見內頁檔名與網址路徑範例</h3>
+        <p>以下是常見的命名方式，僅供規劃參考，並非固定標準。網址路徑（slug）通常需要由伺服器或網站框架設定。</p>
+        <div class="lesson-table-wrap">
+            <table class="lesson-table page-name-table">
+
+                <thead><tr><th scope="col">頁面用途</th><th scope="col">靜態檔名範例</th><th scope="col">網址路徑範例</th><th scope="col">備註</th></tr></thead>
+                <tbody>
+                    <tr><td>關於我們／品牌故事</td><td><code>about.html</code></td><td><code>/about</code>、<code>/about-us</code></td><td>可依網站語氣與受眾選擇簡短或較明確的路徑。</td></tr>
+                    <tr><td>服務項目／解決方案</td><td><code>services.html</code></td><td><code>/services</code></td><td>以產品為主的網站也可能使用 <code>products</code> 或 <code>solutions</code>。</td></tr>
+                    <tr><td>作品集／案例</td><td><code>portfolio.html</code></td><td><code>/portfolio</code></td><td>也可依內容使用 <code>projects</code> 或 <code>case-studies</code>。</td></tr>
+                    <tr><td>單一作品內頁</td><td><code>portfolio/project-name.html</code></td><td><code>/portfolio/project-name</code></td><td>不含副檔名的路徑通常需要伺服器或框架設定。</td></tr>
+                    <tr><td>最新消息／部落格</td><td><code>blog.html</code> 或 <code>news.html</code></td><td><code>/blog</code> 或 <code>/news</code></td><td>可依內容是知識文章或公告新聞選擇名稱。</td></tr>
+                    <tr><td>常見問題</td><td><code>faq.html</code></td><td><code>/faq</code></td><td>FAQ 是 Frequently Asked Questions 的縮寫。</td></tr>
+                    <tr><td>團隊成員</td><td><code>team.html</code></td><td><code>/team</code> 或 <code>/our-team</code></td><td>內容較少時，也可以整合到關於我們頁面。</td></tr>
+                    <tr><td>價目表／方案費用</td><td><code>pricing.html</code></td><td><code>/pricing</code></td><td>常見於 SaaS、課程或服務方案網站。</td></tr>
+                    <tr><td>聯絡我們</td><td><code>contact.html</code></td><td><code>/contact</code> 或 <code>/contact-us</code></td><td>使用簡短、容易辨識的名稱即可。</td></tr>
+                    <tr><td>隱私權政策／服務條款</td><td><code>privacy-policy.html</code>、<code>terms.html</code></td><td><code>/privacy-policy</code>、<code>/terms</code></td><td>通常會放在頁尾；具體法規或平台要求應另行確認。</td></tr>
+                    <tr><td>找不到頁面</td><td><code>404.html</code></td><td>依託管平台設定</td><td>部分靜態託管平台支援根目錄的<code>404.html</code>。</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="lesson-subsection">
+        <h3 class="lesson-subtitle">專案資料夾結構範例</h3>
+        <p>以下是一種靜態多頁網站的整理方式，並非唯一標準。使用 Vite 等建置工具時，來源檔案、公開資源與輸出目錄會依專案設定而有所不同。</p>
+        <pre class="tree-diagram"><code>project-root/                      # 專案根目錄
+├── index.html                     # 網站首頁
+├── about.html                     # 關於我們頁面
+├── services.html                  # 服務項目頁面
+├── portfolio.html                 # 作品集總覽頁
+├── portfolio/                     # 作品內頁的資料夾
+│   └── project-name.html          # 單一作品的詳細介紹頁
+├── contact.html                   # 聯絡我們頁面
+├── 404.html                       # 找不到頁面時顯示的錯誤頁
+├── assets/                        # 網站使用的靜態資源
+│   ├── css/                       # CSS 樣式表資料夾
+│   │   └── styles.css             # 網站共用樣式
+│   ├── js/                        # JavaScript 程式資料夾
+│   │   └── main.js                # 網站互動功能
+│   └── images/                    # 圖片資源資料夾
+│       └── hero-banner.webp       # 範例：首頁橫幅圖片
+└── robots.txt                     # 提供搜尋引擎爬蟲讀取的規則</code></pre>
+        <p class="example-note"><code>robots.txt</code> 可用來提供搜尋引擎爬蟲規則；是否需要及如何設定，依網站需求而定。</p>
+    </section>
+</section>
+<h2>相對路徑、根目錄相對路徑與絕對 URL</h2>
+
+		<div class="grid gap-4">
+			<p class="path-card"><strong>相對路徑</strong><br>以目前網頁所在位置為參考基礎。例如 <code>images/paris.jpg</code> 會從目前網頁所在目錄尋找檔案。</p>
+
+			<p class="path-card"><strong>根目錄相對路徑</strong><br>以網站來源（origin）的根目錄為參考基礎，路徑以 <code>/</code> 開頭，例如 <code>/images/paris.jpg</code>。若網站部署在子目錄，這種路徑不會自動加上該子目錄。</p>
+
+			<p class="path-card"><strong>絕對 URL</strong><br>包含通訊協定與主機名稱的完整網址，例如 <code>https://example.com/images/paris.jpg</code>，常用於連結外部網站的資源。</p>
+		</div>
+
+		<p class="item">建立路徑時會使用以下特殊符號：</p>
+		<ul class="lesson-list list-disc">
+			<li>『.』 — 代表<span class="keyitem">目前所在</span>的目錄位置。</li>
+			<li>『..』 — 代表<span class="keyitem">上一層</span>的目錄位置。</li>
+			<li>『/』 — 用來分隔路徑中的目錄名稱；若位於路徑開頭，則代表網站來源的根目錄。</li>
+		</ul>
+
+		<p class="item">例如，以下是不同類型的路徑：</p>
+		<ul class="path-examples list-disc">
+			<li>相對路徑
+				<ul class="list-[circle]">
+					<li><code>about.html</code> — 相同目錄下的 about.html 檔案</li>
+					<li><code>./about.html</code> — 相同目錄下的 about.html 檔案</li>
+					<li><code>company/about.html</code> — company 目錄下的 about.html</li>
+					<li><code>./company/about.html</code> — company 目錄下的 about.html</li>
+					<li><code>../index.html</code> — 上一層目錄下的 index.html</li>
+					<li><code>../company/index.html</code> — 上一層目錄的 company 目錄下的 index.html</li>
+				</ul>
+			</li>
+			<li>根目錄相對路徑
+				<ul class="list-[circle]">
+					<li><code>/about.html</code> — 根目錄下的 about.html</li>
+					<li><code>/company/about.html</code> — 根目錄下 company 目錄的 about.html</li>
+				</ul>
+			</li>
+			<li>絕對 URL（外部資源範例）
+				<ul class="list-[circle] break-all">
+					<li>https://elearning2.wzu.edu.tw/base/10001/door/tpl/logo2.png — 雲端學園的 LOGO 圖</li>
+					<li>https://a001.wzu.edu.tw/datas/upload/Pictures/wzlogo_2020.png — 文藻的 LOGO 圖</li>
+					<li>https://b002.wzu.edu.tw/front/Wenzao_logo_1.png — 文藻的 LOGO 圖</li>
+					<li>https://s.yimg.com/cv/apiv2/twfrontpage/logo/Yahoo-TW-desktop-FP@2x.png — Yahoo! 奇摩的 LOGO 圖</li>
+				</ul>
+			</li>
+		</ul>
+
+		<p>網站內的資源可依部署方式選用相對路徑或根目錄相對路徑；若網站可能部署在網域的子目錄，使用相對路徑通常較容易攜帶。連結到外部網站時，使用包含網域名稱的絕對 URL。</p>
+
+		<p class="item">實例練習：使用相對路徑完成以下空格。</p>
+		<pre class="tree-diagram">
+.
+├── index.html
+├── images/
+│   ├── paris.jpg
+│   └── newyork.jpg
+├── css/
+│   ├── styles.css
+│   └── main.css
+└── src/
+	├── about.html
+	├── contact.html
+	└── services/
+		├── booking.html
+		└── storing.html
+			</pre>
+
+		<div class="exercise">
+			<section class="exercise-card">
+				<h3>在 index.html 中引用以下檔案，應使用什麼路徑？</h3>
+					<ol type="I" class="exercise-questions list-[upper-roman]">
+						<li>paris.jpg - &lt;img src="<input type="text" id="qa1" aria-label="index.html 中 paris.jpg 的路徑">" alt=""&gt;<span id="ma1" style="display:none;">✔️</span></li>
+						<li>newyork.jpg - &lt;img src="<input type="text" id="qa2" aria-label="index.html 中 newyork.jpg 的路徑">" alt=""&gt;<span id="ma2" style="display:none;">✔️</span></li>
+						<li>styles.css - &lt;link  rel="stylesheet" href="<input type="text" id="qa3" aria-label="index.html 中 styles.css 的路徑">"&gt;<span id="ma3" style="display:none;">✔️</span></li>
+						<li>main.css - &lt;link  rel="stylesheet" href="<input type="text" id="qa4" aria-label="index.html 中 main.css 的路徑">"&gt;<span id="ma4" style="display:none;">✔️</span></li>
+						<li>about.html - &lt;a href="<input type="text" id="qa5" aria-label="index.html 中 about.html 的路徑">"&gt;about&lt;/a&gt;<span id="ma5" style="display:none;">✔️</span></li>
+						<li>contact.html - &lt;a href="<input type="text" id="qa6" aria-label="index.html 中 contact.html 的路徑">"&gt;contact&lt;/a&gt;<span id="ma6" style="display:none;">✔️</span></li>
+						<li>booking.html - &lt;a href="<input type="text" id="qa7" aria-label="index.html 中 booking.html 的路徑">"&gt;booking&lt;/a&gt;<span id="ma7" style="display:none;">✔️</span></li>
+						<li>storing.html - &lt;a href="<input type="text" id="qa8" aria-label="index.html 中 storing.html 的路徑">"&gt;storing&lt;/a&gt;<span id="ma8" style="display:none;">✔️</span></li>
+					</ol>
+			</section>
+			<section class="exercise-card">
+				<h3>在 about.html 中引用以下檔案，應使用什麼路徑？</h3>
+					<ol type="I" class="exercise-questions list-[upper-roman]">
+						<li>paris.jpg - &lt;img src="<input type="text" id="qb1" aria-label="about.html 中 paris.jpg 的路徑">" alt=""&gt;<span id="mb1" style="display:none;">✔️</span></li>
+						<li>newyork.jpg - &lt;img src="<input type="text" id="qb2" aria-label="about.html 中 newyork.jpg 的路徑">" alt=""&gt;<span id="mb2" style="display:none;">✔️</span></li>
+						<li>styles.css - &lt;link  rel="stylesheet" href="<input type="text" id="qb3" aria-label="about.html 中 styles.css 的路徑">"&gt;<span id="mb3" style="display:none;">✔️</span></li>
+						<li>main.css - &lt;link  rel="stylesheet" href="<input type="text" id="qb4" aria-label="about.html 中 main.css 的路徑">"&gt;<span id="mb4" style="display:none;">✔️</span></li>
+						<li>index.html - &lt;a href="<input type="text" id="qb5" aria-label="about.html 中 index.html 的路徑">"&gt;index&lt;/a&gt;<span id="mb5" style="display:none;">✔️</span></li>
+						<li>contact.html - &lt;a href="<input type="text" id="qb6" aria-label="about.html 中 contact.html 的路徑">"&gt;contact&lt;/a&gt;<span id="mb6" style="display:none;">✔️</span></li>
+						<li>booking.html - &lt;a href="<input type="text" id="qb7" aria-label="about.html 中 booking.html 的路徑">"&gt;booking&lt;/a&gt;<span id="mb7" style="display:none;">✔️</span></li>
+						<li>storing.html - &lt;a href="<input type="text" id="qb8" aria-label="about.html 中 storing.html 的路徑">"&gt;storing&lt;/a&gt;<span id="mb8" style="display:none;">✔️</span></li>
+					</ol>
+			</section>
+			<section class="exercise-card">
+				<h3>在 booking.html 中引用以下檔案，應使用什麼路徑？</h3>
+					<ol type="I" class="exercise-questions list-[upper-roman]">
+						<li>paris.jpg - &lt;img src="<input type="text" id="qc1" aria-label="booking.html 中 paris.jpg 的路徑">" alt=""&gt;<span id="mc1" style="display:none;">✔️</span></li>
+						<li>newyork.jpg - &lt;img src="<input type="text" id="qc2" aria-label="booking.html 中 newyork.jpg 的路徑">" alt=""&gt;<span id="mc2" style="display:none;">✔️</span></li>
+						<li>styles.css - &lt;link  rel="stylesheet" href="<input type="text" id="qc3" aria-label="booking.html 中 styles.css 的路徑">"&gt;<span id="mc3" style="display:none;">✔️</span></li>
+						<li>main.css - &lt;link  rel="stylesheet" href="<input type="text" id="qc4" aria-label="booking.html 中 main.css 的路徑">"&gt;<span id="mc4" style="display:none;">✔️</span></li>
+						<li>index.html - &lt;a href="<input type="text" id="qc5" aria-label="booking.html 中 index.html 的路徑">"&gt;index&lt;/a&gt;<span id="mc5" style="display:none;">✔️</span></li>
+						<li>about.html - &lt;a href="<input type="text" id="qc6" aria-label="booking.html 中 about.html 的路徑">"&gt;about&lt;/a&gt;<span id="mc6" style="display:none;">✔️</span></li>
+						<li>contact.html - &lt;a href="<input type="text" id="qc7" aria-label="booking.html 中 contact.html 的路徑">"&gt;contact&lt;/a&gt;<span id="mc7" style="display:none;">✔️</span></li>
+						<li>storing.html - &lt;a href="<input type="text" id="qc8" aria-label="booking.html 中 storing.html 的路徑">"&gt;storing&lt;/a&gt;<span id="mc8" style="display:none;">✔️</span></li>
+					</ol>
+			</section>
+		</div>
+
+
+		<!-- --------------------------------------------------------  -->
+		</div>  <!-- #main End Here -->
+	</div>	<!-- Content End here -->
+
+	<script>
+const answers = {
+	qa1: { accepted: ['images/paris.jpg', './images/paris.jpg'], marker: 'ma1' },
+	qa2: { accepted: ['images/newyork.jpg', './images/newyork.jpg'], marker: 'ma2' },
+	qa3: { accepted: ['css/styles.css', './css/styles.css'], marker: 'ma3' },
+	qa4: { accepted: ['css/main.css', './css/main.css'], marker: 'ma4' },
+	qa5: { accepted: ['src/about.html', './src/about.html'], marker: 'ma5' },
+	qa6: { accepted: ['src/contact.html', './src/contact.html'], marker: 'ma6' },
+	qa7: { accepted: ['src/services/booking.html', './src/services/booking.html'], marker: 'ma7' },
+	qa8: { accepted: ['src/services/storing.html', './src/services/storing.html'], marker: 'ma8' },
+	qb1: { accepted: ['../images/paris.jpg'], marker: 'mb1' },
+	qb2: { accepted: ['../images/newyork.jpg'], marker: 'mb2' },
+	qb3: { accepted: ['../css/styles.css'], marker: 'mb3' },
+	qb4: { accepted: ['../css/main.css'], marker: 'mb4' },
+	qb5: { accepted: ['../index.html'], marker: 'mb5' },
+	qb6: { accepted: ['contact.html', './contact.html'], marker: 'mb6' },
+	qb7: { accepted: ['services/booking.html', './services/booking.html'], marker: 'mb7' },
+	qb8: { accepted: ['services/storing.html', './services/storing.html'], marker: 'mb8' },
+	qc1: { accepted: ['../../images/paris.jpg'], marker: 'mc1' },
+	qc2: { accepted: ['../../images/newyork.jpg'], marker: 'mc2' },
+	qc3: { accepted: ['../../css/styles.css'], marker: 'mc3' },
+	qc4: { accepted: ['../../css/main.css'], marker: 'mc4' },
+	qc5: { accepted: ['../../index.html'], marker: 'mc5' },
+	qc6: { accepted: ['../about.html'], marker: 'mc6' },
+	qc7: { accepted: ['../contact.html'], marker: 'mc7' },
+	qc8: { accepted: ['storing.html', './storing.html'], marker: 'mc8' }
+};
+
+for (const [inputId, answer] of Object.entries(answers)) {
+	const input = document.getElementById(inputId);
+	const marker = document.getElementById(answer.marker);
+
+	input.addEventListener('input', () => {
+		marker.style.display = answer.accepted.includes(input.value.trim()) ? 'inline' : 'none';
+	});
+}
+	</script>
+
+	<div id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</div>
+
+
+<script src="assets/lesson-nav.js"></script>
+</body>
+</html>

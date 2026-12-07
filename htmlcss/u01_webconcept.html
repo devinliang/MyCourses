@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML & CSS Course</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+    <div id="header"
+        class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+        <div class="relative z-10 flex items-center justify-center p-5">
+            <img src="assets/images/web.svg" alt="web"
+                class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+        </div>
+        <div class="head_text relative z-10 text-center md:text-left">
+            <h1 class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl lg:text-5xl">HTML &
+                CSS 教學課程</h1>
+            <p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+        </div>
+    </div>
+    <!-- Content Start here -->
+    <div class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout"
+        id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+        <div id="main"
+            class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+            <!-- --------------------------------------------------------  -->
+
+            <h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">網站與網頁
+            </h1>
+            <h2
+                class="mb-3.5 mt-[34px] flex items-center gap-3 border-l-[5px] border-cyan-400 pl-3 text-2xl font-bold leading-snug md:mt-[42px] md:text-[28px]">
+                World Wide Web</h2>
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">全球資訊網 World Wide Web, 簡稱 WWW,
+                是一個透過網際網路存取的資訊服務系統。
+                當我們打開電腦, 使用瀏覽器, 查看今天的天氣、新聞、以及各式各樣的網頁等, 所使用的服務即是World Wide Web。</p>
+
+            <h2
+                class="mb-3.5 mt-[34px] flex items-center gap-3 border-l-[5px] border-cyan-400 pl-3 text-2xl font-bold leading-snug md:mt-[42px] md:text-[28px]">
+                WWW 架構</h2>
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">WWW
+                常以主從式架構（Client-Server）提供網頁服務。瀏覽器（用戶端）透過網路向網頁伺服器提出請求；伺服器回應後，瀏覽器解析收到的內容並呈現頁面。</p>
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">提供這類服務常見的組成部分包括：</p>
+            <ul
+                class="my-3.5 mb-[22px] list-disc rounded-[14px] border border-slate-200 bg-slate-50 p-4 pl-11 [&>li]:my-1 [&>li]:pl-1 [&>li::marker]:font-bold [&>li::marker]:text-blue-600">
+                <li>瀏覽器 Browser </li>
+                <li>網路連線 Network</li>
+                <li>網頁伺服器 Web Server</li>
+            </ul>
+            <figure class="my-6 overflow-hidden rounded-2xl border border-cyan-100 bg-slate-50 p-3 shadow-sm md:p-5">
+                <img src="assets/images/www-architecture.svg" alt="瀏覽器與網頁伺服器透過網路連線互相傳送 HTTP 或 HTTPS 請求與回應。"
+                    class="mx-auto block h-auto w-full max-w-[920px]">
+                <figcaption class="mt-2 text-center text-sm text-slate-500">網路連線負責傳遞瀏覽器與網頁伺服器之間的請求和回應。</figcaption>
+            </figure>
+
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">瀏覽器 Browser 常見的工作流程包含：</p>
+            <ul
+                class="my-3.5 mb-[22px] list-disc rounded-[14px] border border-slate-200 bg-slate-50 p-4 pl-11 [&>li]:my-1 [&>li]:pl-1 [&>li::marker]:font-bold [&>li::marker]:text-blue-600">
+                <li>根據網址或連結，透過 HTTP 或 HTTPS 向伺服器提出請求</li>
+                <li>接收並讀取伺服器回傳的 HTML 與相關資源，例如 CSS、JavaScript 和圖片</li>
+                <li>解析文件及資源，再將網頁呈現於畫面</li>
+            </ul>
+            <figure class="my-6 overflow-hidden rounded-2xl border border-cyan-100 bg-slate-50 p-3 shadow-sm md:p-5">
+                <img src="assets/images/browser-process.svg" alt="瀏覽器運作流程：透過 HTTP 或 HTTPS 向伺服器請求資源、接收回應，再解析內容並呈現網頁。"
+                    class="mx-auto block h-auto w-full max-w-[920px]">
+                <figcaption class="mt-2 text-center text-sm text-slate-500">瀏覽器透過 HTTP 或 HTTPS 向伺服器取得網頁資料，再解析並呈現內容。
+                </figcaption>
+            </figure>
+
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">瀏覽器與伺服器透過網路交換請求與回應。常見的網頁傳輸協定是 HTTP 與
+                HTTPS：HTTP 本身不會加密傳輸內容；HTTPS 使用 TLS 保護連線，提供傳輸內容的加密與完整性保護，並驗證伺服器身分。網站通常應使用 HTTPS，以保護瀏覽器與伺服器之間的通訊。
+            </p>
+
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">在網路上提供服務的主機稱為伺服器
+                Server，其中提供網頁服務的稱為網頁伺服器 Web Server。收到請求後，網頁伺服器可能直接回傳靜態檔案，也可能交由應用程式處理或查詢資料，再將產生的回應透過網路傳回瀏覽器。
+            </p>
+
+            <h2
+                class="mb-3.5 mt-[34px] flex items-center gap-3 border-l-[5px] border-cyan-400 pl-3 text-2xl font-bold leading-snug md:mt-[42px] md:text-[28px]">
+                前端與後端</h2>
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">在 WWW 應用服務中，通常將瀏覽器端執行的工作稱為前端（Frontend
+                或 Client-side），將伺服器端執行的工作稱為後端（Backend 或 Server-side）。</p>
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">
+                前端常負責表單互動、輸入檢查與介面計算；後端常負責資料庫讀寫與伺服器端的身分驗證。前端檢查可改善使用體驗，但不能取代伺服器端驗證，因為用戶端的程式與資料可能被修改。有些功能則需前後端合作，例如透過
+                AJAX（非同步請求）向伺服器取得或提交資料。</p>
+
+            <h2
+                class="mb-3.5 mt-[34px] flex items-center gap-3 border-l-[5px] border-cyan-400 pl-3 text-2xl font-bold leading-snug md:mt-[42px] md:text-[28px]">
+                網站與網頁</h2>
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">網站（website）可由一或多個網頁（web
+                page）及相關資源組成。網頁是瀏覽器呈現的文件，通常以 HTML 描述結構，並可引用 CSS、JavaScript、圖片等資源。使用者通常透過網址（URL）存取網站；網址中的網域名稱可經由 DNS
+                查詢對應的 IP 位址，讓瀏覽器找到伺服器。</p>
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">在簡單的靜態網站中，網頁伺服器通常會設定「網頁文件根目錄（document
+                root）」，將其中允許公開的檔案提供給瀏覽器存取。動態網站也可能由應用程式產生回應，因此網頁內容不一定對應到根目錄中的單一檔案。</p>
+
+            <h2
+                class="mb-3.5 mt-[34px] flex items-center gap-3 border-l-[5px] border-cyan-400 pl-3 text-2xl font-bold leading-snug md:mt-[42px] md:text-[28px]">
+                網頁的構成要素</h2>
+            <p class="mb-4 text-base leading-[1.9] text-slate-600 md:text-[17px]">HTML、CSS 與 JavaScript
+                是網頁常見的技術分工，但不是每個網頁都必須同時使用三者：</p>
+            <ul
+                class="my-3.5 mb-[22px] list-disc rounded-[14px] border border-slate-200 bg-slate-50 p-4 pl-11 [&>li]:my-1 [&>li]:pl-1 [&>li::marker]:font-bold [&>li::marker]:text-blue-600">
+                <li>HTML - 描述網頁的結構與內容。</li>
+                <li>CSS - 控制網頁的視覺樣式與版面，也可設定轉場和動畫。</li>
+                <li>JavaScript - 程式語言，常用於前端互動，也可在伺服器端執行。</li>
+            </ul>
+
+            <h2
+                class="mb-3.5 mt-[34px] flex items-center gap-3 border-l-[5px] border-cyan-400 pl-3 text-2xl font-bold leading-snug md:mt-[42px] md:text-[28px]">
+                參考網站</h2>
+            <ul
+                class="my-3.5 mb-[22px] list-disc rounded-[14px] border border-slate-200 bg-slate-50 p-4 pl-11 [&>li]:my-1 [&>li]:pl-1 [&>li::marker]:font-bold [&>li::marker]:text-blue-600">
+                <li>W3C - <a
+                        class="font-semibold text-blue-700 underline decoration-1 underline-offset-4 transition hover:text-blue-900 hover:decoration-cyan-400"
+                        href="https://www.w3.org">https://www.w3.org</a></li>
+                <li>維基百科 - <a
+                        class="font-semibold text-blue-700 underline decoration-1 underline-offset-4 transition hover:text-blue-900 hover:decoration-cyan-400"
+                        href="https://zh.m.wikipedia.org/zh-tw/万维网">全球資訊網</a></li>
+            </ul>
+
+
+            <h2
+                class="mb-3.5 mt-[34px] flex items-center gap-3 border-l-[5px] border-cyan-400 pl-3 text-2xl font-bold leading-snug md:mt-[42px] md:text-[28px]">
+                課後練習</h2>
+            <form id="quiz-form" data-quiz-key="webconcept">
+                <div id="quiz-container">
+                    <fieldset aria-labelledby="webconcept-question-1">
+                        <p class="question-title" id="webconcept-question-1">1. 關於 World Wide Web（WWW）與網際網路的關係，哪一項正確？
+                        </p>
+                        <label><input type="radio" name="q1" value="a" required> WWW 和網際網路是完全相同的名稱</label>
+                        <label><input type="radio" name="q1" value="b"> WWW 是透過網際網路存取資訊的服務系統</label>
+                        <label><input type="radio" name="q1" value="c"> WWW 只用來傳送電子郵件</label>
+                        <label><input type="radio" name="q1" value="d"> WWW 不需要網路連線</label>
+                    </fieldset>
+                    <fieldset aria-labelledby="webconcept-question-2">
+                        <p class="question-title" id="webconcept-question-2">2. WWW 架構中的網路連線，主要負責什麼？</p>
+                        <label><input type="radio" name="q2" value="a" required> 儲存網站的所有網頁</label>
+                        <label><input type="radio" name="q2" value="b"> 取代瀏覽器解析並呈現網頁</label>
+                        <label><input type="radio" name="q2" value="c"> 在瀏覽器與網頁伺服器之間傳遞請求和回應</label>
+                        <label><input type="radio" name="q2" value="d"> 自動驗證使用者的帳號密碼</label>
+                    </fieldset>
+                    <fieldset aria-labelledby="webconcept-question-3">
+                        <p class="question-title" id="webconcept-question-3">3. 瀏覽器載入網頁時，通常會如何運作？</p>
+                        <label><input type="radio" name="q3" value="a" required> 發出請求、接收伺服器回應，再解析內容並呈現網頁</label>
+                        <label><input type="radio" name="q3" value="b"> 只將網址顯示在畫面上，不接收伺服器資料</label>
+                        <label><input type="radio" name="q3" value="c"> 由網路連線直接替使用者繪製網頁</label>
+                        <label><input type="radio" name="q3" value="d"> 將所有網頁內容儲存在網頁伺服器中</label>
+                    </fieldset>
+                    <fieldset aria-labelledby="webconcept-question-4">
+                        <p class="question-title" id="webconcept-question-4">4. HTTPS 相較於 HTTP，主要提供什麼保護？</p>
+                        <label><input type="radio" name="q4" value="a" required> 保證網站內容一定正確且沒有錯誤</label>
+                        <label><input type="radio" name="q4" value="b"> 取代網頁伺服器，不再需要主機</label>
+                        <label><input type="radio" name="q4" value="c"> 保證網站永遠不會遭到攻擊</label>
+                        <label><input type="radio" name="q4" value="d"> 使用 TLS 保護連線，提供加密、完整性保護及伺服器身分驗證</label>
+                    </fieldset>
+                    <fieldset aria-labelledby="webconcept-question-5">
+                        <p class="question-title" id="webconcept-question-5">5. 為什麼重要的輸入資料驗證不能只在前端執行？</p>
+                        <label><input type="radio" name="q5" value="a" required> 因為瀏覽器無法讀取使用者輸入</label>
+                        <label><input type="radio" name="q5" value="b"> 因為用戶端程式與資料可能被修改，仍須由伺服器驗證</label>
+                        <label><input type="radio" name="q5" value="c"> 因為前端只能連接資料庫</label>
+                        <label><input type="radio" name="q5" value="d"> 因為伺服器不能接收表單資料</label>
+                    </fieldset>
+                </div>
+                <button
+                    class="mr-2 rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                    id="submit-button" type="submit">提交測驗</button>
+                <button
+                    class="rounded-lg bg-slate-200 px-5 py-2.5 font-semibold text-slate-800 transition hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
+                    id="reset-button" type="reset">重新作答</button>
+            </form>
+            <div id="results-container" class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4" hidden>
+                <p id="results" class="m-0 font-semibold text-slate-800" role="status" aria-live="polite"></p>
+            </div>
+
+
+
+            <!-- --------------------------------------------------------  -->
+        </div> <!-- #main End Here -->
+    </div> <!-- Content End here -->
+    <div id="footer" class="bg-slate-900 px-6 py-7 text-center text-sm text-slate-300">
+        <p class="my-1">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+        <p class="my-1">Department of Digital Content Application & Management, Wenzao Ursuline University of Languages
+        </p>
+    </div>
+
+    <script src="assets/quiz.js"></script>
+<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

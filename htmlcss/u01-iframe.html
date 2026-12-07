@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML &amp; CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.6fr_1.4fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</div>
+
+	<main class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout" id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+		<article id="main" class="iframe-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">內嵌框架 iframe</h1>
+			<p><code>&lt;iframe&gt;</code> 可在目前頁面中嵌入另一個 HTML 文件，例如影片播放器或地圖。嵌入內容會在獨立的瀏覽環境中呈現。</p>
+
+			<h2>基本語法</h2>
+			<p>使用 <code>src</code> 指定要嵌入的網址，並提供有意義的 <code>title</code>，讓使用輔助科技的讀者知道框架內容。</p>
+			<pre class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm leading-6 text-slate-100"><code>&lt;iframe
+  src="https://example.com/"
+  title="範例網頁"
+  width="800"
+  height="450"
+  loading="lazy"
+&gt;&lt;/iframe&gt;</code></pre>
+			<ul>
+				<li><code>src</code> — 要嵌入的文件網址。</li>
+				<li><code>title</code> — 框架內容的文字描述，建議每個 iframe 都設定。</li>
+				<li><code>width</code>、<code>height</code> — 以 CSS 像素為單位設定初始寬、高，通常使用整數。</li>
+				<li><code>loading="lazy"</code> — 延後載入畫面下方的嵌入內容，減少初始載入工作。</li>
+				<li><code>allow</code> — 指定 iframe 可使用的瀏覽器功能，只開放內容需要的功能。</li>
+				<li><code>allowfullscreen</code> — 允許嵌入內容使用全螢幕功能。</li>
+				<li><code>referrerpolicy</code> — 控制載入嵌入內容時傳送哪些來源資訊。</li>
+			</ul>
+			<p class="example-note">並非所有網站都允許被嵌入；若載入失敗，可能是對方網站的安全設定所致。舊式 <code>frameborder</code> 屬性已不建議使用，邊框應改用 CSS 設定。</p>
+
+			<h2>嵌入 YouTube 影片</h2>
+			<p>可從 YouTube 的「分享」功能取得嵌入網址，再將網址放入 <code>src</code>。以下範例使用響應式容器，影片會隨容器寬度調整。</p>
+			<pre class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm leading-6 text-slate-100"><code>&lt;div class="embed-frame"&gt;
+  &lt;iframe
+    src="https://www.youtube.com/embed/BUjc1HY7oZU"
+    title="YouTube 影片播放器"
+    width="560"
+    height="315"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+  &gt;&lt;/iframe&gt;
+&lt;/div&gt;</code></pre>
+			<div class="embed-frame">
+				<iframe
+					src="https://www.youtube.com/embed/BUjc1HY7oZU"
+					title="YouTube 影片播放器"
+					width="560"
+					height="315"
+					loading="lazy"
+					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+					allowfullscreen
+					referrerpolicy="strict-origin-when-cross-origin"></iframe>
+			</div>
+			<p class="example-note">以 <code>file://</code> 開啟本機檔案時，YouTube 或地圖等外部內容可能因缺少 HTTP 來源資訊而無法載入；請改用本機伺服器或已部署的網站確認。</p>
+
+			<h2>嵌入 Google 地圖</h2>
+			<p>在 Google 地圖的分享選項中選擇「嵌入地圖」，複製提供的 iframe 程式碼。以下範例嵌入文藻外語大學周邊地圖。</p>
+			<pre class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm leading-6 text-slate-100"><code>&lt;div class="embed-frame embed-frame--map"&gt;
+  &lt;iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4378.187267116509!2d120.31597377741893!3d22.668623987949836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e05164e4184a1%3A0xc3efec4c52f62eb1!2z5paH6Je75aSW6Kqe5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1681118292551!5m2!1szh-TW!2stw"
+    title="文藻外語大學周邊地圖"
+    width="600"
+    height="450"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+  &gt;&lt;/iframe&gt;
+&lt;/div&gt;</code></pre>
+			<div class="embed-frame embed-frame--map">
+				<iframe
+					src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4378.187267116509!2d120.31597377741893!3d22.668623987949836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e05164e4184a1%3A0xc3efec4c52f62eb1!2z5paH6Je75aSW6Kqe5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1681118292551!5m2!1szh-TW!2stw"
+					title="文藻外語大學周邊地圖"
+					width="600"
+					height="450"
+					loading="lazy"
+					allowfullscreen
+					referrerpolicy="strict-origin-when-cross-origin"></iframe>
+			</div>
+
+			<h2>讓 iframe 配合螢幕寬度</h2>
+			<p>固定寬、高可能在窄螢幕造成溢出。可用 CSS 的 <code>aspect-ratio</code> 維持比例，並讓 iframe 填滿容器；影片常用 16:9，地圖可依內容使用 4:3 等比例。</p>
+			<pre class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-sm leading-6 text-slate-100"><code>.embed-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.embed-frame--map {
+  aspect-ratio: 4 / 3;
+}
+
+.embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}</code></pre>
+			<p>跨網域的 iframe 可以顯示外部網頁，但基於同源政策，父頁面的 JavaScript 通常不能直接讀取或操作該網頁的內容。</p>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+<script src="assets/lesson-nav.js"></script>
+</body>
+</html>

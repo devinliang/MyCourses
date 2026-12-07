@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML & CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="web"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="head_text relative z-10 text-center md:text-left">
+			<h1 class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl lg:text-5xl">HTML &
+				CSS 教學課程</h1>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</div>
+	<!-- Content Start here -->
+	<div class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+		<div id="main"
+			class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<!-- --------------------------------------------------------  -->
+
+			<h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">
+				元素、標籤、屬性</h1>
+
+			<h2>元素 Element </h2>
+			<p>HTML 元素（element）是構成網頁的基本單位。一般元素由開始標籤、內容，以及結束標籤組成；結束標籤的名稱與開始標籤相同，並在名稱前加上斜線（/）。元素內容可以是文字，也可以包含其他元素，例如：</p>
+			<pre>
+&lt;h1&gt;文章標題&lt;/h1&gt;</pre>
+			<p>這段標記包含一個 h1 元素：開始標籤是 <span class="keyitem">&lt;h1&gt;</span>，內容是「文章標題」，結束標籤是 <span class="keyitem">&lt;/h1&gt;</span>。</p>
+
+			<pre>
+&lt;p&gt;最好的投資，就是投資你自己。&lt;/p&gt;
+</pre>
+
+			<p>這段標記一個文字段落元素，其中 p 是標籤名稱，開始標籤<span class="keyitem">&lt;p&gt;</span>、文字內容<span class="keyitem">最好的投資，就是投資你自己。</span>與結束標籤<span class="keyitem">&lt;/p&gt;</span>共同構成一個段落元素。</p>
+
+			<p>有些 HTML 元素稱為<span class="keyitem">空元素</span>（void elements），例如 hr、br 和 img。它們代表獨立存在的元素，不是沒有內容的元素，但它們不包含子內容，也沒有結束標籤，直接使用開始標籤即可，例如 <span class="keyitem">&lt;hr&gt;</span> 或 <span class="keyitem">&lt;br&gt;</span>。空元素有時會寫成 <span class="keyitem">&lt;br /&gt;</span>，斜線在 HTML 中不代表關閉元素，也不是必需的。</p>
+			<p>空元素也不同於「沒有內容的成對元素」：例如 <span class="keyitem">&lt;p&gt;&lt;/p&gt;</span> 是有開始與結束標籤、但內容為空的段落元素。</p>
+
+			<h2>標籤 Tag</h2>
+			<p>標籤（tag）是 HTML 原始碼中用來標記元素的語法，例如 <span class="keyitem">&lt;p&gt;</span> 是開始標籤，<span class="keyitem">&lt;/p&gt;</span> 是結束標籤，標籤是組成元素的語法，但不等同於整個元素。</p>
+
+			<ul>
+				<li><b>一般元素</b> - 通常由成對的開始與結束標籤標記內容，例如 <span class="keyitem">&lt;p&gt;文字&lt;/p&gt;</span>。初學時應明確寫出結束標籤，少數元素可依 HTML 規範在特定條件下省略。</li>
+				<li><b>空元素（Void elements）</b>- 只有開始標籤，沒有結束標籤或子內容，例如 <span class="keyitem">&lt;hr&gt;</span>、<span class="keyitem">&lt;br&gt;</span> 和 <span class="keyitem">&lt;img&gt;</span>。</li>
+				<li><b>元素的巢狀結構</b> - 元素可以包含其他元素，例如清單的 ul 元素包含多個 li 元素，ul 和 li 是不同元素，透過父子關係組成清單。
+				</li>
+			</ul>
+
+			<pre data-enlighter-language="html">
+&lt;ul&gt;
+  &lt;li&gt; 項目一 &lt;/li&gt;
+  &lt;li&gt; 項目二 &lt;/li&gt;
+  &lt;li&gt; 項目三 &lt;/li&gt;
+  &lt;li&gt; 項目四 &lt;/li&gt;  
+&lt;/ul&gt;
+</pre>
+
+			呈現結果
+			<blockquote
+				class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+				<ul class="m-0 list-disc pl-6">
+					<li>項目一</li>
+					<li>項目二</li>
+					<li>項目三</li>
+					<li>項目四</li>
+				</ul>
+			</blockquote>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">成對標籤的設定原則</h3>
+			<ul>
+				<li><b>順序原則</b> - 一般成對元素先寫開始標籤，再寫結束標籤。</li>
+				<li><b>對應原則</b> - 結束標籤應與對應的開始標籤名稱相同，除非是空元素(void elements)標籤沒有結束標籤。</li>
+				<li><b>巢狀原則</b> - 元素彼此包含時，標籤必須依照後進先出的順序正確關閉，不能交錯配對。例如 <span class="keyitem">&lt;p&gt;&lt;strong&gt;重要內容&lt;/strong&gt;&lt;/p&gt;</span> 中，先開啟的 p 最後關閉。</li>
+			</ul>
+
+			<h2>屬性 Attribute</h2>
+			<p>屬性（attribute）用來為元素提供額外資訊，寫在開始標籤中。常見格式是 <span class="keyitem">name="value"</span>：name 是屬性名稱，value 是屬性值。屬性名稱不加引號；屬性值可用單引號或雙引號，也可在符合語法條件時不加引號。為了清楚且避免空格等字元造成問題，建議一律使用雙引號。</p>
+			<ul>
+				<li>屬性寫在元素的開始標籤中，不寫在結束標籤中；一個開始標籤可依規範使用多個屬性。</li>
+				<li>有些屬性適用於多種元素，例如 id、class、lang；有些只適用於特定元素，例如 a 的 href，以及 img 的 src 和 alt。</li>
+				<li>布林屬性以「有沒有出現」表示是否啟用，例如 <span class="keyitem">&lt;input required&gt;</span> 表示欄位必填；即使寫成 <span class="keyitem">required="false"</span>，只要屬性仍存在就代表啟用。</li>
+				<li>img 的 alt 提供圖片的文字替代，讓使用輔助科技的人理解圖片內容；純裝飾圖片通常使用空值，例如 <span class="keyitem">alt=""</span>。</li>
+			</ul>
+
+			<p>在以下的範例中，src 指定圖片來源，alt 提供圖片替代文字；a 元素的 href 則指定連結目的地：</p>
+			<pre>
+&lt;img src="img_girl.jpg" alt="穿著外套的女孩"&gt;
+
+&lt;a href="https://example.com/"&gt;範例網站&lt;/a&gt;
+</pre>
+
+			<!-- --------------------------------------------------------  -->
+		</div> <!-- #main End Here -->
+	</div> <!-- Content End here -->
+	<div id="footer" class="bg-slate-900 px-6 py-7 text-center text-sm text-slate-300">
+		<p class="my-1">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+		<p class="my-1">Department of Digital Content Application & Management, Wenzao Ursuline University of Languages
+		</p>
+	</div>
+
+
+<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

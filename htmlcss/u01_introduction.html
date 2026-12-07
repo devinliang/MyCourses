@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML & CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header" class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+    <div class="relative z-10 flex items-center justify-center p-5">
+        <img src="assets/images/web.svg" alt="web" class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+    </div>
+    <div class="relative z-10 text-center md:text-left">
+        <h1 class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl lg:text-5xl">HTML & CSS 教學課程</h1>
+        <p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+    </div>
+</div>
+	<!-- Content Start here -->
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]" id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+
+		<article id="main" class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+		<!-- --------------------------------------------------------  -->
+
+
+		<h2>認識 HTML</h2>
+		<p><span class="keyitem">HTML</span>（<span class="keyitem">HyperText Markup Language</span>，超文字標記語言）是 Web 的核心標記語言，用來描述網頁內容的結構與語意，例如標題、段落、清單、連結與圖片。<span class="keyitem">CSS</span> 負責控制呈現樣式，<span class="keyitem">JavaScript</span> 負責互動行為；三者常一起使用，但屬於不同技術。</p>
+<p>HTML 文件的語法由標準規範。為了相容既有網頁，瀏覽器會依規則處理部分語法錯誤；這不代表任何寫法都符合標準。撰寫 HTML 時仍應遵循規範，並可使用驗證工具檢查文件。</p>
+<p><span class="keyitem">XHTML</span>（<span class="keyitem">Extensible HyperText Markup Language</span>，可延伸超文字標記語言）是以 XML 語法重新表述 HTML 4 的標準，要求文件符合 XML 的格式規則。它並未取代 HTML；HTML 持續演進，現行規格由 WHATWG 以 Living Standard 方式維護。</p>
+<p>「<span class="keyitem">HTML5</span>」常被用來泛指現代 Web 技術，但現行 HTML 規格持續更新，並非固定不變的大版本。CSS 與 JavaScript 是與 HTML 協作的獨立技術。早期 HTML5 推動瀏覽器原生支援更多多媒體與互動功能，以減少部分外掛程式需求；Flash 等外掛技術已屬歷史背景。</p>
+<h2>為什麼要學 HTML</h2>
+<p>
+HTML 是 Web 前端與網頁內容製作的重要基礎；是否為必備技能則取決於工作領域。學習 HTML 的常見幫助包括：
+</p>
+<ul>
+<li>
+創建網站 - HTML 負責描述內容結構；搭配 CSS 與 JavaScript，可製作更完整、可互動的網站。
+</li>
+<li>
+網頁設計 - HTML 與 CSS 是常見的網頁設計技能，並可搭配視覺設計與無障礙知識。
+</li>
+<li>
+理解網頁結構 - 瞭解 HTML 有助於整理內容與語意；網站效能也會受到圖片、CSS、JavaScript 與網路連線等因素影響。
+</li>
+<li>
+學習相關技術 - HTML 的基礎有助於理解 DOM 與前端開發；JavaScript、PHP 是程式語言，而 Angular 是以 TypeScript 為主的前端框架。
+</li>
+</ul>
+
+<h2>HTML 的應用</h2>
+<p>
+如前所述，HTML 是 Web 上常見的標記語言。以下是其應用範例：
+</p>
+<ul>
+<li>
+網頁開發 - HTML 用來描述網頁內容，並由瀏覽器搭配 CSS 等技術呈現。</li>
+<li>
+網站瀏覽 - HTML 的連結元素可連接不同頁面，是網站導覽的重要方式。
+</li>
+<li>
+響應式介面 - HTML 提供內容結構；通常需搭配 CSS 響應式版面與 viewport 設定，才能適應不同螢幕尺寸。
+</li>
+<li>
+離線支援 - 若要在離線時使用網站，通常需預先快取頁面資源，例如使用 Service Worker 與 Cache API；單靠 HTML 並不會自動提供離線功能。
+</li>
+<li>
+遊戲開發 - 網頁遊戲通常以 JavaScript 處理遊戲邏輯，並搭配 Canvas 或 WebGL 繪製畫面；HTML 可提供頁面結構與介面元素。
+</li>
+</ul>
+
+<h2>HTML 的架構</h2>
+
+<p>HTML 是標記語言，而非用來描述一般程式流程的程式語言。HTML 文件由元素（element）組成；標籤（tag）是標示元素開始或結束的語法，元素也可以包含屬性與文字內容。</p>
+<p>例如，若要標示一段重要內容，可使用 &lt;strong&gt; 與 &lt;/strong&gt;；若只需要粗體外觀，應以 CSS 的 font-weight 設定。&lt;b&gt; 用來吸引注意，但本身不表示內容更重要。一般成對元素有開始與結束標籤，且需正確巢狀；不過 &lt;img&gt;、&lt;br&gt;、&lt;meta&gt; 等 void elements 沒有結束標籤。</p>
+
+<p>最簡單的一個HTML檔案架構，大概如下：</p>
+
+<pre data-enlighter-language="html">
+&lt;!doctype html&gt;
+&lt;html lang="zh-Hant"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;My First Page&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    Welcome to the page~
+  &lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<p>其中</p>
+<ul>
+  <li>&lt;!doctype html&gt; 讓瀏覽器以標準模式解析文件；它不是用來選擇 HTML 版本。</li>
+  <li>&lt;html&gt;...&lt;/html&gt; 是文件的根元素，包含 head 與 body；doctype 位於根元素之前。</li>
+  <li>&lt;head&gt;...&lt;/head&gt; 放置文件中繼資料與資源資訊，例如字元編碼、viewport 和樣式表。
+    <ul>
+      <li>&lt;title&gt;...&lt;/title&gt; 設定文件標題，通常顯示在瀏覽器分頁與書籤中。</li>
+    </ul>
+  </li>
+  <li>&lt;body&gt;...&lt;/body&gt; 包含網頁的主要內容。</li>
+</ul>
+<hr />
+
+<h2>參考網站</h2>
+<ul>
+  <li>WHATWG - <a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">HTML Living Standard</a></li>
+  <li>MDN - <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">HTML Guide and Reference</a></li>
+  <li>W3C - <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">Markup Validation Service</a></li>
+  <li>補充教學 - <a href="https://codescracker.com/html/index.htm" target="_blank" rel="noopener noreferrer">HTML Tutorial</a></li>
+  <li>補充教學 - <a href="https://codescracker.com/css/index.htm" target="_blank" rel="noopener noreferrer">CSS Tutorial</a></li>
+  <li>補充教學 - <a href="https://codescracker.com/js/index.htm" target="_blank" rel="noopener noreferrer">JavaScript Tutorial</a></li>
+</ul>
+
+
+<h2>重點整理</h2>
+<ul>
+	<li>HTML 是描述網頁內容結構與語意的標記語言。</li>
+	<li>HTML 代表 HyperText Markup Language（超文字標記語言）。</li>
+	<li>HTML 文件由元素組成，標籤是標示元素的語法；void elements 不需要結束標籤。</li>
+</ul>
+
+<h2>課後練習</h2>
+<form id="quiz-form">
+  <div id="quiz-container">
+    <fieldset aria-labelledby="quiz-question-1">
+      <p class="question-title" id="quiz-question-1">1. 根據文件，HTML 本質上是什麼類型的語言？</p>
+      <label><input type="radio" name="q1" value="a" required> 一種程式語言</label>
+      <label><input type="radio" name="q1" value="b"> 一種腳本語言</label>
+      <label><input type="radio" name="q1" value="c"> 一種標記語言</label>
+      <label><input type="radio" name="q1" value="d"> 一種資料庫語言</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-2">
+      <p class="question-title" id="quiz-question-2">2. HTML 主要用於在網頁上建立什麼？</p>
+      <label><input type="radio" name="q2" value="a" required> 程式碼邏輯</label>
+      <label><input type="radio" name="q2" value="b"> 互動功能</label>
+      <label><input type="radio" name="q2" value="c"> 網頁內容的結構</label>
+      <label><input type="radio" name="q2" value="d"> 資料庫連接</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-3">
+      <p class="question-title" id="quiz-question-3">3. 哪一項正確說明 HTML、CSS 與 JavaScript 的分工？</p>
+      <label><input type="radio" name="q3" value="a" required> CSS 描述網頁內容的結構與語意</label>
+      <label><input type="radio" name="q3" value="b"> HTML 描述結構與語意，CSS 控制樣式，JavaScript 負責互動</label>
+      <label><input type="radio" name="q3" value="c"> HTML 負責網頁互動，JavaScript 控制樣式</label>
+      <label><input type="radio" name="q3" value="d"> CSS 與 JavaScript 都是 HTML 標籤</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-4">
+      <p class="question-title" id="quiz-question-4">4. 哪一項對 HTML 與網站效能的關係描述較正確？</p>
+      <label><input type="radio" name="q4" value="a" required> 只要 HTML 語法正確，網站就一定會很快</label>
+      <label><input type="radio" name="q4" value="b"> HTML 決定網站的所有效能</label>
+      <label><input type="radio" name="q4" value="c"> HTML 有助整理結構與資源標記；效能也受圖片、CSS、JavaScript 與網路影響</label>
+      <label><input type="radio" name="q4" value="d"> HTML 與網站效能完全無關</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-5">
+      <p class="question-title" id="quiz-question-5">5. HTML 在網頁開發中的主要應用是什麼？</p>
+      <label><input type="radio" name="q5" value="a" required> 處理伺服器端邏輯</label>
+      <label><input type="radio" name="q5" value="b"> 創建網頁並在 Web 上呈現</label>
+      <label><input type="radio" name="q5" value="c"> 管理資料庫資訊</label>
+      <label><input type="radio" name="q5" value="d"> 進行使用者身份驗證</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-6">
+      <p class="question-title" id="quiz-question-6">6. 在現代 HTML 文件中，&lt;!doctype html&gt; 的主要作用是什麼？</p>
+      <label><input type="radio" name="q6" value="a" required> 選擇要使用的 HTML 版本</label>
+      <label><input type="radio" name="q6" value="b"> 指定網頁的字元編碼</label>
+      <label><input type="radio" name="q6" value="c"> 讓瀏覽器以標準模式解析文件</label>
+      <label><input type="radio" name="q6" value="d"> 載入網頁的 CSS 樣式</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-7">
+      <p class="question-title" id="quiz-question-7">7. 在一個基本的 HTML 檔案架構中，&lt;html&gt;...&lt;/html&gt; 標籤的作用是什麼？</p>
+      <label><input type="radio" name="q7" value="a" required> 定義文件的標題</label>
+      <label><input type="radio" name="q7" value="b"> 作為文件根元素，包含 head 與 body</label>
+      <label><input type="radio" name="q7" value="c"> 包含文件的主要內容</label>
+      <label><input type="radio" name="q7" value="d"> 聲明文件的編碼方式</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-8">
+      <p class="question-title" id="quiz-question-8">8. 在 HTML 的基本架構中，&lt;head&gt;...&lt;/head&gt; 標籤包含的是什麼？</p>
+      <label><input type="radio" name="q8" value="a" required> 網頁的主要內容</label>
+      <label><input type="radio" name="q8" value="b"> 文件的資訊部分</label>
+      <label><input type="radio" name="q8" value="c"> 網頁的底部資訊</label>
+      <label><input type="radio" name="q8" value="d"> 網頁的互動功能</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-9">
+      <p class="question-title" id="quiz-question-9">9. 在 HTML 的基本架構中，&lt;body&gt;...&lt;/body&gt; 標籤包含的是什麼？</p>
+      <label><input type="radio" name="q9" value="a" required> 網頁的主要內容</label>
+      <label><input type="radio" name="q9" value="b"> 文件的資訊部分</label>
+      <label><input type="radio" name="q9" value="c"> 網頁的底部資訊</label>
+      <label><input type="radio" name="q9" value="d"> 網頁的互動功能</label>
+    </fieldset>
+    <fieldset aria-labelledby="quiz-question-10">
+      <p class="question-title" id="quiz-question-10">10. 對一般成對標籤而言，開始與結束標籤應如何使用？</p>
+      <label><input type="radio" name="q10" value="a" required> 只需要開始標籤</label>
+      <label><input type="radio" name="q10" value="b"> 成對使用，並維持正確的巢狀順序</label>
+      <label><input type="radio" name="q10" value="c"> 結束標籤可放在任意位置</label>
+      <label><input type="radio" name="q10" value="d"> 包含 img、br 在內的所有標籤都必須成對</label>
+    </fieldset>
+  </div>
+  <button class="mr-2 rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700" id="submit-button" type="submit">提交測驗</button>
+  <button class="rounded-lg bg-slate-200 px-5 py-2.5 font-semibold text-slate-800 transition hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500" id="reset-button" type="reset">重新作答</button>
+</form>
+<div id="results-container" class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4" hidden>
+  <p id="results" class="m-0 font-semibold text-slate-800" role="status" aria-live="polite"></p>
+</div>
+
+<!-- --------------------------------------------------------  -->
+</article>  <!-- #main End Here -->
+</main>	<!-- Content End here -->
+<div id="footer" class="bg-slate-900 px-6 py-7 text-center text-sm text-slate-300">
+    <p class="my-1">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+    <p class="my-1">Department of Digital Content Application & Management, Wenzao Ursuline University of Languages</p>
+</div>
+
+<script src="assets/quiz.js"></script>
+<script src="assets/lesson-nav.js"></script>
+</body>
+</html>

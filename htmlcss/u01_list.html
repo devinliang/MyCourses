@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HTML & CSS Course</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+    <div id="header"
+        class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.6fr_1.4fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+        <div class="relative z-10 flex items-center justify-center p-5">
+            <img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+                class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+        </div>
+        <div class="relative z-10 text-center md:text-left">
+            <p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML & CSS 教學課程</p>
+            <p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+        </div>
+    </div>
+    <!-- Content Start here -->
+    <div class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout"
+        id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+        <div id="main"
+            class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+            <!-- --------------------------------------------------------  -->
+
+            <h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">列表項目</h1>
+            <p>HTML 提供無序列表、有序列表和描述列表等語意結構。選擇列表類型時，應依內容之間的關係決定，而不只是依預設項目符號的外觀。</p>
+
+            <h2>項目列表 Unordered list</h2>
+
+            <p>無序列表用於項目之間沒有先後順序的情況，瀏覽器通常以項目符號標示每一項。</p>
+
+            <p>使用 <span class="keyitem">&lt;ul&gt;</span> 建立無序列表，每個項目放在 <span class="keyitem">&lt;li&gt;</span> 中：</p>
+
+            <pre data-enlighter-language="html">
+&lt;ul&gt;
+  &lt;li&gt;咖啡&lt;/li&gt;
+  &lt;li&gt;牛奶&lt;/li&gt;
+  &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ul&gt;
+</pre>
+
+            <h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">項目列表的記號</h3>
+
+            <p>可用 CSS 的 <span class="keyitem">list-style-type</span> 改變項目符號；這只會改變呈現方式，不會改變列表的語意：</p>
+
+            <div class="my-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full min-w-[28rem] border-collapse text-left text-sm text-slate-700">
+                    <thead>
+                        <tr>
+                            <th class="bg-blue-50 px-4 py-3 font-semibold text-slate-800">值</th>
+                            <th class="bg-blue-50 px-4 py-3 font-semibold text-slate-800">說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>disc</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">實心圓點（預設值）</td>
+                        </tr>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>circle</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">空心圓點</td>
+                        </tr>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>square</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">方形項目符號</td>
+                        </tr>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>none</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">不顯示項目符號</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>範例一：調整無序列表的項目符號</p>
+
+
+            <pre data-enlighter-language="html">
+&lt;ul&gt;
+    &lt;li&gt;咖啡&lt;/li&gt;
+    &lt;li&gt;牛奶&lt;/li&gt;
+    &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ul style="list-style-type: circle;"&gt;
+    &lt;li&gt;咖啡&lt;/li&gt;
+    &lt;li&gt;牛奶&lt;/li&gt;
+    &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ul style="list-style-type: square;"&gt;
+    &lt;li&gt;咖啡&lt;/li&gt;
+    &lt;li&gt;牛奶&lt;/li&gt;
+    &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ul&gt;
+</pre>
+
+            <p>呈現結果</p>
+
+            <div
+                class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 py-4 px-10 text-sm leading-4 text-slate-700">
+                <ul class="mb-4 list-disc pl-6">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ul>
+
+                <ul style="list-style-type:circle;" class="mb-4 list-[circle] pl-6">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ul>
+
+                <ul style="list-style-type:square;" class="list-[square] pl-6">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ul>
+            </div>
+
+            <h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">使用自訂圖片作為項目符號</h3>
+            <p>若要以小圖示取代一般項目符號，可用 CSS 的 <span class="keyitem">list-style-image</span> 指定圖片路徑。這只改變標記的外觀，列表仍保有 <span class="keyitem">&lt;ul&gt;</span> 與 <span class="keyitem">&lt;li&gt;</span> 的語意。建議同時設定 <span class="keyitem">list-style-type</span> 作為圖片載入失敗時的備援；相對圖片路徑會依 CSS 規則所在位置解析。</p>
+            <pre data-enlighter-language="css">
+.custom-bullets {
+  list-style-type: disc;
+  list-style-image: url("assets/images/list-marker.svg");
+  padding-left: 1.5rem;
+}
+</pre>
+            <pre data-enlighter-language="html">
+&lt;ul class="custom-bullets"&gt;
+  &lt;li&gt;咖啡&lt;/li&gt;
+  &lt;li&gt;牛奶&lt;/li&gt;
+  &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ul&gt;
+</pre>
+            <p>呈現結果</p>
+            <div class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 px-6 py-4 text-sm leading-6 text-slate-700 md:px-10">
+                <ul class="custom-bullets">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ul>
+            </div>
+
+
+
+
+            <h2>有序列表 Ordered list</h2>
+
+            <p>有序列表用於項目順序具有意義的情況，例如步驟或排名。使用 <span class="keyitem">&lt;ol&gt;</span> 建立列表，並以 <span
+                    class="keyitem">&lt;li&gt;</span> 標記每個項目：</p>
+
+            <pre data-enlighter-language="html">
+&lt;ol&gt;
+  &lt;li&gt;打開冰箱&lt;/li&gt;
+  &lt;li&gt;把大象放進冰箱&lt;/li&gt;
+  &lt;li&gt;關閉冰箱&lt;/li&gt;
+&lt;/ol&gt;
+</pre>
+<p>呈現結果</p>
+            <div class="my-5 rounded-xl border-l-4 border-cyan-400      
+bg-slate-50 px-6 py-4 text-sm leading-6 text-slate-700 md:px-10">
+                <ol class="list-decimal pl-6">
+                    <li>打開冰箱</li>
+                    <li>把大象放進冰箱</li>
+                    <li>關閉冰箱</li>
+                </ol>   
+                </div>
+
+
+            <h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">type 屬性</h3>
+
+            <p><span class="keyitem">&lt;ol&gt;</span> 的 <span class="keyitem">type</span> 屬性可選擇標記樣式。若未設定，預設使用阿拉伯數字：</p>
+
+            <div class="my-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full min-w-[28rem] border-collapse text-left text-sm text-slate-700">
+                    <thead>
+                        <tr>
+                            <th class="bg-blue-50 px-4 py-3 font-semibold text-slate-800">值</th>
+                            <th class="bg-blue-50 px-4 py-3 font-semibold text-slate-800">標記樣式</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>type="1"</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">阿拉伯數字（1、2、3；預設值）</td>
+                        </tr>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>type="A"</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">大寫英文字母（A、B、C）</td>
+                        </tr>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>type="a"</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">小寫英文字母（a、b、c）</td>
+                        </tr>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>type="I"</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">大寫羅馬數字（I、II、III）</td>
+                        </tr>
+                        <tr>
+                            <td class="border-t border-slate-200 px-4 py-3"><code>type="i"</code></td>
+                            <td class="border-t border-slate-200 px-4 py-3">小寫羅馬數字（i、ii、iii）</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>範例二：使用 <span class="keyitem">type</span> 屬性改變有序列表的標記類型</p>
+
+            <pre data-enlighter-language="html">
+&lt;ol type="1"&gt;
+  &lt;li&gt;咖啡&lt;/li&gt;
+  &lt;li&gt;牛奶&lt;/li&gt;
+  &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="A"&gt;
+  &lt;li&gt;咖啡&lt;/li&gt;
+  &lt;li&gt;牛奶&lt;/li&gt;
+  &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="a"&gt;
+  &lt;li&gt;咖啡&lt;/li&gt;
+  &lt;li&gt;牛奶&lt;/li&gt;
+  &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="I"&gt;
+  &lt;li&gt;咖啡&lt;/li&gt;
+  &lt;li&gt;牛奶&lt;/li&gt;
+  &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="i"&gt;
+  &lt;li&gt;咖啡&lt;/li&gt;
+  &lt;li&gt;牛奶&lt;/li&gt;
+  &lt;li&gt;紅茶&lt;/li&gt;
+&lt;/ol&gt;
+</pre>
+ <p>呈現結果</p>
+            <div class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 px-6 py-4 text-sm leading-6 text-slate-700 md:px-10">
+
+                <ol type="1" class="mb-4 list-decimal pl-6">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ol>
+
+                <ol type="A" class="mb-4 list-[upper-alpha] pl-6">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ol>
+
+                <ol type="a" class="mb-4 list-[lower-alpha] pl-6">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ol>
+
+                <ol type="I" class="mb-4 list-[upper-roman] pl-6">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ol>
+
+                <ol type="i" class="list-[lower-roman] pl-6">
+                    <li>咖啡</li>
+                    <li>牛奶</li>
+                    <li>紅茶</li>
+                </ol>
+            </div>
+
+
+
+            <h2>描述列表 Description list</h2>
+
+            <p>描述列表用來呈現名稱與對應說明的關係，例如術語及其定義。</p>
+
+            <p><span class="keyitem">&lt;dl&gt;</span> 是描述列表容器；<span class="keyitem">&lt;dt&gt;</span> 標記名稱或術語，<span
+                    class="keyitem">&lt;dd&gt;</span> 則提供對應的說明：</p>
+
+            <pre data-enlighter-language="html">
+&lt;dl&gt;
+  &lt;dt&gt;名稱1&lt;/dt&gt;
+  &lt;dd&gt;針對名稱1的說明。&lt;/dd&gt;
+
+  &lt;dt&gt;名稱2&lt;/dt&gt;
+  &lt;dd&gt;針對名稱2的說明。&lt;/dd&gt;
+&lt;/dl&gt;
+</pre>
+
+            <p>範例三：以描述列表呈現術語與定義</p>
+<pre data-enlighter-language="html">
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;描述網頁內容結構的標記語言。&lt;/dd&gt;
+
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;用來控制網頁呈現樣式的語言。&lt;/dd&gt;
+&lt;/dl&gt;
+</pre>
+            <p>呈現結果</p>
+            <div class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 px-6 py-4 text-sm leading-6 text-slate-700 md:px-10">
+                <dl>
+                    <dt>HTML</dt>
+                    <dd class="mb-4">描述網頁內容結構的標記語言。</dd>
+
+                    <dt>CSS</dt>
+                    <dd>用來控制網頁呈現樣式的語言。</dd>
+                </dl>  
+            </div>
+
+            <h2>巢狀列表 Nested List</h2>
+
+            <p>列表可以放在另一個列表項目中，形成巢狀結構。巢狀列表應放在所屬的 <span class="keyitem">&lt;li&gt;</span> 內：</p>
+
+            <pre data-enlighter-language="html">
+&lt;ul&gt;
+  &lt;li&gt;飲料
+    &lt;ul&gt;
+      &lt;li&gt;紅茶&lt;/li&gt;
+      &lt;li&gt;咖啡&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;點心
+    &lt;ul&gt;
+      &lt;li&gt;餅乾&lt;/li&gt;
+      &lt;li&gt;蛋糕&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+			</pre>
+
+            <p>範例四：在列表項目中加入子列表</p>
+            <div class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 px-6 py-4 text-sm leading-6 text-slate-700 md:px-10">
+                <ul class="list-disc pl-6">
+                    <li>飲料
+                        <ul class="list-[circle] pl-6">
+                            <li>紅茶</li>
+                            <li>咖啡</li>
+                        </ul>
+                    </li>
+                    <li>點心
+                        <ul class="list-[circle] pl-6">
+                            <li>餅乾</li>
+                            <li>蛋糕</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <h2>重點整理</h2>
+
+            <ul class="my-5 rounded-xl border border-cyan-100 bg-cyan-50/60 p-5 pl-10">
+                <li>使用 <span class="keyitem">&lt;ul&gt;</span> 建立無序列表，使用 <span class="keyitem">&lt;ol&gt;</span> 建立有序列表。
+                </li>
+                <li>使用 <span class="keyitem">&lt;li&gt;</span> 標記列表項目；有序列表可用 <span class="keyitem">type</span> 選擇標記樣式。
+                </li>
+                <li>使用 CSS 的 <span class="keyitem">list-style-type</span> 調整列表項目的標記樣式。</li>
+                <li>使用 <span class="keyitem">&lt;dl&gt;</span>、<span class="keyitem">&lt;dt&gt;</span> 與 <span
+                        class="keyitem">&lt;dd&gt;</span> 呈現名稱和說明。</li>
+                <li>列表項目可以包含其他 HTML 元素，也可以在 <span class="keyitem">&lt;li&gt;</span> 中建立巢狀列表。</li>
+            </ul>
+
+
+
+
+            <!-- --------------------------------------------------------  -->
+        </div> <!-- #main End Here -->
+    </div> <!-- Content End here -->
+    <div id="footer" class="bg-slate-900 px-6 py-7 text-center text-sm text-slate-300">
+        <p class="my-1">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+        <p class="my-1">Department of Digital Content Application & Management, Wenzao Ursuline University of Languages
+        </p>
+    </div>
+
+<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

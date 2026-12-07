@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" fill="none">
+	<defs>
+		<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+			<circle cx="2" cy="2" r="1.5" fill="#d9f6ff" fill-opacity=".48"/>
+		</pattern>
+		<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+			<stop stop-color="#b9f4f4" stop-opacity=".32"/>
+			<stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+		</linearGradient>
+		<linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+			<stop stop-color="#243b7d"/>
+			<stop offset="1" stop-color="#365db8"/>
+		</linearGradient>
+	</defs>
+	<path fill="url(#base)" d="M0 0h1600v520H0z"/>
+	<path fill="url(#dots)" d="M0 0h1600v520H0z"/>
+	<g stroke="#c8f3ff" stroke-opacity=".42" stroke-width="2">
+		<circle cx="1370" cy="82" r="218"/>
+		<circle cx="1370" cy="82" r="274"/>
+		<circle cx="1370" cy="82" r="330"/>
+		<path d="M0 390h210l42-42h152l54-54h110m594-72h138l45-45h184"/>
+		<path d="M972 520V390l46-46h106l36-36h160m-96-308v86l-52 52v60"/>
+		<path d="M108 0v92l54 54h94l40 40v82m-296 50h150l48 48v154"/>
+	</g>
+	<g fill="#d9f6ff" fill-opacity=".72">
+		<circle cx="210" cy="390" r="5"/>
+		<circle cx="474" cy="294" r="5"/>
+		<circle cx="972" cy="390" r="5"/>
+		<circle cx="1320" cy="308" r="5"/>
+		<circle cx="296" cy="268" r="5"/>
+	</g>
+	<path fill="url(#glass)" d="M1110 176h266l64 64v116h-330z"/>
+	<g stroke="#d9f6ff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".48" stroke-width="8">
+		<path d="m1200 238-48 54 48 54m148-108 48 54-48 54m-37-176-68 244"/>
+	</g>
+</svg>

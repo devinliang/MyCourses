@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML & CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header" class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.6fr_1.4fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+    <div class="relative z-10 flex items-center justify-center p-5">
+        <img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示" class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+    </div>
+    <div class="head_text relative z-10 text-center md:text-left">
+        <h1 class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML & CSS 教學課程</h1>
+        <p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+    </div>
+</div>
+	<!-- Content Start here -->
+	<div class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout" id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+		<div id="main" class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<!-- --------------------------------------------------------  -->
+
+
+			<h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">網頁影像</h1>
+			<h2>影像標籤 img</h2>
+			<p>在 HTML 中，影像由 &lt;img&gt; 標籤定義。它是 void element（空元素），可透過屬性設定影像來源與替代文字，且沒有結束標籤。</p>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">src 屬性</h3>
+
+			<p>要在頁面上顯示影像，需要使用來源屬性（src）設定。src 是 source 的縮寫，值可以是完整網址、相對於 HTML 文件位置的路徑，或以 <span class="keyitem">/</span> 開頭、從網站根目錄開始的路徑。例如 <span class="keyitem">images/photo.jpg</span> 是相對路徑，<span class="keyitem">/images/photo.jpg</span> 則從網站根目錄開始。網站路徑通常使用正斜線（/）；部署到區分大小寫的伺服器時，檔名大小寫也必須一致。</p>
+
+			<p>最基本的語法如下：</p>
+			<pre>
+&lt;img src="影像檔的路徑名稱" alt="圖片的替代文字"&gt;
+</pre>
+
+<p>範例一</p>
+			<pre>
+&lt;img src="assets/images/web.svg" alt="HTML 與 CSS 課程的網頁圖示"&gt;
+</pre>
+
+		    <p>結果如下</p>
+
+			<figure class="my-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
+				<img src="assets/images/web.svg" alt="HTML 與 CSS 課程的網頁圖示" class="block max-h-48 w-auto">
+				<figcaption class="mt-3 text-sm text-slate-500">影像範例</figcaption>
+			</figure>
+
+			<p>若 HTML 檔案位於網站根目錄，影像檔案位於同一層的 images 資料夾，路徑可寫成 <span class="keyitem">images/photo.jpg</span>。若影像位於上一層目錄，可使用 <span class="keyitem">../</span> 開頭。影像在頁面中的位置由 HTML 元素所在位置決定；瀏覽器實際下載與繪製影像的時間不一定依標記順序。</p>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">alt 屬性</h3>
+			<p><span class="keyitem">alt</span> 提供影像的文字替代內容，輔助科技（例如螢幕閱讀器）會依情境讀出它；影像載入失敗時，瀏覽器也可能顯示這段文字。文字應傳達影像在當前內容中的用途，而不是只描述外觀。</p>
+			<p>一般情況下，使用 <span class="keyitem">&lt;img&gt;</span> 時應提供 <span class="keyitem">alt</span>。有資訊的影像要寫出重要資訊；純裝飾、且不增加內容的影像應使用空字串 <span class="keyitem">alt=""</span>，讓螢幕閱讀器略過。不要為了通過檢查而省略屬性，也避免重複附近已完整提供的文字。</p>
+			<pre>
+&lt;img src="chart.png" alt="2025 年各季營收逐季上升"&gt;
+&lt;img src="divider.png" alt=""&gt;
+</pre>
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">title 屬性</h3>
+			<p><span class="keyitem">title</span> 可為圖片提供補充提示，常在滑鼠游標停留時顯示；但觸控裝置、鍵盤操作與輔助科技未必能穩定取  得，因此不要用它放置重要資訊，也不能取代 <span class="keyitem">alt</span> 或可見的 <span class="keyitem">&lt;figcaption&gt;</span>。這裡的 <span class="keyitem">title</span> 是屬性，與文件標題的 <span class="keyitem">&lt;title&gt;</span> 元素不同。</p>
+			<pre>
+&lt;img src="./assets/images/wenzao.png" alt="文藻LOGO"
+     title="文藻外語大學"&gt;
+</pre>
+
+<p>呈現結果</p>
+<blockquote class="my-5 rounded-xl border-l-4 border-cyan-400 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+    
+        <img src="./assets/images/wenzao.png" alt="文藻LOGO" title="文藻外語大學">
+    
+</blockquote>
+
+			<h2>figure 與 figcaption 標籤</h2>
+			<p>圖片通常必須伴隨說明文字，<span class="keyitem">&lt;figure&gt;</span>和 <span class="keyitem">&lt;figcaption&gt;</span>就是用來做這件事。</p>
+                
+            <p><span class="keyitem">&lt;figure&gt;</span> 可將圖片、圖表或程式碼等可獨立理解的內容組成一個區塊；可選擇加入 <span class="keyitem">&lt;figcaption&gt;</span>，提供可見的標題或補充說明。<span class="keyitem">&lt;figcaption&gt;</span> 應放在 <span class="keyitem">&lt;figure&gt;</span> 的第一個或最後一個子元素，並非每張圖片都需要圖說。</p>
+
+			<p><span class="keyitem">alt</span> 是圖片的替代文字，供無法看見圖片的情境使用；<span class="keyitem">&lt;figcaption&gt;</span> 則是頁面上可見的圖說，提供圖片的脈絡或補充資訊，兩者用途不同，不應以圖說取代有資訊圖片的 <span class="keyitem">alt</span>。</p>
+			<pre>
+&lt;figure&gt;
+    &lt;figcaption&gt;圖 1：日月潭清晨景色。&lt;/figcaption&gt;
+    &lt;img src="sunmoonlake.jpg" alt="湖面映著遠山與晨光"&gt;
+&lt;/figure&gt;
+</pre>
+
+<blockquote>
+    <figure>
+        <figcaption>圖 1：日月潭清晨景色。</figcaption>
+        <img src="./assets/images/sunmoonlake.jpg" alt="湖面映著遠山與晨光">
+    </figure>
+</blockquote>
+
+
+			
+			<h2>高度與寬度</h2>
+			<p><span class="keyitem">width</span> 與 <span class="keyitem">height</span> 屬性可提供影像預設顯示尺寸資訊，數值不加單位，作為 CSS 像素的尺寸提示。提供正確的寬高比例可讓瀏覽器預留版面空間，減少影像載入後內容位移；實際顯示大小仍可由 CSS 調整。</p>
+			<pre>
+&lt;img src="photo.jpg" alt="海邊夕陽" width="800" height="600"&gt;
+</pre>
+			<p>若希望影像隨容器縮小並保持比例，可使用 CSS：<span class="keyitem">max-width: 100%; height: auto;</span>。通常同時提供原始寬、高，再以 CSS 控制響應式顯示較可靠。頁面下方、非立即可見的影像可考慮 <span class="keyitem">loading="lazy"</span>；首頁或主要內容影像通常不應延遲載入。</p>
+			<pre>
+img {
+  max-width: 100%;
+  height: auto;
+}
+</pre>
+
+			<h2>影像格式</h2>
+			<p>影像格式可大致分為點陣圖與向量圖。選擇時要考慮內容、檔案大小、透明度、動畫需求，以及目標瀏覽器的支援情形：</p>
+			<ul>
+				<li><span class="keyitem">JPEG / JPG</span>：適合照片，通常使用有損壓縮，檔案較小，但不支援透明背景。</li>
+				<li><span class="keyitem">PNG</span>：支援透明度與無損壓縮，適合需要清晰邊緣或透明背景的圖像；照片通常較大。</li>
+				<li><span class="keyitem">GIF</span>：色彩數有限，可製作簡單動畫；複雜動畫可評估 WebP 或影片格式。</li>
+				<li><span class="keyitem">WebP</span>：支援有損或無損壓縮、透明度與動畫；實際檔案大小和畫質取決於影像內容及編碼設定。</li>
+				<li><span class="keyitem">AVIF</span>：以 AV1 影像編碼為基礎，可支援有損或無損壓縮、透明度與動畫；使用前應確認目標瀏覽器的支援情形。</li>
+				<li><span class="keyitem">SVG</span>：向量格式，適合標誌、圖示與簡單插畫，縮放時不易失真；不適合照片。</li>
+			</ul>
+			<p>點陣影像由像素組成，放大超過原始尺寸可能變模糊；向量影像以圖形指令描述，適合需要不同尺寸的圖案。SVG 是網頁常用的向量影像格式，但並非唯一存在的向量格式。</p>
+			<h2>SVG 向量影像</h2>
+			<p>SVG 是 Scalable Vector Graphics（可縮放向量圖形）的縮寫，是以 XML 標記描述圖形的格式。它用座標、線條、形狀與路徑等資料繪製影像，因此放大或縮小時通常不會像點陣圖一樣產生像素化，適合標誌、圖示、簡單插畫與圖表；照片或細節複雜的影像通常較適合使用點陣格式。</p>
+			<p>SVG 可存成獨立的 <span class="keyitem">.svg</span> 檔案，再以 <span class="keyitem">&lt;img&gt;</span> 顯示；也可以直接將 <span class="keyitem">&lt;svg&gt;</span> 標記寫在 HTML 中。獨立檔案較容易重複使用，內嵌 SVG 則可直接用 CSS 控制其中的圖形。</p>
+			<p>以下是簡單的 SVG 範例。<span class="keyitem">viewBox</span> 設定 SVG 內部的座標範圍；<span class="keyitem">width</span> 和 <span class="keyitem">height</span> 設定預設顯示尺寸：</p>
+			<pre>
+&lt;svg xmlns="http://www.w3.org/2000/svg"
+     width="240" height="160" viewBox="0 0 120 80"&gt;
+  &lt;circle cx="30" cy="40" r="20" fill="#2563eb" /&gt;
+  &lt;rect x="65" y="20" width="40" height="40" rx="6"
+        fill="#f97316" /&gt;
+&lt;/svg&gt;
+</pre>
+			<p>將上述內容存成 <span class="keyitem">sample.svg</span> 後，可像一般影像檔案一樣使用 <span class="keyitem">&lt;img&gt;</span> 引用。仍須提供符合用途的 <span class="keyitem">alt</span>；若只是裝飾，使用空字串：</p>
+			<pre>
+&lt;img src="sample.svg" alt="藍色圓形與橘色圓角方形" width="240" height="160"&gt;
+&lt;img src="decoration.svg" alt=""&gt;
+</pre>
+			<p>也可將圖形直接寫在 HTML 裡。內嵌 SVG 若承載重要資訊，應提供可辨識的文字名稱；以下使用 <span class="keyitem">&lt;title&gt;</span> 作為圖形的名稱：</p>
+
+<pre>
+&lt;svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" 
+    viewBox="0 0 120 80" role="img" aria-labelledby="svg-demo-title"&gt;
+    &lt;title id="svg-demo-title"&gt;藍色圓形與橘色圓角方形&lt;/title&gt;
+    &lt;circle cx="30" cy="40" r="20" fill="#2563eb"&gt;&lt;/circle&gt;
+	&lt;rect x="65" y="20" width="40" height="40" rx="6" fill="#f97316"&gt;&lt;/rect&gt;
+&lt;/svg&gt;
+</pre>
+
+
+			<figure class="my-5 rounded-xl border border-slate-200 bg-slate-50 p-5">
+
+				<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 120 80" role="img" aria-labelledby="svg-demo-title" class="block h-auto w-[240px] max-w-full">
+					<title id="svg-demo-title">藍色圓形與橘色圓角方形</title>
+					<circle cx="30" cy="40" r="20" fill="#2563eb"></circle>
+					<rect x="65" y="20" width="40" height="40" rx="6" fill="#f97316"></rect>
+				</svg>
+
+				<figcaption class="mt-3 text-sm text-slate-500">以 SVG 座標繪製的圓形與圓角方形</figcaption>
+			</figure>
+
+            
+
+			<h2>WebP 與現代影像格式</h2>
+			<p>WebP 由 Google 於 2010 年推出，可用有損或無損方式壓縮影像，也支援透明度與動畫。它已廣泛用於現代網站；實際檔案大小及畫質仍取決於影像內容與編碼設定，應以實際效果比較，而不是只看副檔名。</p>
+			<p>AVIF 也是常見的現代影像格式，通常可提供有效壓縮，但編碼速度、畫質與相容性需求都應納入評估。面向不同裝置或較舊瀏覽器時，可透過前述 <span class="keyitem">&lt;picture&gt;</span> 提供備援來源。</p>
+
+			<p>WebP格式的使用率可參考：</p>
+			<ul>
+				<li><a href="https://trends.builtwith.com/docinfo/WebP" target="_blank" rel="noopener noreferrer">WebP Usage Statistics</a></li>
+				<li><a href="https://w3techs.com/technologies/comparison/im-jpeg,im-webp" target="_blank" rel="noopener noreferrer">Comparison of the usage statistics of JPEG vs. WebP for websites</a></li>
+			</ul>
+
+			<p>詳細規格可參考:</p>
+				<ul>
+					<li>An image format for the Web - <a href="https://developers.google.com/speed/webp" target="_blank" rel="noopener noreferrer" class="break-all">https://developers.google.com/speed/webp</a></li>
+					<li>Wikipedia WebP - <a href="https://en.wikipedia.org/wiki/WebP" target="_blank" rel="noopener noreferrer" class="break-all">https://en.wikipedia.org/wiki/WebP</a></li>
+				</ul>
+
+			<p>HEIF / HEIC 常見於手機照片，但在網頁直接使用時須確認目標瀏覽器支援；若不確定，可轉換成網頁常用格式，或在 <span class="keyitem">&lt;picture&gt;</span> 中提供適當備援。</p>
+			<p>參考:</p>
+			<ul>
+				<li>HEIF - <a href="https://www.howtogeek.com/345314/what-is-the-heif-or-heic-image-format/" target="_blank" rel="noopener noreferrer">What is the HEIF (or HEIC) Image Format?</a></li>
+				<li>AVIF - <a href="https://www.freecodecamp.org/news/how-to-use-avif-images-on-your-website/" target="_blank" rel="noopener noreferrer">What is AVIF? How to Use AV1 Image Format Images on Your Website</a></li>
+			</ul>
+
+            <p>簡單選擇原則：標誌、圖示與簡單圖表可優先評估 SVG；照片通常選 JPEG、WebP 或 AVIF。選擇格式時仍應比較檔案大小、畫質與目標瀏覽器需求。</p>
+
+            <h2>多種格式與備援 picture</h2>
+			<p>需要提供多種格式時，可使用 <span class="keyitem">&lt;picture&gt;</span> 依序列出來源。瀏覽器會從上往下選擇第一個符合條件且格式受支援的 <span class="keyitem">&lt;source&gt;</span>；若沒有符合條件的來源，則使用最後的 <span class="keyitem">&lt;img&gt;</span> 作為備援：</p>
+			<pre>
+&lt;picture&gt;
+  &lt;source srcset="photo.avif" type="image/avif"&gt;
+  &lt;source srcset="photo.webp" type="image/webp"&gt;
+  &lt;img src="photo.jpg" alt="海邊夕陽" width="800" height="600"&gt;
+&lt;/picture&gt;
+</pre>
+
+			<p>對於圖檔格式的進一步認識可參考：</p>
+			<ul>
+				<li>
+					<a href="https://www.explainthis.io/zh-hant/swe/fe-jpg-png-webp-svg" target="_blank" rel="noopener noreferrer">前端圖片格式選擇，什麼時候該用JPG、 PNG、WebP 或 SVG 呢?</a>
+				</li>
+				<li>
+					<a href="https://kknews.cc/zh-tw/tech/oyab3mq.html" target="_blank" rel="noopener noreferrer">
+						每日頭條 - 不可不知：網頁設計圖片格式掃盲
+					</a>
+				</li>
+			</ul>
+
+			<p>上線前可檢查以下項目：</p>
+			<ul>
+				<li>影像尺寸符合實際版面需求，避免下載遠大於顯示尺寸的檔案。</li>
+				<li>壓縮後仍保有可接受的畫質，並確認透明背景或動畫等需求正常。</li>
+				<li>若使用較新的格式，為目標瀏覽器提供適當備援。</li>
+			</ul>
+
+
+			<h2>網頁小圖示 favicon</h2>
+			<p>Favicon（Favorite Icon）是代表網站的小圖示，常出現在瀏覽器分頁、書籤或歷史記錄中。圖示的格式與尺寸不只有單一規格；現代瀏覽器常用 ICO、PNG 或 SVG，實際選用會依瀏覽器與裝置而定。</p>
+			<p>建議在文件的 <span class="keyitem">&lt;head&gt;</span> 明確宣告圖示來源，並視需求提供不同格式或尺寸。瀏覽器可能會自動嘗試網站根目錄的 <span class="keyitem">favicon.ico</span>，但明確設定較容易控制與維護。</p>
+
+			<p>線上手繪 Favicon - <a href="https://www.favicon.cc" target="_blank" rel="noopener noreferrer">https://www.favicon.cc</a></p>
+
+			<pre>
+&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"&gt;
+</pre>
+			<p>範例中的斜線表示從網站根目錄開始；若圖示放在其他資料夾，請依實際路徑調整。瀏覽器可能會快取 favicon，更新後若未立即顯示，可嘗試重新載入或清除快取。</p>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">App Icon</h3>
+			<p>手機主畫面圖示與瀏覽器分頁上的 favicon 用途不同，所需尺寸和設定方式也依作業系統而異。漸進式網頁應用程式（PWA）通常在 Web App Manifest 中宣告圖示；若要支援 iOS 主畫面，也可提供 Apple touch icon。</p>
+			<pre>
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;
+</pre>
+			<p>製作圖示時，請依照目標平台的規格提供尺寸與格式；線上工具可協助產生資產，但仍要確認輸出的檔案、路徑和授權。</p>
+			<p>例如：<a href="https://www.favicon-generator.org" target="_blank" rel="noopener noreferrer">Favicon.ico & App Icon Generator</a></p>
+
+
+			<h2>參考網頁</h2>
+			<p>Free ICONs collection</p>
+			<ul>
+				<li>iconfinder - <a href="https://www.iconfinder.com" target="_blank" rel="noopener noreferrer">https://www.iconfinder.com</a></li>
+				<li>flaticon - <a href="https://www.flaticon.com" target="_blank" rel="noopener noreferrer">https://www.flaticon.com</a></li>
+				<li>freepik - <a href="https://www.freepik.com" target="_blank" rel="noopener noreferrer">https://www.freepik.com</a></li>
+			</ul>
+			<p>SVG 相關</p>
+			<ul>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg" target="_blank" rel="noopener noreferrer">MDN - &lt;svg&gt; element</a></li>
+				<li><a href="http://intersection.tw/38ba64b48b32" target="_blank" rel="noopener noreferrer">設計師對-svg-應該有的觀念</a></li>
+				<li><a href="https://www.w3schools.com/graphics/svg_intro.asp" target="_blank" rel="noopener noreferrer">w3schools - SVG
+						Tutorial</a></li>
+			</ul>
+			<p>假圖工具</p>
+			<ul>
+				<li>Lorem Picsum - <a href="https://picsum.photos" target="_blank" rel="noopener noreferrer">The Lorem Ipsum for photos</a></li>
+				<li><a href="https://placeholder.com" target="_blank" rel="noopener noreferrer">Placeholder.com</a></li>
+				<li><a href="https://dummyimage.com" target="_blank" rel="noopener noreferrer">Dynamic Dummy Image Generator</a></li>
+				<li><a href="https://www.fillmurray.com" target="_blank" rel="noopener noreferrer">Fill Murray</a></li>
+			</ul>
+
+			<p>HTML 影像與格式參考：</p>
+			<ul>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img" target="_blank" rel="noopener noreferrer">MDN - &lt;img&gt; image element</a></li>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture" target="_blank" rel="noopener noreferrer">MDN - &lt;picture&gt; element</a></li>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" target="_blank" rel="noopener noreferrer">MDN - Image file type and format guide</a></li>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Favicon" target="_blank" rel="noopener noreferrer">MDN - Favicon</a></li>
+			</ul>
+
+			<h2>課後測驗</h2>
+			<p>以下 10 題單選題主要協助複習課程內容，提交後可查看得分與說明，選擇「重新作答」可清除結果。</p>
+			<form id="quiz-form" data-quiz-key="image">
+				<div id="quiz-container">
+					<fieldset aria-labelledby="quiz-question-1">
+						<p class="question-title" id="quiz-question-1">1. src="/images/photo.jpg" 中，開頭的斜線代表什麼？</p>
+						<label><input type="radio" name="q1" value="a" required> 路徑從目前 HTML 檔案所在資料夾開始</label>
+						<label><input type="radio" name="q1" value="b"> 路徑指向上一層資料夾</label>
+						<label><input type="radio" name="q1" value="c"> 路徑從網站根目錄開始</label>
+						<label><input type="radio" name="q1" value="d"> 這是外部網址的專用寫法</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-2">
+						<p class="question-title" id="quiz-question-2">2. 關於 &lt;img&gt; 標籤，哪一項正確？</p>
+						<label><input type="radio" name="q2" value="a" required> 必須以 &lt;/img&gt; 結束</label>
+						<label><input type="radio" name="q2" value="b"> 它是空元素，不需要結束標籤</label>
+						<label><input type="radio" name="q2" value="c"> 只能用來顯示 SVG</label>
+						<label><input type="radio" name="q2" value="d"> 一定要放在 &lt;head&gt; 中</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-3">
+						<p class="question-title" id="quiz-question-3">3. 下列哪一項最符合 alt 屬性的用途？</p>
+						<label><input type="radio" name="q3" value="a" required> 為每張圖片重複寫出檔案名稱</label>
+						<label><input type="radio" name="q3" value="b"> 設定圖片在頁面上的顯示尺寸</label>
+						<label><input type="radio" name="q3" value="c"> 提供圖片的下載網址</label>
+						<label><input type="radio" name="q3" value="d"> 依圖片用途提供替代文字</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-4">
+						<p class="question-title" id="quiz-question-4">4. 下列關於 &lt;figure&gt;、&lt;figcaption&gt; 與 alt 的說明，哪一項正確？</p>
+						<label><input type="radio" name="q4" value="a" required> figure 可包住可獨立理解的內容，figcaption 是可見圖說，不能取代有資訊圖片的 alt</label>
+						<label><input type="radio" name="q4" value="b"> 每張圖片都必須放進 figure</label>
+						<label><input type="radio" name="q4" value="c"> figcaption 會自動取代圖片的 alt</label>
+						<label><input type="radio" name="q4" value="d"> figcaption 只能用來顯示圖片檔名</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-5">
+						<p class="question-title" id="quiz-question-5">5. 為什麼建議為圖片提供正確的 width 與 height？</p>
+						<label><input type="radio" name="q5" value="a" required> 讓瀏覽器自動把圖片轉成 SVG</label>
+						<label><input type="radio" name="q5" value="b"> 強制圖片永遠以原始尺寸顯示</label>
+						<label><input type="radio" name="q5" value="c"> 幫助瀏覽器預留版面空間，減少圖片載入後的位移</label>
+						<label><input type="radio" name="q5" value="d"> 替圖片設定替代文字</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-6">
+						<p class="question-title" id="quiz-question-6">6. 下列哪一組圖片格式說明正確？</p>
+						<label><input type="radio" name="q6" value="a" required> JPEG 支援透明背景且一定使用無損壓縮</label>
+						<label><input type="radio" name="q6" value="b"> JPEG 通常以有損壓縮適合照片；PNG 支援無損壓縮與透明度</label>
+						<label><input type="radio" name="q6" value="c"> PNG 只適合動畫，不支援透明背景</label>
+						<label><input type="radio" name="q6" value="d"> GIF 可使用不限數量的色彩</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-7">
+						<p class="question-title" id="quiz-question-7">7. SVG 最適合下列哪一類用途？</p>
+						<label><input type="radio" name="q7" value="a" required> 高細節的相機照片</label>
+						<label><input type="radio" name="q7" value="b"> 取代所有網頁影片</label>
+						<label><input type="radio" name="q7" value="c"> 只用來儲存音訊</label>
+						<label><input type="radio" name="q7" value="d"> 標誌與圖示等向量圖形，縮放時通常仍清晰</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-8">
+						<p class="question-title" id="quiz-question-8">8. &lt;picture&gt; 中沒有符合條件且受支援的 &lt;source&gt; 時，通常使用哪個元素作為備援？</p>
+						<label><input type="radio" name="q8" value="a" required> 最後的 &lt;img&gt;</label>
+						<label><input type="radio" name="q8" value="b"> 第一個 &lt;figcaption&gt;</label>
+						<label><input type="radio" name="q8" value="c"> &lt;map&gt;</label>
+						<label><input type="radio" name="q8" value="d"> &lt;title&gt;</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-9">
+						<p class="question-title" id="quiz-question-9">9. 哪一種圖片較適合考慮設定 loading="lazy"？</p>
+						<label><input type="radio" name="q9" value="a" required> 網頁主要標誌，且一進入頁面就會看到</label>
+						<label><input type="radio" name="q9" value="b"> 頁面首頁的主要內容圖片</label>
+						<label><input type="radio" name="q9" value="c"> 頁面下方、初次載入時不在可視範圍內的圖片</label>
+						<label><input type="radio" name="q9" value="d"> 所有圖片，不論是否在首頁</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-10">
+						<p class="question-title" id="quiz-question-10">10. Favicon 通常是什麼，以及在哪裡宣告？</p>
+						<label><input type="radio" name="q10" value="a" required> 網頁正文中的大型主視覺圖片</label>
+						<label><input type="radio" name="q10" value="b"> 代表網站的小圖示，通常在 head 中以 link rel="icon" 宣告</label>
+						<label><input type="radio" name="q10" value="c"> 只用於列印文件的圖表，放在 body 最後</label>
+						<label><input type="radio" name="q10" value="d"> 一種只能由 JavaScript 建立的動畫格式</label>
+					</fieldset>
+				</div>
+				<button class="mr-2 rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700" id="submit-button" type="submit">提交測驗</button>
+				<button class="rounded-lg bg-slate-200 px-5 py-2.5 font-semibold text-slate-800 transition hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500" id="reset-button" type="reset">重新作答</button>
+			</form>
+			<div id="results-container" class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4" hidden>
+				<p id="results" class="m-0 font-semibold text-slate-800" role="status" aria-live="polite"></p>
+			</div>
+
+			<!-- --------------------------------------------------------  -->
+		</div> <!-- #main End Here -->
+	</div> <!-- Content End here -->
+	<div id="footer" class="bg-slate-900 px-6 py-7 text-center text-sm text-slate-300">
+    <p class="my-1">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+    <p class="my-1">Department of Digital Content Application & Management, Wenzao Ursuline University of Languages</p>
+</div>
+
+<script src="assets/quiz.js"></script>
+<script src="assets/lesson-nav.js"></script>
+</body>
+</html>

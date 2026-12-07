@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML & CSS Course</title>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<div id="header" class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.6fr_1.4fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+    <div class="relative z-10 flex items-center justify-center p-5">
+        <img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示" class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+    </div>
+    <div class="head_text relative z-10 text-center md:text-left">
+        <h1 class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML & CSS 教學課程</h1>
+        <p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+    </div>
+</div>
+	<!-- Content Start here -->
+	<div class="mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)] lesson-layout" id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">HTML教材</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>HTML教材</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<ol>
+					<!-- GENERATED:LESSON_LINKS:START -->
+					<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+					<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+					<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+					<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+					<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+					<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+					<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+					<li><a href="u01_hyperlink.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+					<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+					<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+					<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
+					<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+					<!-- GENERATED:LESSON_LINKS:END -->
+				</ol>
+			</nav>
+		</aside>
+		<div id="main" class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<!-- --------------------------------------------------------  -->
+
+
+			<h1 class="m-0 mb-7 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">超連結</h1>
+
+			<!-- <p>Hyperlinks are defined with the HTML &lt;a&gt; tag</p> -->
+			<p>超連結（hyperlink）是 HTML 中建立導覽關係的重要元素，可指向其他網頁、檔案、頁面內的位置或電子郵件地址。連結可由文字或圖片構成；使用者啟用後，瀏覽器會依連結目標採取相應動作。
+				</p>
+				<p>
+在 HTML 中，超連結使用「<span class="keyitem">&lt;a&gt;</span>」標籤定義，<span class="keyitem">href</span> 屬性指定目標。連結文字應清楚說明目的或內容，避免只寫「按這裡」；若要執行動作而不是導覽，應使用按鈕而非沒有目標的連結。</p>
+<pre>
+&lt;a href=&quot;https://www.google.com/&quot;&gt;前往 Google&lt;/a&gt;
+</pre>
+
+			<p>當使用者啟用「前往 Google」連結時，瀏覽器會依照 <span class="keyitem">href</span> 載入目標頁面。沒有 <span class="keyitem">href</span> 的 <span class="keyitem">&lt;a&gt;</span> 不會形成一般的超連結。</p>
+
+			<p>除了URL之外，&lt;a&gt;標籤還可以包含其他屬性，例如「target」屬性可以指定連結在何處打開（例如在當前視窗、新視窗或框架中）。</p>
+
+			<h2>連結目標</h2>
+			<p>超連結是網頁中的重要組成部分，可以讓使用者快速、輕鬆地瀏覽和查看相關內容。超連結的目標有以下幾種：</p>
+			<ul>
+				<li>連結到網站裡的其他頁面</li>
+				<li>連結到其他網站，讓使用者可以快速跳轉到其他網站。</li>
+				<li>連結到非網頁格式的檔案，例如PDF、圖片、影片等，讓使用者下載或開啟。</li>
+				<li>連結到同一頁面中的特定位置，又稱書籤連結，讓使用者快速跳轉到頁面中的特定部分。</li>
+				<li>連結到電子郵件地址，交由裝置中已設定的郵件處理程式開啟。</li>
+				<li>影像地圖連結，讓使用者可以點擊圖片的不同區域跳轉到不同的連結。</li>
+			</ul>
+
+			<h2>基本語法</h2>
+
+			<p>超連結的基本語法如下：</p>
+
+			<pre>
+&lt;a href=&quot;連結目的地&quot;&gt;連結文字或圖片&lt;/a&gt;
+</pre>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">以文字作超連結</h3>
+
+			<p>使用文字作為超連結範例如下:</p>
+
+			<pre data-enlighter-language="html">
+&lt;a href=&quot;https://www.wzu.edu.tw/&quot;&gt;Visit our school&lt;/a&gt;
+</pre>
+
+			<p>在這個連結元素中，href 屬性設定連結要前往的目的位置（https://www.wzu.edu.tw/），文字（Visit our school）則是在瀏覽器中呈現的內容。當這段文字被點擊時，頁面會前往 href 設定的位置。</p>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">以圖片作超連結</h3>
+
+			<p>圖片也可以放在 <span class="keyitem">&lt;a&gt;</span> 中成為連結。若圖片是連結唯一的內容，<span class="keyitem">alt</span> 應說明連結目的，讓無法看到圖片的使用者也能理解：</p>
+
+			<pre data-enlighter-language="html">
+&lt;a href=&quot;u01_image.html&quot;&gt;
+  &lt;img src=&quot;assets/images/web.svg&quot; alt=&quot;前往網頁影像教材&quot;&gt;
+&lt;/a&gt;
+</pre>
+
+			<h2>目標設定</h2>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">連結內部檔案</h3>
+
+			<p>網站裡通常會有不同內容的網頁，若要連結到網站裡的其他網頁，只要設定檔名路徑即可：</p>
+
+			<pre data-enlighter-language="html">
+&lt;a href=&quot;./newyork.html&quot;&gt;紐約旅遊&lt;/a&gt;
+&lt;a href=&quot;./london.html&quot;&gt;倫敦旅遊&lt;/a&gt;
+&lt;a href=&quot;./tokyo.html&quot;&gt;東京旅遊&lt;/a&gt;
+</pre>
+
+			<p><span class="keyitem">./</span> 表示目前 HTML 文件所在的資料夾，<span class="keyitem">../</span> 表示上一層資料夾。相對路徑會以目前文件的網址位置解析；以 <span class="keyitem">/</span> 開頭的路徑則從網站根目錄開始。部署網站時，請確認路徑大小寫與實際檔案一致。</p>
+			<pre data-enlighter-language="html">
+&lt;a href=&quot;./about.html&quot;&gt;同一資料夾的頁面&lt;/a&gt;
+&lt;a href=&quot;../index.html&quot;&gt;上一層資料夾的頁面&lt;/a&gt;
+&lt;a href=&quot;/courses/index.html&quot;&gt;網站根目錄下的頁面&lt;/a&gt;
+</pre>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">連結外部網址</h3>
+
+<p>要連結外部的網址，網址前面必須包含通訊協定，通常使用 https://。例如要連結到<a href="https://www.cna.com.tw/list/aall.aspx" target="_blank" rel="noopener noreferrer">中央社即時新聞</a>頁面，可以設定如下：</p>
+
+<pre data-enlighter-language="HTML">
+&lt;a href=&quot;https://www.cna.com.tw/list/aall.aspx&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;中央社即時新聞&lt;/a&gt;
+</pre>
+
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">連結非網頁檔案</h3>
+
+			<p>連結到 PDF、圖片或其他檔案時，瀏覽器可能直接開啟、顯示或下載，實際行為也會受檔案類型與伺服器設定影響。<span class="keyitem">download</span> 屬性可以讓使用者點擊連結時直接下載檔案，而不是在瀏覽器視窗中打開或預覽（像是 PDF、圖片或文字檔）：</p>
+
+<pre data-enlighter-language="html">
+&lt;a href=&quot;./share/schedule.pdf&quot; download&gt;下載行程表&lt;/a&gt;
+</pre>
+
+	<p>使用 <span class="keyitem">download</span> 屬性時，瀏覽器會提示使用者下載檔案，而不是在瀏覽器中打開或預覽。若要指定下載檔案的名稱，可在 <span class="keyitem">download</span> 屬性中設定檔名，例如：</p>
+
+<pre>
+&lt;a href=&quot;./share/schedule.pdf&quot; download=&quot;旅遊行程表.pdf&quot;&gt;下載旅遊行程表&lt;/a&gt;
+</pre>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">連結到頁面的特定位置</h3>
+			<p>在同一頁面中，可將網址片段識別碼（fragment）連到具有相同 <span class="keyitem">id</span> 的元素。<span class="keyitem">id</span> 在同一份文件中必須唯一：</p>
+			<pre data-enlighter-language="html">
+&lt;a href=&quot;#section1&quot;&gt;跳到第一節&lt;/a&gt;
+&lt;a href=&quot;#section2&quot;&gt;跳到第二節&lt;/a&gt;
+</pre>
+
+			<p>連結中的 <span class="keyitem">#section1</span> 會對應到目標元素的 <span class="keyitem">id="section1"</span>，啟用連結後瀏覽器會跳到該位置。</p>
+			<pre data-enlighter-language="html">
+&lt;h2 id=&quot;section1&quot;&gt;第一節&lt;/h2&gt;
+...
+&lt;h2 id=&quot;section2&quot;&gt;第二節&lt;/h2&gt;
+...
+</pre>
+			<section id="anchor-demo" class="my-6 rounded-xl border border-cyan-100 bg-slate-50 p-5">
+				<h3 class="mb-3 text-lg font-bold text-slate-800">可操作的頁內連結範例</h3>
+				<nav aria-label="頁內連結範例導覽" class="mb-4 flex flex-wrap gap-x-5 gap-y-2">
+					<a href="#anchor-demo-section1">跳到示範第一節</a>
+					<a href="#anchor-demo-section2">跳到示範第二節</a>
+				</nav>
+				<section aria-labelledby="anchor-demo-section1">
+					<h4 id="anchor-demo-section1" class="mb-2 mt-4 text-base font-bold text-slate-800">示範第一節：頁內連結</h4>
+					<p>這個標題的 <span class="keyitem">id</span> 是 <span class="keyitem">anchor-demo-section1</span>，上方連結的片段識別碼與它相同。</p>
+				</section>
+				<section aria-labelledby="anchor-demo-section2">
+					<h4 id="anchor-demo-section2" class="mb-2 mt-4 text-base font-bold text-slate-800">示範第二節：回到導覽</h4>
+					<p>頁面片段也可以連回頁面中的其他元素。</p>
+				</section>
+				<a href="#anchor-demo">回到範例導覽</a>
+			</section>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">連結到其他頁面的特定位置</h3>
+			<p>也可以連到其他頁面中特定的 <span class="keyitem">id</span>。例如要前往 <span class="keyitem">newyork.html</span> 中的 <span class="keyitem">section2</span>：</p>
+
+			<pre data-enlighter-language="html">
+&lt;a href=&quot;./newyork.html#section2&quot;&gt;跳到紐約旅遊第二節&lt;/a&gt;
+</pre>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">連結到電子郵件地址</h3>
+			<p>在 <span class="keyitem">href</span> 中使用 <span class="keyitem">mailto:</span> 可建立電子郵件連結。啟用後會呼叫使用者裝置上設定的郵件處理程式；它不會直接寄出郵件，且郵件程式未設定時可能無法開啟。</p>
+
+			<pre data-enlighter-language="html">
+&lt;a href=&quot;mailto:admin@mail.wzu.edu.tw&quot;&gt;寄信給管理員&lt;/a&gt;
+</pre>
+
+			<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">連結到電話</h3>
+			<p><span class="keyitem">tel:</span> 可建立電話連結。支援電話功能的裝置可能會開啟撥號程式；其他裝置則可能提示選擇處理程式或不支援。連結本身不會在未經使用者確認下自動撥出電話，請將範例號碼替換成實際聯絡電話。</p>
+			<pre data-enlighter-language="html">
+&lt;a href=&quot;tel:+12025550143&quot;&gt;撥打示範電話&lt;/a&gt;
+</pre>
+
+		<h2>標的屬性 target</h2>
+		<p><span class="keyitem">target</span> 用來指定連結開啟的瀏覽上下文。<span class="keyitem">_blank</span> 通常會開啟新分頁或新視窗，實際呈現方式由瀏覽器與使用者設定決定。</p>
+
+		<p>常見的 <span class="keyitem">target</span> 值如下：</p>
+		<ul>
+			<li><span class="keyitem">_blank</span>：在新的瀏覽上下文開啟，通常是新分頁。</li>
+			<li><span class="keyitem">_self</span>：在目前的瀏覽上下文開啟，也是預設值。</li>
+			<li><span class="keyitem">_parent</span>：在父層瀏覽上下文開啟，主要用於框架情境；沒有父層時通常等同目前上下文。</li>
+			<li><span class="keyitem">_top</span>：在最上層瀏覽上下文開啟，主要用於框架情境；已在最上層時等同目前上下文。</li>
+			<li>自訂名稱（例如 <span class="keyitem">reference</span>）：指向同名的瀏覽上下文；再次使用相同名稱通常會重用該上下文，而不是每次都新增一個。</li>
+		</ul>
+
+		<p>使用 <span class="keyitem">target="_blank"</span> 時，建議同時設定 <span class="keyitem">rel="noopener noreferrer"</span>。<span class="keyitem">noopener</span> 可避免新頁面透過 <span class="keyitem">window.opener</span> 操作原頁；<span class="keyitem">noreferrer</span> 也會隱藏來源頁網址資訊。</p>
+			<p>以下範例比較預設值、<span class="keyitem">_self</span>、<span class="keyitem">_blank</span> 和具名瀏覽上下文：</p>
+			<pre data-enlighter-language="html">
+&lt;!-- 在原視窗開啟 --&gt;
+&lt;a href=&quot;https://tw.yahoo.com/&quot;&gt;雅虎奇摩&lt;/a&gt;
+&lt;!-- 或 --&gt;
+&lt;a href=&quot;https://tw.yahoo.com/&quot; target=&quot;_self&quot;&gt;雅虎奇摩&lt;/a&gt;
+
+&lt;!-- 在新的瀏覽上下文開啟 --&gt;
+&lt;a href=&quot;https://tw.yahoo.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;雅虎奇摩&lt;/a&gt;
+
+&lt;!-- 使用具名的瀏覽上下文 --&gt;
+&lt;a href=&quot;https://www.google.com/&quot; target=&quot;reference&quot;&gt;Google&lt;/a&gt;
+&lt;a href=&quot;https://www.wzu.edu.tw/&quot; target=&quot;reference&quot;&gt;文藻外語大學&lt;/a&gt;
+</pre>
+
+
+		<h2>錨點連結</h2>
+
+		<p>錨點(anchor)連結又稱書籤連結，也是網頁超連結的一種，它很適合在頁面內容較長時，提供頁面內的捲動瀏覽。</p>
+
+		<p> 使用錨點連結必須先在文件中設定標記，這些標記通常放在文件的內容章節分段的地方，然後就可以建立到這些標記的連結，這些連結即可快速將頁面帶到指定位置。 </p>
+
+		<p>參考範例：<a href="https://www.yogoeasy.com/service-term" target="_blank" rel="noopener noreferrer">服務條款</a></p>
+
+		<p>建立頁面內連結分為兩步：先在目標元素設定唯一的 <span class="keyitem">id</span>，再建立指向該識別碼的連結。舊式的 <span class="keyitem">&lt;a name&gt;</span> 不建議作為新網頁使用，新的方法應使用一般元素的 <span class="keyitem">id</span>。</p>
+
+		<p>範例 - 定義錨點</p>
+		<pre data-enlighter-language="html">
+&lt;h2 id=&quot;spot1&quot;&gt;艾菲爾鐵塔&lt;/h2&gt;
+...
+&lt;h2 id=&quot;spot2&quot;&gt;羅浮宮&lt;/h2&gt;
+...
+&lt;h2 id=&quot;spot3&quot;&gt;聖母院&lt;/h2&gt;
+...
+&lt;h2 id=&quot;spot4&quot;&gt;凱旋門&lt;/h2&gt;
+...
+</pre>
+
+		<p>範例 - 連結到錨點</p>
+		<pre data-enlighter-language="html">
+&lt;a href=&quot;#spot1&quot;&gt;點選我連結到艾菲爾鐵塔&lt;/a&gt;
+&lt;a href=&quot;#spot2&quot;&gt;點選我連結到羅浮宮&lt;/a&gt;
+&lt;a href=&quot;#spot3&quot;&gt;點選我連結到聖母院&lt;/a&gt;
+&lt;a href=&quot;#spot4&quot;&gt;點選我連結到凱旋門&lt;/a&gt;
+</pre>
+
+		<p>在不同頁面之間，也可以直接連結到其他頁面的錨點，方式是直接在頁面網址後面加錨點標記。</p>
+
+		<h3 class="mb-3 mt-8 text-xl font-bold text-slate-800">平滑捲動</h3>
+		<p>使用錨點連結時，要使頁面平滑捲動到指定位置，可以透過樣式表設定，方法如下：</p>
+		<pre data-enlighter-language="html">
+&lt;style&gt;
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+&lt;/style&gt;
+</pre>
+		<p>若尚未設定任何樣式表，可以先將上列語法放到 &lt;head&gt;...&lt;/head&gt; 的標記範圍內。</p>
+
+
+
+			<h2>影像地圖</h2>
+			<p>影像地圖可讓同一張圖片的不同區域連到不同目的地。用 <span class="keyitem">usemap</span> 將圖片與 <span class="keyitem">&lt;map&gt;</span> 關聯，再以 <span class="keyitem">&lt;area&gt;</span> 設定區域形狀、座標、連結和替代文字。有連結的 <span class="keyitem">&lt;area&gt;</span> 應提供描述目的的 <span class="keyitem">alt</span>。座標以逗號分隔，單位為 CSS 像素，必須依圖片內容核對；若更換圖片內容或尺寸，應重新確認各區域。重要導覽也應提供清楚的文字連結，避免只能靠辨識圖片區域操作。</p>
+			<ul>
+				<li><span class="keyitem">rect</span>：矩形，依序指定左上角與右下角的座標 <span class="keyitem">x1,y1,x2,y2</span>。</li>
+				<li><span class="keyitem">circle</span>：圓形，依序指定圓心座標與半徑 <span class="keyitem">x,y,radius</span>。</li>
+				<li><span class="keyitem">poly</span>：多邊形，依序列出各頂點的 <span class="keyitem">x,y</span> 座標組。</li>
+			</ul>
+			<pre data-enlighter-language="html">
+&lt;img src=&quot;campus-map.png&quot; alt=&quot;校園平面圖&quot; usemap=&quot;#campus-map&quot; width=&quot;300&quot; height=&quot;200&quot;&gt;
+&lt;map name=&quot;campus-map&quot;&gt;
+  &lt;area shape=&quot;rect&quot; coords=&quot;10,10,120,80&quot;
+    href=&quot;library.html&quot; alt=&quot;圖書館&quot;&gt;
+  &lt;area shape=&quot;circle&quot; coords=&quot;180,45,20&quot;
+    href=&quot;administration.html&quot; alt=&quot;行政大樓&quot;&gt;
+  &lt;area shape=&quot;poly&quot; coords=&quot;140,110,190,110,175,160,130,150&quot;
+    href=&quot;auditorium.html&quot; alt=&quot;演藝廳&quot;&gt;
+&lt;/map&gt;
+</pre>
+
+			<p>範例座標僅供示意，實作時要依圖片尺寸與各區域的位置重新設定。</p>
+			<ul>
+				<li>語法說明 - <a href="https://www.w3schools.com/html/html_images_imagemap.asp" target="_blank" rel="noopener noreferrer">W3Schools HTML Image Maps</a></li>
+				<li>線上建立影像地圖工具 - <a href="https://www.image-map.net" target="_blank" rel="noopener noreferrer">Image Map Generator</a></li>
+			</ul>
+			<p>延伸閱讀：</p>
+			<ul>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a" target="_blank" rel="noopener noreferrer">MDN - &lt;a&gt; anchor element</a></li>
+				<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/area" target="_blank" rel="noopener noreferrer">MDN - &lt;area&gt; image map area</a></li>
+			</ul>
+
+			<h2>課後測驗</h2>
+			<p>以下 10 題單選題可協助複習超連結的常見語法與使用情境。提交後可查看得分與每題說明；選擇「重新作答」可清除結果。</p>
+			<form id="quiz-form" data-quiz-key="hyperlink">
+				<div id="quiz-container">
+					<fieldset aria-labelledby="quiz-question-1">
+						<p class="question-title" id="quiz-question-1">1. 下列哪一種寫法可以建立一般超連結？</p>
+						<label><input type="radio" name="q1" value="a" required> &lt;a href="about.html"&gt;關於我們&lt;/a&gt;</label>
+						<label><input type="radio" name="q1" value="b"> &lt;link&gt;關於我們&lt;/link&gt;</label>
+						<label><input type="radio" name="q1" value="c"> &lt;p href="about.html"&gt;關於我們&lt;/p&gt;</label>
+						<label><input type="radio" name="q1" value="d"> &lt;a target="_blank"&gt;關於我們&lt;/a&gt;</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-2">
+						<p class="question-title" id="quiz-question-2">2. 若 &lt;a&gt; 元素沒有 href 屬性，通常會如何？</p>
+						<label><input type="radio" name="q2" value="a" required> 自動連到目前網站首頁</label>
+						<label><input type="radio" name="q2" value="b"> 一定會開啟新分頁</label>
+						<label><input type="radio" name="q2" value="c"> 不會形成一般的超連結</label>
+						<label><input type="radio" name="q2" value="d"> 瀏覽器會顯示語法錯誤頁面</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-3">
+						<p class="question-title" id="quiz-question-3">3. 若目前頁面位於 pages 資料夾，href="../images/logo.png" 會指向哪裡？</p>
+						<label><input type="radio" name="q3" value="a" required> pages/images 資料夾中的 logo.png</label>
+						<label><input type="radio" name="q3" value="b"> 上一層資料夾的 images 資料夾中的 logo.png</label>
+						<label><input type="radio" name="q3" value="c"> 網站根目錄的 pages 資料夾中的 logo.png</label>
+						<label><input type="radio" name="q3" value="d"> 網站根目錄的 logo.png</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-4">
+						<p class="question-title" id="quiz-question-4">4. target="_blank" 通常代表什麼？</p>
+						<label><input type="radio" name="q4" value="a" required> 一定在目前分頁開啟連結</label>
+						<label><input type="radio" name="q4" value="b"> 在父層框架中開啟連結</label>
+						<label><input type="radio" name="q4" value="c"> 將連結下載到電腦</label>
+						<label><input type="radio" name="q4" value="d"> 在新的瀏覽上下文開啟，通常是新分頁或新視窗</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-5">
+						<p class="question-title" id="quiz-question-5">5. 外部連結使用 target="_blank" 時，rel="noopener noreferrer" 的用途為何？</p>
+						<label><input type="radio" name="q5" value="a" required> 降低新頁面操作原頁的風險，並隱藏來源頁網址資訊</label>
+						<label><input type="radio" name="q5" value="b"> 讓連結只能在手機瀏覽器開啟</label>
+						<label><input type="radio" name="q5" value="c"> 強制瀏覽器下載目標檔案</label>
+						<label><input type="radio" name="q5" value="d"> 將連結轉成頁面內的錨點</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-6">
+						<p class="question-title" id="quiz-question-6">6. href="#faq" 要連到同一頁面的某個元素，該元素應如何設定？</p>
+						<label><input type="radio" name="q6" value="a" required> 設定 name="faq" 的任意文字</label>
+						<label><input type="radio" name="q6" value="b"> 設定 class="faq" 的元素即可</label>
+						<label><input type="radio" name="q6" value="c"> 設定 id="faq"，且該 id 在文件中唯一</label>
+						<label><input type="radio" name="q6" value="d"> 設定 href="faq" 的元素</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-7">
+						<p class="question-title" id="quiz-question-7">7. 使用 mailto: 的連結通常會做什麼？</p>
+						<label><input type="radio" name="q7" value="a" required> 直接替使用者寄出郵件</label>
+						<label><input type="radio" name="q7" value="b"> 呼叫裝置上設定的郵件處理程式</label>
+						<label><input type="radio" name="q7" value="c"> 開啟網站的登入頁面</label>
+						<label><input type="radio" name="q7" value="d"> 自動下載郵件附件</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-8">
+						<p class="question-title" id="quiz-question-8">8. 下列哪一項對 tel: 電話連結的說明正確？</p>
+						<label><input type="radio" name="q8" value="a" required> 所有電腦與手機都會直接撥出電話</label>
+						<label><input type="radio" name="q8" value="b"> 只能用來寄送簡訊</label>
+						<label><input type="radio" name="q8" value="c"> 會將電話號碼轉成電子郵件地址</label>
+						<label><input type="radio" name="q8" value="d"> 支援的裝置或應用程式可處理連結，但不代表會未經確認自動撥號</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-9">
+						<p class="question-title" id="quiz-question-9">9. 如果連結中只有一張圖片，圖片的 alt 應該說明什麼？</p>
+						<label><input type="radio" name="q9" value="a" required> 圖片的檔案大小</label>
+						<label><input type="radio" name="q9" value="b"> 連結的目的或將前往的內容</label>
+						<label><input type="radio" name="q9" value="c"> 一律留空，因為圖片位於連結中</label>
+						<label><input type="radio" name="q9" value="d"> 圖片使用的副檔名</label>
+					</fieldset>
+					<fieldset aria-labelledby="quiz-question-10">
+						<p class="question-title" id="quiz-question-10">10. 兩個連結都設定 target="reference"，先後啟用時通常會如何？</p>
+						<label><input type="radio" name="q10" value="a" required> 每次都建立一個全新的瀏覽器分頁</label>
+						<label><input type="radio" name="q10" value="b"> 第二個連結一定在目前分頁開啟</label>
+						<label><input type="radio" name="q10" value="c"> 指向同名的瀏覽分頁</label>
+						<label><input type="radio" name="q10" value="d"> 自動下載兩個連結的檔案</label>
+					</fieldset>
+				</div>
+				<button class="mr-2 rounded-lg bg-blue-700 px-5 py-2.5 font-semibold text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700" id="submit-button" type="submit">提交測驗</button>
+				<button class="rounded-lg bg-slate-200 px-5 py-2.5 font-semibold text-slate-800 transition hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500" id="reset-button" type="reset">重新作答</button>
+			</form>
+			<div id="results-container" class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4" hidden>
+				<p id="results" class="m-0 font-semibold text-slate-800" role="status" aria-live="polite"></p>
+			</div>
+
+			<!-- --------------------------------------------------------  -->
+		</div> <!-- #main End Here -->
+	</div> <!-- Content End here -->
+	<div id="footer" class="bg-slate-900 px-6 py-7 text-center text-sm text-slate-300">
+    <p class="my-1">Copyright &copy; 2027 Devin Liang. All right reserved.</p>
+    <p class="my-1">Department of Digital Content Application & Management, Wenzao Ursuline University of Languages</p>
+</div>
+
+<script src="assets/quiz.js"></script>
+<script src="assets/lesson-nav.js"></script>
+</body>
+</html>
