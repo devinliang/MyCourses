@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 變形效果｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-amber-50 px-3 py-1 text-sm font-bold text-amber-800">CSS 延伸</span>
+				<span class="text-sm font-semibold text-slate-500">單元 12</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 變形效果（transform）</h1>
+			<p class="text-lg md:text-xl"><code>transform</code> 可以在不改變文件原有排版流程的情況下，視覺上移動、縮放、旋轉或傾斜元素。本單元從常見的 2D 變形開始，再認識 3D 函式、變形原點與實務注意事項。</p>
+
+			<section aria-labelledby="transform-basics">
+				<h2 id="transform-basics">transform 的基本概念</h2>
+				<p>基本語法是 <code>transform: 函式(參數);</code>。可以在同一個 <code>transform</code> 值中串接多個函式，函式的排列順序會影響最後的結果，因此若移動和旋轉的組合看起來不同於預期，可以先拆成單一函式檢查。</p>
+				<pre data-enlighter-language="css"><code>.badge {
+  transform: translate(12px, -6px) rotate(-5deg) scale(1.05);
+}</code></pre>
+				<p>正 X 方向往右、正 Y 方向往下。位移常使用長度或百分比；百分比以元素自己的尺寸為基準。旋轉與傾斜使用角度，例如 <code>deg</code> 或 <code>turn</code>；縮放則使用不帶單位的倍率。</p>
+				<div class="my-5 grid gap-4 sm:grid-cols-2">
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+						<p class="m-0 mb-2 font-bold text-slate-700">原始位置</p>
+						<div class="flex min-h-24 items-center justify-center rounded-lg border border-dashed border-slate-300">
+							<div class="rounded-lg border border-blue-200 bg-blue-100 px-5 py-3 text-center font-bold text-blue-900">CSS Box</div>
+						</div>
+					</div>
+					<div class="rounded-xl border border-blue-200 bg-blue-50 p-4">
+						<p class="m-0 mb-2 font-bold text-blue-900">位移 + 旋轉 + 縮放</p>
+						<div class="flex min-h-24 items-center justify-center rounded-lg border border-dashed border-blue-300">
+							<div class="rounded-lg border border-blue-300 bg-white px-5 py-3 text-center font-bold text-blue-900 shadow-md"
+								style="transform: translate(8px, -4px) rotate(-5deg) scale(1.05);">CSS Box</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section aria-labelledby="transform-2d">
+				<h2 id="transform-2d">常見 2D 變形函式</h2>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">函式</th>
+								<th scope="col">用途</th>
+								<th scope="col">範例</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>translate(x, y)</code></th>
+								<td>沿 X、Y 軸移動；單軸也可用 <code>translateX()</code> 或 <code>translateY()</code>。</td>
+								<td><code>translate(1rem, -8px)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>scale(x, y)</code></th>
+								<td>分別設定水平與垂直縮放倍率；省略第二個值時，兩軸使用相同倍率。單軸可用 <code>scaleX()</code>、<code>scaleY()</code>。</td>
+								<td><code>scale(1.2, 0.9)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>rotate(angle)</code></th>
+								<td>以變形原點為中心旋轉；畫面上的正角度通常呈順時針方向。</td>
+								<td><code>rotate(12deg)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>skew(x, y)</code></th>
+								<td>沿 X、Y 軸分別傾斜；單軸可用 <code>skewX()</code> 或 <code>skewY()</code>。</td>
+								<td><code>skew(-8deg, 0)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>matrix(a, b, c, d, tx, ty)</code></th>
+								<td>以矩陣的六個數值合併表示 2D 變形；通常由工具或程式計算，不是初學時手寫的首選。</td>
+								<td><code>matrix(1, 0, 0, 1, 20, 10)</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="my-5 grid gap-4 sm:grid-cols-3">
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+						<p class="m-0 mb-2 text-sm font-bold">translate(12px, -5px)</p>
+						<div class="flex min-h-24 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300">
+							<div class="rounded-lg bg-cyan-100 px-4 py-3 font-bold text-cyan-900" style="transform: translate(12px, -5px);">移動</div>
+						</div>
+					</div>
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+						<p class="m-0 mb-2 text-sm font-bold">rotate(12deg)</p>
+						<div class="flex min-h-24 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300">
+							<div class="rounded-lg bg-indigo-100 px-4 py-3 font-bold text-indigo-900" style="transform: rotate(12deg);">旋轉</div>
+						</div>
+					</div>
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+						<p class="m-0 mb-2 text-sm font-bold">scale(1.2)</p>
+						<div class="flex min-h-24 items-center justify-center overflow-hidden rounded-lg border border-dashed border-slate-300">
+							<div class="rounded-lg bg-emerald-100 px-4 py-3 font-bold text-emerald-900" style="transform: scale(1.2);">縮放</div>
+						</div>
+					</div>
+				</div>
+				<p>倍率 <code>1</code> 表示原尺寸，大於 <code>1</code> 會放大，介於 <code>0</code> 與 <code>1</code> 之間會縮小；負倍率會翻轉元素。變形可能與鄰近元素重疊，也可能被有設定 <code>overflow: hidden</code> 的祖先裁切。</p>
+			</section>
+
+			<section aria-labelledby="transform-3d">
+				<h2 id="transform-3d">3D 變形與透視</h2>
+				<p>3D 函式使用 Z 軸表達深度，但若要讓立體旋轉看起來有遠近效果，通常還需要在父容器設定 <code>perspective</code>。透視距離較小時，近大遠小的效果會較明顯；距離較大時，透視感較弱。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">函式／屬性</th>
+								<th scope="col">用途</th>
+								<th scope="col">範例</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>translate3d(x, y, z)</code></th>
+								<td>沿三個軸位移；也可分別使用 <code>translateX()</code>、<code>translateY()</code>、<code>translateZ()</code>。</td>
+								<td><code>translate3d(0, 0, 24px)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>scale3d(x, y, z)</code></th>
+								<td>設定三軸縮放倍率；平面元素單獨縮放 Z 軸通常不會產生可見大小變化。</td>
+								<td><code>scale3d(1, 1, 0.8)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>rotateX()</code> / <code>rotateY()</code></th>
+								<td>分別繞 X 軸或 Y 軸旋轉，搭配透視可看出立體傾斜感。</td>
+								<td><code>rotateY(-20deg)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>rotate3d(x, y, z, angle)</code></th>
+								<td>繞由前三個數值指定的軸向量旋轉指定角度。</td>
+								<td><code>rotate3d(1, 1, 0, 25deg)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>perspective()</code> 函式</th>
+								<td>在 <code>transform</code> 函式清單中建立透視投影。</td>
+								<td><code>perspective(600px)</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>perspective</code> 屬性</th>
+								<td>常設在父元素，為其 3D 轉換的子元素提供透視距離；視線位置可用 <code>perspective-origin</code> 調整。</td>
+								<td><code>perspective: 600px;</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="my-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center md:p-8">
+					<p class="m-0 mb-4 font-bold text-slate-700">父容器提供透視，卡片繞 Y 軸旋轉</p>
+					<div class="mx-auto flex min-h-40 max-w-md items-center justify-center rounded-xl border border-dashed border-slate-300"
+						style="perspective: 600px;">
+						<div class="rounded-2xl border border-blue-300 bg-gradient-to-br from-blue-100 to-cyan-100 px-8 py-6 font-bold text-blue-950 shadow-lg"
+							style="transform: rotateY(-22deg) rotateX(8deg);">3D 卡片示範</div>
+					</div>
+				</div>
+				<pre data-enlighter-language="css"><code>.scene {
+  perspective: 600px;
+  perspective-origin: center;
+}
+
+.card-3d {
+  transform: rotateY(-22deg) rotateX(8deg);
+}</code></pre>
+				<p><code>perspective-origin</code> 是設定觀察透視的位置的 CSS 屬性，不是 <code>transform</code> 函式。需要讓多個子元素共享立體空間時，可進一步了解 <code>transform-style: preserve-3d</code>；本單元先以單張卡片說明基本概念。</p>
+			</section>
+
+			<section aria-labelledby="transform-origin">
+				<h2 id="transform-origin">設定變形原點（transform-origin）</h2>
+				<p><code>transform-origin</code> 決定變形以元素的哪個位置為基準。預設值是中心點；調整原點後，旋轉會像門片繞著鉸鏈轉動，縮放也會從指定的位置向外或向內變化。</p>
+				<div class="my-5 grid gap-4 sm:grid-cols-2">
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+						<p class="m-0 mb-2 font-bold">預設中心原點</p>
+						<div class="flex min-h-28 items-center justify-center rounded-lg border border-dashed border-slate-300">
+							<div class="rounded-lg border border-blue-300 bg-blue-100 px-4 py-3 text-center font-bold text-blue-900"
+								style="transform: rotate(-12deg); transform-origin: center;">中心為原點</div>
+						</div>
+					</div>
+					<div class="rounded-xl border border-blue-200 bg-blue-50 p-4">
+						<p class="m-0 mb-2 font-bold text-blue-900">原點移至左側</p>
+						<div class="flex min-h-28 items-center justify-center rounded-lg border border-dashed border-blue-300">
+							<div class="rounded-lg border border-blue-300 bg-blue-100 px-4 py-3 text-center font-bold text-blue-900"
+								style="transform: rotate(-12deg); transform-origin: left center;">左側為原點</div>
+						</div>
+					</div>
+				</div>
+				<pre data-enlighter-language="css"><code>.hinged-card {
+  transform-origin: left center;
+  transform: rotate(-12deg);
+}</code></pre>
+				<p>常見寫法為 <code>transform-origin: x y;</code>，可用關鍵字、長度或百分比指定水平與垂直位置，例如 <code>left center</code>、<code>50% 100%</code>。3D 變形也能加上第三個 Z 軸長度；省略時使用預設的 <code>0</code>。</p>
+			</section>
+
+			<section aria-labelledby="transform-notes">
+				<h2 id="transform-notes">使用時的注意事項</h2>
+				<ul>
+					<li><code>transform</code> 只改變視覺呈現，不會為移動後的位置重新安排文件流程；附近元素仍依原本版面配置，因此要留意重疊。</li>
+					<li>變形原點預設在元素中心；旋轉或縮放方向不如預期時，檢查 <code>transform-origin</code>。</li>
+					<li>變形可能被祖先元素的裁切範圍遮住；遇到內容消失時，檢查祖先的 <code>overflow</code> 設定。</li>
+					<li>文字或控制項不應只靠旋轉、縮放等視覺變形傳達必要資訊；確保內容仍清晰、可操作。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="transform-references">
+				<h2 id="transform-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/transform" target="_blank" rel="noopener noreferrer">MDN：transform</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/transform-origin" target="_blank" rel="noopener noreferrer">MDN：transform-origin</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/perspective" target="_blank" rel="noopener noreferrer">MDN：perspective</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/transform-function" target="_blank" rel="noopener noreferrer">MDN：transform 函式</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

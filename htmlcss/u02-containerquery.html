@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 容器查詢（Container Queries）｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+	<style>
+		.container-query-demo {
+			margin: 1.5rem 0;
+			border: 1px solid #dbe3ef;
+			border-radius: 1rem;
+			background: #f8fafc;
+			padding: 1rem;
+		}
+
+		.container-query-demo__frame {
+			container: course-card / inline-size;
+			width: 100%;
+			margin: 0 0 1.25rem;
+		}
+
+		.container-query-demo__frame--narrow {
+			max-width: 24rem;
+		}
+
+		.container-query-demo__card {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 1rem;
+			border: 1px solid #bfdbfe;
+			border-radius: 0.75rem;
+			background: white;
+			padding: 1rem;
+			color: #1e3a8a;
+		}
+
+		.container-query-demo__badge {
+			display: grid;
+			min-height: 7rem;
+			place-items: center;
+			border-radius: 0.5rem;
+			background: linear-gradient(135deg, #dbeafe, #cffafe);
+			font-size: 1.5rem;
+			font-weight: 700;
+		}
+
+		@container course-card (min-width: 32rem) {
+			.container-query-demo__card {
+				grid-template-columns: 8rem minmax(0, 1fr);
+				align-items: center;
+			}
+		}
+	</style>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">CSS 版面配置</span>
+				<span class="text-sm font-semibold text-slate-500">單元 21</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 容器查詢（Container Queries）</h1>
+			<p class="text-lg md:text-xl">媒體查詢依 viewport 或裝置特徵改變樣式；容器查詢則讓元件依「自己所在容器」的尺寸或特徵調整。這讓同一張卡片放在主欄、側欄或不同元件區域時，都能依當下可用空間選擇合適版面。</p>
+
+			<section aria-labelledby="cq-media-difference">
+				<h2 id="cq-media-difference">容器查詢與媒體查詢有什麼不同？</h2>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">比較項目</th>
+								<th scope="col"><code>@media</code></th>
+								<th scope="col"><code>@container</code></th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">判斷對象</th>
+								<td>viewport、輸出媒介或使用者偏好等環境條件。</td>
+								<td>符合條件的祖先容器，例如元件外層的寬度。</td>
+							</tr>
+							<tr>
+								<th scope="row">適合情境</th>
+								<td>整個頁面在窄、寬視窗之間切換版面。</td>
+								<td>可重複使用的元件依所在欄位大小變化。</td>
+							</tr>
+							<tr>
+								<th scope="row">先決條件</th>
+								<td>依需求撰寫查詢即可。</td>
+								<td>尺寸查詢必須先建立相應的 query container。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p>兩者可以同時使用：<code>@media</code> 負責頁面整體配置，<code>@container</code> 負責元件內部排版。選擇能直接描述版面需求的條件，通常會更容易維護。</p>
+			</section>
+
+			<section aria-labelledby="cq-first-example">
+				<h2 id="cq-first-example">步驟一：先建立容器，再查詢它的子元素</h2>
+				<p>尺寸容器通常使用 <code>container-type: inline-size</code> 宣告。接著以 <code>@container</code> 查詢該容器的可用寬度，並改變容器內部項目的排版。</p>
+				<pre data-enlighter-language="html"><code>&lt;div class="card-frame"&gt;
+  &lt;article class="course-card"&gt;
+    &lt;div class="course-card__image"&gt;CSS&lt;/div&gt;
+    &lt;div class="course-card__content"&gt;
+      &lt;h2&gt;響應式元件&lt;/h2&gt;
+      &lt;p&gt;依元件容器的空間調整內部排版。&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+				<pre data-enlighter-language="css"><code>/* 1. 讓外層成為可查詢 inline-size 的容器 */
+.card-frame {
+  container-type: inline-size;
+}
+
+/* 2. 預設窄版：圖片與文字上下排列 */
+.course-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* 3. 容器寬度至少 32rem 時，改為左右排列 */
+@container (min-width: 32rem) {
+  .course-card {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: center;
+  }
+}</code></pre>
+				<p><code>.card-frame</code> 是 query container；規則選取的是它裡面的 <code>.course-card</code>，不是容器本身。容器查詢不能用某個元素的尺寸來決定該元素自身的樣式，因為這可能形成「樣式改變尺寸、尺寸又改變樣式」的循環。</p>
+				<div class="container-query-demo">
+					<p class="m-0 mb-2 font-bold text-slate-800">實際效果：兩個元件使用相同內容，但依各自容器寬度決定上下或左右排列。</p>
+					<p class="m-0 mb-2 text-sm text-slate-600">窄容器（最多 24rem）</p>
+					<div class="container-query-demo__frame container-query-demo__frame--narrow">
+						<article class="container-query-demo__card">
+							<div class="container-query-demo__badge" aria-hidden="true">CQ</div>
+							<div>
+								<h3 class="m-0 text-lg font-bold text-slate-900">容器中的課程卡片</h3>
+								<p class="m-0 mt-2">容器較窄時，內容採上下排列，方便閱讀。</p>
+							</div>
+						</article>
+					</div>
+					<p class="m-0 mb-2 text-sm text-slate-600">寬容器（依可用空間伸展）</p>
+					<div class="container-query-demo__frame">
+						<article class="container-query-demo__card">
+							<div class="container-query-demo__badge" aria-hidden="true">CQ</div>
+							<div>
+								<h3 class="m-0 text-lg font-bold text-slate-900">容器中的課程卡片</h3>
+								<p class="m-0 mt-2">容器較寬時，圖片與文字改成左右排列。</p>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section aria-labelledby="cq-container-type">
+				<h2 id="cq-container-type">步驟二：選擇適當的 <code>container-type</code></h2>
+				<p><code>container-type</code> 決定容器可供哪一種尺寸查詢，也會建立相應的 containment。最常用的是 <code>inline-size</code>，它適合元件依可用行內空間（一般橫排文字環境中的寬度）調整。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">值</th>
+								<th scope="col">尺寸查詢能力</th>
+								<th scope="col">使用情境與注意事項</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>normal</code></th>
+								<td>不是尺寸查詢容器。</td>
+								<td>預設值；可供部分樣式查詢或只依容器名稱選取，但不能直接做尺寸查詢。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>inline-size</code></th>
+								<td>查詢 inline 軸尺寸。</td>
+								<td>常用於依可用寬度改變元件內部排版；容器的 inline 尺寸不再直接由子內容決定。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>size</code></th>
+								<td>查詢 inline 與 block 軸尺寸。</td>
+								<td>適合寬高都已明確控制的容器；尺寸不由子內容自然撐開，需留意高度、溢位與內容可見性。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>.card-frame {
+  container-type: inline-size;
+}
+
+/* 需要同時查詢寬、高時才考慮 size */
+.fixed-panel {
+  container-type: size;
+  inline-size: 30rem;
+  block-size: 20rem;
+}</code></pre>
+				<p><code>inline-size</code> 建立單一軸向的尺寸 containment，會影響容器如何依內容計算尺寸；通常容器仍由父層版面提供寬度，適合一般卡片與側欄元件。<code>size</code> 會同時隔離兩個方向的內容尺寸，若沒有另外安排尺寸，可能讓內容不再撐開容器，因此不要只為了「查高度」就任意套用。</p>
+			</section>
+
+			<section aria-labelledby="cq-names">
+				<h2 id="cq-names">步驟三：命名容器，指定要查詢的祖先</h2>
+				<p>若頁面中有多層或多個 query container，可用 <code>container-name</code> 命名，再於 <code>@container</code> 指定名稱。瀏覽器會往上尋找符合名稱與查詢類型的最近祖先容器。</p>
+				<pre data-enlighter-language="css"><code>.article-sidebar {
+  container-name: article-area;
+  container-type: inline-size;
+}
+
+@container article-area (min-width: 36rem) {
+  .article-card {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}</code></pre>
+				<p><code>container</code> 是 <code>container-name</code> 和 <code>container-type</code> 的簡寫，斜線前放名稱、斜線後放類型：</p>
+				<pre data-enlighter-language="css"><code>.article-sidebar {
+  container: article-area / inline-size;
+}</code></pre>
+				<div class="my-5 rounded-xl border border-blue-100 bg-blue-50 p-4">
+					<p class="m-0 font-semibold text-blue-900">注意：只有名稱，不代表已建立尺寸查詢容器。</p>
+					<p class="m-0 mt-2 text-sm text-blue-900"><code>container: article-area;</code> 只設定名稱，等同於容器類型維持預設值。若要查詢尺寸，請明確設定 <code>container: article-area / inline-size;</code> 或分別設定 <code>container-name</code> 和 <code>container-type</code>。</p>
+				</div>
+			</section>
+
+			<section aria-labelledby="cq-conditions">
+				<h2 id="cq-conditions">步驟四：撰寫查詢條件與邏輯</h2>
+				<p><code>@container</code> 可查詢尺寸特徵，例如 <code>width</code>、<code>height</code>、<code>inline-size</code>、<code>block-size</code>、<code>aspect-ratio</code> 與 <code>orientation</code>。可用 <code>and</code> 組合條件、用 <code>or</code> 表示任一條件成立，也可用 <code>not</code> 反轉條件。</p>
+				<pre data-enlighter-language="css"><code>/* 寬度範圍語法：容器寬度介於 24rem 與 48rem */
+@container card-area (24rem &lt;= width &lt;= 48rem) {
+  .card-title {
+    font-size: 1.25rem;
+  }
+}
+
+/* 同時符合寬度與方向條件 */
+@container card-area (width &gt; 36rem) and (orientation: landscape) {
+  .card {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+
+/* 寬度大於 48rem 或高度大於 30rem，任一成立即可 */
+@container card-area (width &gt; 48rem) or (height &gt; 30rem) {
+  .card {
+    gap: 1.5rem;
+  }
+}</code></pre>
+				<p>媒體查詢與容器查詢的條件語法相似，但判斷來源不同：尺寸查詢會使用符合條件的 query container，而非整個 viewport。若同時有多個祖先容器，可用名稱明確指定，避免套用到不預期的容器。</p>
+			</section>
+
+			<section aria-labelledby="cq-style">
+				<h2 id="cq-style">延伸：樣式查詢（Style Queries）</h2>
+				<p><code>@container</code> 除了尺寸，也能在支援的瀏覽器中查詢容器上的自訂屬性。這常用來讓元件依主題或狀態切換內部樣式；它不是本單元的主要 RWD 用法，實際使用前請確認目標瀏覽器支援情形。</p>
+				<pre data-enlighter-language="css"><code>.theme-panel {
+  --surface-theme: dark;
+}
+
+@container style(--surface-theme: dark) {
+  .theme-card {
+    background: #1e293b;
+    color: #f8fafc;
+  }
+}</code></pre>
+				<p>樣式查詢判斷的是 query container 的樣式特徵；規則仍套用在符合條件的後代元素。尺寸查詢則需由 <code>container-type: inline-size</code> 或 <code>size</code> 建立相應的尺寸容器。</p>
+			</section>
+
+			<section aria-labelledby="cq-units">
+				<h2 id="cq-units">步驟五：使用容器查詢單位</h2>
+				<p>在 query container 的後代中，可用容器查詢單位依容器尺寸設定字級、間距等值。每個單位代表對應容器尺寸的百分之一：</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">單位</th>
+								<th scope="col">參照尺寸</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>cqw</code> / <code>cqh</code></th>
+								<td>容器的寬度 / 高度的 1%。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>cqi</code> / <code>cqb</code></th>
+								<td>容器的 inline 軸 / block 軸尺寸的 1%。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>cqmin</code> / <code>cqmax</code></th>
+								<td>容器 inline 與 block 尺寸中較小 / 較大的 1%。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>.card-frame {
+  container-type: inline-size;
+}
+
+.card-title {
+  /* 字級隨容器 inline 尺寸變化，並限制上下限 */
+  font-size: clamp(1.1rem, 5cqi, 2rem);
+}</code></pre>
+				<p>水平書寫模式下，<code>cqi</code> 通常對應寬度；使用邏輯軸向單位能讓 CSS 更適應不同書寫模式。若找不到適用的 query container，容器查詢單位會以小視窗的對應尺寸作為後備參照，因此應確認元素位於預期容器內。</p>
+			</section>
+
+			<section aria-labelledby="cq-checklist">
+				<h2 id="cq-checklist">除錯檢查清單與常見問題</h2>
+				<ul>
+					<li><strong>查詢沒有作用：</strong>確認目標是 query container 的後代，而不是容器本身。</li>
+					<li><strong>尺寸條件不觸發：</strong>確認祖先有設定合適的 <code>container-type</code>，查詢的軸向也符合容器類型。</li>
+					<li><strong>查到錯的容器：</strong>檢查巢狀容器，必要時用 <code>container-name</code> 明確指定。</li>
+					<li><strong>文字或圖片擠出容器：</strong>檢查 Grid/Flex 子項是否需要 <code>min-width: 0</code>，並為媒體設定合適的最大尺寸。</li>
+					<li><strong>版面過度複雜：</strong>先用彈性版面解決簡單排列，再在元件確實需要時增加容器查詢。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="cq-resources">
+				<h2 id="cq-resources">參考資源</h2>
+				<ul>
+					<li><a href="https://steam.oxxostudio.tw/category/css/content/container.html" target="_blank" rel="noopener noreferrer">OXXO Studio：CSS @container 容器查詢</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries" target="_blank" rel="noopener noreferrer">MDN：CSS Container Queries</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@container" target="_blank" rel="noopener noreferrer">MDN：@container</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container-type" target="_blank" rel="noopener noreferrer">MDN：container-type</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/container" target="_blank" rel="noopener noreferrer">MDN：container 簡寫屬性</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries" target="_blank" rel="noopener noreferrer">MDN：容器尺寸與樣式查詢</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

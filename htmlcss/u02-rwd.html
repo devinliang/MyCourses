@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>響應式網頁設計（RWD）｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">CSS 版面配置</span>
+				<span class="text-sm font-semibold text-slate-500">單元 19</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">響應式網頁設計（RWD）</h1>
+			<p class="text-lg md:text-xl">響應式網頁設計（Responsive Web Design，RWD）讓同一份網頁內容，能依不同螢幕和瀏覽視窗調整版面、文字與媒體呈現。重點不只是「手機版和桌機版」，而是讓內容在各種可用空間中都清楚、易讀、易操作。</p>
+
+			<section aria-labelledby="rwd-basics">
+				<h2 id="rwd-basics">RWD 的三個基礎</h2>
+				<ol>
+					<li><strong>彈性版面：</strong>使用百分比、<code>fr</code>、<code>minmax()</code>、Flexbox 或 Grid，讓版面能適應可用空間。</li>
+					<li><strong>彈性媒體：</strong>圖片、影片等內容不應超出容器，並依情況提供適合的尺寸。</li>
+					<li><strong>媒體查詢：</strong>當內容需要調整時，套用相應的 CSS 樣式，而不是只針對特定裝置型號。</li>
+				</ol>
+				<figure class="my-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center md:p-6">
+					<img src="assets/images/content_water.jpeg" alt="水流經不同形狀容器的示意圖，說明內容會配合可用空間調整"
+						class="mx-auto h-auto max-w-full rounded-xl">
+					<figcaption class="mt-3 text-sm text-slate-600">常以水流進不同容器比喻 RWD：內容與版面會依可用空間重新安排。</figcaption>
+				</figure>
+			</section>
+
+			<section aria-labelledby="rwd-viewport">
+				<h2 id="rwd-viewport">設定 viewport</h2>
+				<p>在 HTML 的 <code>&lt;head&gt;</code> 中加入 viewport 設定，讓行動裝置以裝置的 CSS 視窗寬度排版。缺少此設定時，部分行動瀏覽器可能會使用較寬的虛擬版面，導致手機優先樣式無法如預期呈現。</p>
+				<pre data-enlighter-language="html"><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+				<p><code>width=device-width</code> 讓版面寬度對應裝置的 CSS viewport 寬度；<code>initial-scale=1</code> 設定頁面初始縮放比例。避免使用停用縮放的設定，保留使用者放大內容的能力。</p>
+			</section>
+
+			<section aria-labelledby="rwd-flexible">
+				<h2 id="rwd-flexible">讓版面與媒體自然伸縮</h2>
+				<p>優先使用相對尺寸與內容導向的限制值，不要為每種裝置硬編固定寬度。圖片和影片可限制最大寬度，並保留原始長寬比例。</p>
+				<pre data-enlighter-language="css"><code>* {
+  box-sizing: border-box;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+.content {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}</code></pre>
+				<p><code>box-sizing: border-box</code> 讓指定尺寸包含內距與框線，版面計算更容易掌握。版面容器可設定最大閱讀寬度，同時在窄螢幕保留適當邊界。</p>
+			</section>
+
+			<section aria-labelledby="rwd-media-queries">
+				<h2 id="rwd-media-queries">使用媒體查詢調整版面</h2>
+				<p>媒體查詢（media query）可依 viewport 寬度、方向、使用者偏好等條件套用樣式。以下採「手機優先」寫法：先寫所有尺寸共用的單欄版面，當視窗至少寬 <code>48rem</code> 時再切換成雙欄。更多語法與練習請參考 <a href="u02-mediaquery.html">CSS 媒體查詢單元</a>。</p>
+				<pre data-enlighter-language="css"><code>.page-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .page-layout {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}</code></pre>
+				<p><code>48rem</code> 只是範例，不是所有網站都適用的固定標準。應先觀察內容何時變得擁擠或留白過多，再決定斷點；也可以依需要使用 <code>max-width</code>、<code>orientation</code> 或 <code>prefers-reduced-motion</code> 等媒體特徵。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">條件</th>
+								<th scope="col">範例</th>
+								<th scope="col">用途</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">最小寬度</th>
+								<td><code>(min-width: 48rem)</code></td>
+								<td>從指定寬度起套用較寬版面，適合手機優先策略。</td>
+							</tr>
+							<tr>
+								<th scope="row">最大寬度</th>
+								<td><code>(max-width: 40rem)</code></td>
+								<td>在較窄的 viewport 套用特定調整。</td>
+							</tr>
+							<tr>
+								<th scope="row">方向</th>
+								<td><code>(orientation: landscape)</code></td>
+								<td>依 viewport 的橫向或直向狀態調整內容。</td>
+							</tr>
+							<tr>
+								<th scope="row">使用者偏好</th>
+								<td><code>(prefers-reduced-motion: reduce)</code></td>
+								<td>減少可能造成不適的非必要動態效果。</td>
+							</tr>
+							<tr>
+								<th scope="row">列印</th>
+								<td><code>@media print { ... }</code></td>
+								<td>為列印輸出調整顏色、導覽或頁面版面。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section aria-labelledby="rwd-images">
+				<h2 id="rwd-images">依裝置提供合適的圖片</h2>
+				<p>當圖片在不同螢幕需要不同解析度或裁切方式時，可用 <code>srcset</code> 與 <code>sizes</code> 提供多種候選圖片，或以 <code>&lt;picture&gt;</code> 依條件提供不同構圖。瀏覽器會依版面與裝置能力選擇適合的資源。</p>
+				<pre data-enlighter-language="html"><code>&lt;img
+  src="photo-800.jpg"
+  srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1200.jpg 1200w"
+  sizes="(min-width: 70rem) 60rem, (min-width: 40rem) 80vw, 100vw"
+  alt="山海交界的景色"&gt;</code></pre>
+				<p>使用 <code>srcset</code> 的寬度描述符時，<code>sizes</code> 應描述圖片在各種版面條件下大約會顯示多寬，協助瀏覽器挑選來源。替代文字仍應清楚表達圖片的內容或用途。</p>
+			</section>
+
+			<section aria-labelledby="rwd-patterns">
+				<h2 id="rwd-patterns">常見的響應式版面變化</h2>
+				<ul>
+					<li><strong>流動排列：</strong>使用百分比或彈性軌道，讓欄寬隨可用空間變化。</li>
+					<li><strong>欄位堆疊：</strong>寬螢幕並排的欄位，在窄螢幕改為上下排列。</li>
+					<li><strong>內容重新配置：</strong>依空間調整資訊區塊的位置或大小；維持合理的 HTML 閱讀順序。</li>
+					<li><strong>微調呈現：</strong>調整字級、間距、按鈕大小或圖片裁切，而不一定更換整個版型。</li>
+					<li><strong>收合次要導覽：</strong>窄螢幕可收合導覽，但要提供可操作且具備清楚狀態的控制元件。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="rwd-checklist">
+				<h2 id="rwd-checklist">檢查響應式頁面的重點</h2>
+				<ul>
+					<li>在窄視窗、寬視窗與中間尺寸測試，不只檢查常見手機或桌機預設尺寸。</li>
+					<li>確認文字可閱讀、圖片不溢出，表格等寬內容有合適的處理方式。</li>
+					<li>用鍵盤操作導覽與互動元件，並確認視覺調整沒有破壞閱讀順序。</li>
+					<li>測試頁面放大與文字變大時，內容仍可使用且不被裁切。</li>
+					<li>用瀏覽器開發者工具調整 viewport 寬度，找出內容開始擁擠的實際位置來決定斷點。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="rwd-references">
+				<h2 id="rwd-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank" rel="noopener noreferrer">MDN：響應式網頁設計</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/CSS_media_queries/Using_media_queries" target="_blank" rel="noopener noreferrer">MDN：使用媒體查詢</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/HTML/Responsive_images" target="_blank" rel="noopener noreferrer">MDN：響應式圖片</a></li>
+					<li><a href="https://www.w3.org/TR/mediaqueries-5/" target="_blank" rel="noopener noreferrer">W3C：Media Queries Level 5</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

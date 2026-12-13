@@ -66,15 +66,27 @@
         },
         {
           "number": "11",
-          "title": "內嵌框架 iframe",
+          "title": "HTML 多媒體與 iframe",
           "file": "u01-iframe.html",
-          "description": "嵌入影片與地圖，並讓 iframe 配合不同螢幕寬度。"
+          "description": "使用 audio、video 與 iframe 嵌入媒體，提供字幕、替代內容及響應式呈現。"
         },
         {
           "number": "12",
+          "title": "語意化 HTML 與無障礙",
+          "file": "u01-semantic.html",
+          "description": "以頁面結構元素組織內容，並運用標題、連結與表單標籤提升可理解性及可操作性。"
+        },
+        {
+          "number": "13",
           "title": "div 與 span",
           "file": "u01-divspan.html",
           "description": "使用通用區塊與行內容器分組或標記局部內容。"
+        },
+        {
+          "number": "14",
+          "title": "HTML 表單",
+          "file": "u01-form.html",
+          "description": "建立可操作的表單，掌握標籤、常見欄位、選項、送出資料與原生驗證。"
         }
       ]
     },
@@ -117,6 +129,102 @@
           "title": "CSS 文字、字型與版面",
           "file": "u02-textfont.html",
           "description": "運用字型、文字屬性、定位與尺寸調整版面。"
+        },
+        {
+          "number": "07",
+          "title": "CSS 顏色",
+          "file": "u02-color.html",
+          "description": "學習 CSS 顏色名稱、十六進位、RGB、HSL、透明度與漸層。"
+        },
+        {
+          "number": "08",
+          "title": "CSS 單位、變數與計算",
+          "file": "u02-units.html",
+          "description": "認識 CSS 長度單位、自訂屬性，以及 calc()、min()、max() 和 clamp()。"
+        },
+        {
+          "number": "09",
+          "title": "HTML id 與 class",
+          "file": "u02-idclass.html",
+          "description": "比較 id 與 class 的用途、CSS 寫法、命名方式及適用情境。"
+        },
+        {
+          "number": "10",
+          "title": "CSS 背景圖片",
+          "file": "u02-background.html",
+          "description": "使用背景圖片、尺寸、位置、重複、漸層疊圖與響應式設定。"
+        },
+        {
+          "number": "11",
+          "title": "CSS 盒模型",
+          "file": "u02-boxmodel.html",
+          "description": "理解 content、padding、border、margin 的層次，並掌握尺寸計算與 box-sizing。"
+        },
+        {
+          "number": "12",
+          "title": "CSS 變形效果",
+          "file": "u02-transform.html",
+          "description": "延伸主題：運用 2D、3D transform 函式調整元素的位置、尺寸、角度與變形原點。"
+        },
+        {
+          "number": "13",
+          "title": "CSS 轉場效果",
+          "file": "u02-transition.html",
+          "description": "延伸主題：設定 transition 的屬性、時間、速度曲線與延遲，並兼顧鍵盤操作和減少動態偏好。"
+        },
+        {
+          "number": "14",
+          "title": "CSS 濾鏡效果",
+          "file": "u02-filter.html",
+          "description": "延伸主題：使用 filter 函式調整亮度、模糊、色彩與陰影，並了解濾鏡對整個元素的影響。"
+        },
+        {
+          "number": "15",
+          "title": "CSS 動畫",
+          "file": "u02-animation.html",
+          "description": "延伸主題：以 @keyframes 定義動畫影格，搭配 animation 屬性控制時間、次數、方向與播放狀態。"
+        },
+        {
+          "number": "16",
+          "title": "CSS 版面配置與定位",
+          "file": "u02-layout.html",
+          "description": "認識 display 顯示模式、overflow 溢出處理、常用版面配置方式及五種 position 定位。"
+        },
+        {
+          "number": "17",
+          "title": "CSS Flexbox",
+          "file": "u02-flexbox.html",
+          "description": "沿主軸與交叉軸排列一維項目，並使用容器和項目屬性控制分配、換行與對齊。"
+        },
+        {
+          "number": "18",
+          "title": "CSS Grid",
+          "file": "u02-grid.html",
+          "description": "使用二維格線建立欄列、區域與響應式軌道，掌握 fr、repeat()、minmax() 和項目定位。"
+        },
+        {
+          "number": "19",
+          "title": "響應式網頁設計（RWD）",
+          "file": "u02-rwd.html",
+          "description": "以流動版面、彈性媒體與媒體查詢，讓同一份內容適應不同視窗與使用情境。"
+        },
+        {
+          "number": "20",
+          "title": "CSS 媒體查詢",
+          "file": "u02-mediaquery.html",
+          "description": "由基本語法到斷點設計，學習以 viewport、使用者偏好與輸出媒介條件調整 CSS。"
+        },
+        {
+          "number": "21",
+          "title": "CSS 容器查詢",
+          "file": "u02-containerquery.html",
+          "description": "以 container-type、container-name 與 @container，讓元件依自己的容器尺寸調整版面。"
+        },
+        {
+          "number": "22",
+          "title": "HTML/CSS 整合實作",
+          "file": "u02-capstone.html",
+          "description": "運用語意 HTML、表單、盒模型、Flexbox/Grid 與響應式設計完成一頁式網站。"
         }
       ]
     }

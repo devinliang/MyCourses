@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 盒模型｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">CSS 基礎</span>
+				<span class="text-sm font-semibold text-slate-500">單元 11</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 盒模型（Box Model）</h1>
+			<p class="text-lg md:text-xl">瀏覽器會把每個元素視為一個矩形盒子。了解內容、內距、邊框與外距的關係，就能更準確地控制元素尺寸、背景與彼此之間的距離。本單元也會比較 <code>content-box</code> 與 <code>border-box</code> 的計算方式。</p>
+
+			<section aria-labelledby="boxmodel-parts">
+				<h2 id="boxmodel-parts">盒模型的四個區域</h2>
+				<p>從盒子中心往外依序是 <strong>content（內容）</strong>、<strong>padding（內距）</strong>、<strong>border（邊框）</strong>、<strong>margin（外距）</strong>。內容放文字、圖片等實際資料；內距讓內容與邊框保持距離；邊框圍住內容與內距；外距則在元素外側與其他元素拉開空間。</p>
+				<figure class="my-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center md:p-7">
+					<img src="assets/images/boxmodel.svg" alt="盒模型示意圖：content 位於中心，往外依序是 padding、border 和 margin"
+						class="mx-auto h-auto max-w-full">
+					<figcaption class="mt-3 text-sm text-slate-600">由內向外：content → padding → border → margin</figcaption>
+				</figure>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">區域</th>
+								<th scope="col">用途</th>
+								<th scope="col">是否顯示背景</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>content</code></th>
+								<td>放置文字、圖片或子元素；<code>width</code>、<code>height</code> 在預設的 <code>content-box</code> 下指定這個區域的尺寸。</td>
+								<td>是</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>padding</code></th>
+								<td>內容與邊框之間的內部空間，不會有自己的獨立顏色。</td>
+								<td>是，預設延伸到內距外緣</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>border</code></th>
+								<td>環繞內容與內距的邊框，可設定寬度、樣式與顏色。</td>
+								<td>背景預設會繪製到邊框區域；可用 <code>background-clip</code> 調整範圍</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>margin</code></th>
+								<td>元素邊框外側的透明空間，用來安排元素與其他元素的距離。</td>
+								<td>否</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p>背景預設繪製到邊框盒（border box），也就是內容、內距與邊框所在的範圍；若邊框是不透明實線，通常會遮住邊框下方的背景。外距不屬於背景繪製範圍；若要限制背景只畫到內距或內容區，可使用 <code>background-clip</code>。</p>
+			</section>
+
+			<section aria-labelledby="padding-margin">
+				<h2 id="padding-margin">內距與外距的設定</h2>
+				<p><code>padding</code> 和 <code>margin</code> 都可用簡寫一次設定四個方向，數值依個數有固定解讀方式。四個值的順序是上、右、下、左，可用「順時針」記憶。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">數值個數</th>
+								<th scope="col">套用方向</th>
+								<th scope="col">範例</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">1 個</th>
+								<td>四邊相同</td>
+								<td><code>padding: 12px;</code></td>
+							</tr>
+							<tr>
+								<th scope="row">2 個</th>
+								<td>第一個是上下，第二個是左右</td>
+								<td><code>margin: 8px 16px;</code></td>
+							</tr>
+							<tr>
+								<th scope="row">3 個</th>
+								<td>依序是上、左右、下</td>
+								<td><code>padding: 8px 16px 24px;</code></td>
+							</tr>
+							<tr>
+								<th scope="row">4 個</th>
+								<td>依序是上、右、下、左</td>
+								<td><code>margin: 8px 12px 16px 20px;</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>.notice {
+  padding: 16px 20px;
+  margin: 0 0 24px;
+}
+
+.notice p {
+  margin: 0;
+}</code></pre>
+				<p>也可以單獨設定方向，例如 <code>padding-top</code>、<code>margin-left</code>。排版時常見做法是由容器用 <code>padding</code> 留出內部空間，再用 <code>margin</code> 或 Flexbox、Grid 的 <code>gap</code> 安排元素間距。</p>
+				<ul>
+					<li><code>padding</code> 不能是負值；<code>margin</code> 可以使用負值，但可能造成元素重疊，初學時建議先使用非負值。</li>
+					<li>一般區塊排版中，相鄰區塊的上下外距有時會發生「外距合併」，實際間距不一定是兩個數值相加；Flexbox 與 Grid 的項目則不會以相同方式合併外距。</li>
+					<li>水平置中固定或最大寬度的區塊常用 <code>margin-inline: auto;</code>，但元素需有可計算的寬度限制。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="border-properties">
+				<h2 id="border-properties">邊框與圓角</h2>
+				<p>邊框可分別設定寬度、樣式和顏色。要讓一般邊框顯示，必須指定非 <code>none</code> 的 <code>border-style</code>；只設定寬度或顏色而未設定樣式時，邊框預設不會呈現。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">屬性</th>
+								<th scope="col">用途</th>
+								<th scope="col">常見值</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>border-width</code></th>
+								<td>設定邊框粗細；可用長度或 <code>thin</code>、<code>medium</code>、<code>thick</code>。</td>
+								<td><code>2px</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>border-style</code></th>
+								<td>設定線條呈現方式；常見有實線、點線、虛線、雙線。</td>
+								<td><code>solid</code>、<code>dotted</code>、<code>dashed</code>、<code>double</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>border-color</code></th>
+								<td>設定線條顏色。</td>
+								<td><code>#2563eb</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>border-radius</code></th>
+								<td>設定邊框角落的圓弧；背景也會依圓角形狀裁切。</td>
+								<td><code>12px</code>、<code>50%</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>.card {
+  border: 2px solid #2563eb;
+  border-radius: 16px;
+}
+
+.tag {
+  border: 1px dashed #64748b;
+  border-radius: 999px;
+}</code></pre>
+				<div class="my-5 grid gap-4 sm:grid-cols-2">
+					<div class="rounded-xl border-2 border-solid border-blue-600 bg-blue-50 p-4 text-center font-semibold text-blue-900">solid 實線</div>
+					<div class="rounded-xl border-2 border-dashed border-slate-500 bg-slate-50 p-4 text-center font-semibold text-slate-700">dashed 虛線</div>
+					<div class="rounded-xl border-4 border-double border-indigo-500 bg-indigo-50 p-4 text-center font-semibold text-indigo-900">double 雙線</div>
+					<div class="rounded-full border border-cyan-700 bg-cyan-50 px-5 py-3 text-center font-semibold text-cyan-900">圓角膠囊</div>
+				</div>
+				<p><code>border-radius: 50%</code> 常用來把正方形元素做成圓形；若元素寬高不同，結果會是橢圓。圓角也能用一至四個數值分別設定四角，並可用 <code>border-top-left-radius</code> 等屬性單獨設定某個角。</p>
+			</section>
+
+			<section aria-labelledby="box-sizing">
+				<h2 id="box-sizing">元素寬高如何計算？</h2>
+				<p>盒模型的尺寸計算會影響版面是否超出預期。預設值 <code>content-box</code> 將指定的寬高套用在內容區，內距和邊框再加到外側；<code>margin</code> 會額外影響元素與鄰近元素的間距，但不屬於盒子的寬高。</p>
+				<div class="my-5 grid gap-4 sm:grid-cols-2">
+					<div class="rounded-xl border border-amber-200 bg-amber-50 p-4">
+						<h3 class="m-0 mb-2 text-lg font-bold text-amber-900">content-box（預設）</h3>
+						<div class="my-4 flex min-h-24 items-center justify-center rounded-lg border border-dashed border-amber-400 bg-white p-3">
+							<div class="flex min-h-16 w-[min(100%,80px)] items-center justify-center border-2 border-solid border-amber-600 bg-amber-100 p-2 text-center font-bold text-amber-950"
+								style="box-sizing: content-box;">80px</div>
+						</div>
+						<p class="m-0 text-sm">80px 內容 + 16px 內距 + 4px 邊框 = <strong>100px 總寬</strong></p>
+					</div>
+					<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+						<h3 class="m-0 mb-2 text-lg font-bold text-emerald-900">border-box</h3>
+						<div class="my-4 flex min-h-24 items-center justify-center rounded-lg border border-dashed border-emerald-400 bg-white p-3">
+							<div class="flex min-h-16 w-[min(100%,80px)] items-center justify-center border-2 border-solid border-emerald-600 bg-emerald-100 p-2 text-center font-bold text-emerald-950"
+								style="box-sizing: border-box;">80px</div>
+						</div>
+						<p class="m-0 text-sm">80px 總寬 - 16px 內距 - 4px 邊框 = <strong>60px 內容寬</strong></p>
+					</div>
+				</div>
+				<p>兩個範例使用相同的 <code>width: 80px</code>、<code>padding: 8px</code> 和 <code>border: 2px</code>。左側的外框總寬是 100px；右側指定的 80px 已包含內距與邊框，所以內容寬度會縮小為 60px。高度也依相同原則計算。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">設定值</th>
+								<th scope="col">指定的寬高包含</th>
+								<th scope="col">總寬計算</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>content-box</code></th>
+								<td>只有內容</td>
+								<td>width + 左右 padding + 左右 border</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>border-box</code></th>
+								<td>內容、左右 padding、左右 border</td>
+								<td>指定的 width；margin 仍在盒子外</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>/* 一般網站常用的尺寸計算方式 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  max-width: 32rem;
+  padding: 1.5rem;
+  border: 1px solid #cbd5e1;
+}</code></pre>
+				<p>設定 <code>border-box</code> 後，<code>width: 100%</code> 比較容易與容器寬度一致，不會再因內距和邊框額外撐大。常見做法是對所有元素及其偽元素套用 <code>box-sizing: border-box</code>，再依個別需求調整。</p>
+			</section>
+
+			<section aria-labelledby="boxmodel-references">
+				<h2 id="boxmodel-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Introduction_to_the_CSS_box_model" target="_blank" rel="noopener noreferrer">MDN：CSS 盒模型介紹</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/box-sizing" target="_blank" rel="noopener noreferrer">MDN：box-sizing</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/margin" target="_blank" rel="noopener noreferrer">MDN：margin</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/border" target="_blank" rel="noopener noreferrer">MDN：border</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/border-radius" target="_blank" rel="noopener noreferrer">MDN：border-radius</a></li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="boxmodel-practice">
+				<h2 id="boxmodel-practice">課後練習</h2>
+				<p>輸入對應的英文 CSS 屬性名稱（不分大小寫，前後空白會自動忽略），確認你能分辨盒模型各區域與四個方向。</p>
+				<div class="my-5 grid gap-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-5 md:grid-cols-2 md:p-7">
+					<div class="min-w-0">
+						<h3 class="m-0 mb-3 text-lg font-bold text-blue-900">盒模型的區域</h3>
+						<ol class="m-0 min-w-0 space-y-3 pl-6">
+							<li>
+								<label class="block font-semibold" for="box-answer-padding">內容與邊框之間的內部空間</label>
+								<div class="flex min-w-0 items-center gap-2">
+									<input id="box-answer-padding" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" type="text" autocomplete="off" spellcheck="false" data-answer="padding">
+									<span class="answer-feedback text-sm font-bold text-emerald-700" aria-live="polite"></span>
+								</div>
+							</li>
+							<li>
+								<label class="block font-semibold" for="box-answer-border">圍住內容和內距的線條</label>
+								<div class="flex min-w-0 items-center gap-2">
+									<input id="box-answer-border" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" type="text" autocomplete="off" spellcheck="false" data-answer="border">
+									<span class="answer-feedback text-sm font-bold text-emerald-700" aria-live="polite"></span>
+								</div>
+							</li>
+							<li>
+								<label class="block font-semibold" for="box-answer-margin">邊框外側與其他元素之間的空間</label>
+								<div class="flex min-w-0 items-center gap-2">
+									<input id="box-answer-margin" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" type="text" autocomplete="off" spellcheck="false" data-answer="margin">
+									<span class="answer-feedback text-sm font-bold text-emerald-700" aria-live="polite"></span>
+								</div>
+							</li>
+						</ol>
+					</div>
+					<div class="min-w-0">
+						<h3 class="m-0 mb-3 text-lg font-bold text-blue-900">方向名稱</h3>
+						<p class="text-sm">四個方向的英文順序：上、右、下、左。</p>
+						<ol class="m-0 min-w-0 space-y-3 pl-6">
+							<li>
+								<label class="block font-semibold" for="box-answer-top">上方</label>
+								<div class="flex min-w-0 items-center gap-2">
+									<input id="box-answer-top" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" type="text" autocomplete="off" spellcheck="false" data-answer="top">
+									<span class="answer-feedback text-sm font-bold text-emerald-700" aria-live="polite"></span>
+								</div>
+							</li>
+							<li>
+								<label class="block font-semibold" for="box-answer-right">右方</label>
+								<div class="flex min-w-0 items-center gap-2">
+									<input id="box-answer-right" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" type="text" autocomplete="off" spellcheck="false" data-answer="right">
+									<span class="answer-feedback text-sm font-bold text-emerald-700" aria-live="polite"></span>
+								</div>
+							</li>
+							<li>
+								<label class="block font-semibold" for="box-answer-bottom">下方</label>
+								<div class="flex min-w-0 items-center gap-2">
+									<input id="box-answer-bottom" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" type="text" autocomplete="off" spellcheck="false" data-answer="bottom">
+									<span class="answer-feedback text-sm font-bold text-emerald-700" aria-live="polite"></span>
+								</div>
+							</li>
+							<li>
+								<label class="block font-semibold" for="box-answer-left">左方</label>
+								<div class="flex min-w-0 items-center gap-2">
+									<input id="box-answer-left" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2" type="text" autocomplete="off" spellcheck="false" data-answer="left">
+									<span class="answer-feedback text-sm font-bold text-emerald-700" aria-live="polite"></span>
+								</div>
+							</li>
+						</ol>
+					</div>
+				</div>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script>
+		document.querySelectorAll("[data-answer]").forEach((input) => {
+			const feedback = input.parentElement.querySelector(".answer-feedback");
+			input.addEventListener("input", () => {
+				const correct = input.value.trim().toLowerCase() === input.dataset.answer;
+				feedback.textContent = correct ? "正確" : "";
+				input.setAttribute("aria-invalid", String(input.value.length > 0 && !correct));
+			});
+		});
+	</script>
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

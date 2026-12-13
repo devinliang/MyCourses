@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 轉場效果｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+	<style>
+		#main .transition-demo {
+			transition: transform 280ms ease, box-shadow 280ms ease, background-color 280ms ease;
+		}
+
+		#main .transition-demo:hover,
+		#main .transition-demo:focus-visible {
+			transform: translateY(-5px);
+			background-color: #eff6ff;
+			box-shadow: 0 14px 28px rgba(37, 99, 235, 0.16);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			#main .transition-demo {
+				transition: none;
+			}
+
+			#main .transition-demo:hover,
+			#main .transition-demo:focus-visible {
+				transform: none;
+			}
+		}
+	</style>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-amber-50 px-3 py-1 text-sm font-bold text-amber-800">CSS 延伸</span>
+				<span class="text-sm font-semibold text-slate-500">單元 13</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 轉場效果（transition）</h1>
+			<p class="text-lg md:text-xl"><code>transition</code> 讓 CSS 屬性從一個值變到另一個值時，經過指定的時間平順地呈現變化。常見情境包括滑鼠移入按鈕、鍵盤聚焦連結，或元件狀態改變；它能補足狀態之間的視覺過程，而不是取代狀態本身。</p>
+
+			<section aria-labelledby="transition-basics">
+				<h2 id="transition-basics">轉場如何運作？</h2>
+				<p>瀏覽器會比較元素變化前後的 CSS 值，並在兩者之間插補可轉場的屬性。<code>transition</code> 應放在元素的基本樣式上，這樣進入和離開互動狀態都能平順變化；若只寫在 <code>:hover</code>，滑鼠離開時通常不會沿用同一段轉場設定。</p>
+				<div class="my-5 grid gap-4 sm:grid-cols-2">
+					<a class="transition-demo block rounded-2xl border border-blue-200 bg-white p-5 text-blue-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+						href="#transition-properties">
+						<span class="block text-lg font-bold">滑鼠移入或鍵盤聚焦我</span>
+						<span class="block text-sm text-slate-600">卡片會上移，背景與陰影也會平順改變。</span>
+					</a>
+					<div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+						<p class="m-0 font-bold text-slate-800">沒有 transition 時</p>
+						<p class="m-0 text-sm">屬性值仍會改變，但通常會直接切換到新狀態，沒有指定的插補過程。</p>
+					</div>
+				</div>
+				<pre data-enlighter-language="css"><code>.card {
+  background-color: white;
+  transform: translateY(0);
+  transition: transform 280ms ease, background-color 280ms ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  background-color: #eff6ff;
+  transform: translateY(-5px);
+}</code></pre>
+				<p>轉場需要一個狀態變化來觸發，例如 <code>:hover</code>、<code>:focus-visible</code>、加入或移除 class。若希望效果在觸控裝置也能使用，不能只依賴滑鼠懸停，應確保操作控制項同時支援鍵盤焦點或點擊。</p>
+			</section>
+
+			<section aria-labelledby="transition-properties">
+				<h2 id="transition-properties">transition 的四個設定項目</h2>
+				<p>簡寫語法為 <code>transition: property duration timing-function delay;</code>。其中持續時間與延遲使用時間單位；每一段轉場至少要有非零的 <code>duration</code> 才看得出動畫過程。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">屬性</th>
+								<th scope="col">用途與常見值</th>
+								<th scope="col">預設值</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>transition-property</code></th>
+								<td>指定要轉場的 CSS 屬性，例如 <code>color</code>、<code>transform</code>。<code>all</code> 代表所有可轉場的屬性。</td>
+								<td><code>all</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>transition-duration</code></th>
+								<td>指定轉場持續時間，可使用秒（<code>s</code>）或毫秒（<code>ms</code>）；例如 <code>0.3s</code> 等於 <code>300ms</code>。</td>
+								<td><code>0s</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>transition-timing-function</code></th>
+								<td>指定變化速度曲線，例如 <code>ease</code>、<code>linear</code>、<code>ease-in</code>、<code>ease-out</code>、<code>ease-in-out</code>、<code>steps()</code> 或 <code>cubic-bezier()</code>。</td>
+								<td><code>ease</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>transition-delay</code></th>
+								<td>指定等待多久才開始轉場，可使用 <code>s</code> 或 <code>ms</code>。</td>
+								<td><code>0s</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>.button {
+  transition-property: background-color;
+  transition-duration: 250ms;
+  transition-timing-function: ease-out;
+  transition-delay: 0ms;
+}</code></pre>
+				<p><code>transition-duration</code> 為 <code>0s</code> 是預設值，所以只寫屬性或曲線不會產生可見的時間過程。設計時間時要讓狀態改變仍然即時易懂；過長的效果可能讓操作感覺遲緩。</p>
+			</section>
+
+			<section aria-labelledby="timing-functions">
+				<h2 id="timing-functions">速度曲線與多個轉場</h2>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">曲線</th>
+								<th scope="col">大致感受</th>
+								<th scope="col">適用方向</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>ease</code></th>
+								<td>開始與結束較慢，中間較快。</td>
+								<td>通用預設曲線</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>linear</code></th>
+								<td>整段時間維持相同速度。</td>
+								<td>持續移動或均勻變化</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>ease-in</code></th>
+								<td>由慢逐漸加速。</td>
+								<td>效果由畫面中開始加速</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>ease-out</code></th>
+								<td>先快後慢，逐漸停止。</td>
+								<td>物件進入或停靠</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>ease-in-out</code></th>
+								<td>開始和結束較慢，中段較快。</td>
+								<td>平順的往返變化</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>cubic-bezier()</code> / <code>steps()</code></th>
+								<td>自訂貝茲曲線，或切成一格一格的步進變化。</td>
+								<td>需要精細控制速度或離散效果</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p>不同屬性可以分別設定轉場，項目之間以逗號分隔。應明確列出需要變化的屬性，避免無意間讓版面上的其他屬性也加入轉場。</p>
+				<pre data-enlighter-language="css"><code>.card {
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease,
+    background-color 180ms linear;
+}</code></pre>
+				<p><code>transition-property: all</code> 雖然方便，但若元素還有其他屬性值改變，可能產生未預期的效果；在可維護的樣式中，列出真正需要動畫的屬性通常更容易理解。</p>
+			</section>
+
+			<section aria-labelledby="transition-limitations">
+				<h2 id="transition-limitations">哪些情況適合用 transition？</h2>
+				<ul>
+					<li>適合用在可計算中間值的狀態變化，例如顏色、透明度、尺寸、陰影或 <code>transform</code>。</li>
+					<li>不是所有 CSS 屬性都能以連續方式轉場；不能插補的屬性通常會直接切換，不會呈現平滑過程。</li>
+					<li>transition 只處理狀態之間的變化；若要設定多個關鍵影格、循環播放或自動開始，應再認識 CSS <code>@keyframes</code> 動畫。</li>
+					<li>動畫不是操作回饋的唯一方式；焦點、文字或按鈕狀態仍應清楚可辨，避免只用顏色傳遞資訊。</li>
+				</ul>
+				<p>部分使用者偏好減少畫面動態。可使用 <code>prefers-reduced-motion</code> 媒體特徵降低或移除非必要的轉場；本頁上方的互動卡片已包含此設定。</p>
+				<pre data-enlighter-language="css"><code>@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}</code></pre>
+			</section>
+
+			<section aria-labelledby="transition-references">
+				<h2 id="transition-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/transition" target="_blank" rel="noopener noreferrer">MDN：transition</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/transition-timing-function" target="_blank" rel="noopener noreferrer">MDN：transition-timing-function</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener noreferrer">MDN：prefers-reduced-motion</a></li>
+					<li><a href="https://cubic-bezier.com/" target="_blank" rel="noopener noreferrer">cubic-bezier.com：貝茲曲線預覽工具</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

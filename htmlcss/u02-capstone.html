@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML/CSS 整合實作｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-violet-50 px-3 py-1 text-sm font-bold text-violet-800">跨單元實作</span>
+				<span class="text-sm font-semibold text-slate-500">單元 22</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">HTML/CSS 整合實作</h1>
+			<p class="text-lg md:text-xl">運用前面學過的 HTML 與 CSS，完成一個介紹個人興趣、社團或在地景點的一頁式網站。重點不只是完成外觀，也要讓內容結構清楚、不同螢幕都能閱讀，並能以鍵盤操作。</p>
+
+			<section aria-labelledby="project-goals">
+				<h2 id="project-goals">實作目標</h2>
+				<ul>
+					<li>用語意化 HTML 組織頁首、主要導覽、主內容、文章區塊與頁尾。</li>
+					<li>以標題、段落、清單、圖片與連結呈現有層次的主題內容。</li>
+					<li>運用盒模型、Flexbox 或 Grid 完成一致且易閱讀的版面。</li>
+					<li>加入一個聯絡或意見回饋表單，為每個控制項提供正確標籤。</li>
+					<li>以響應式設計適應手機與較寬的視窗，避免內容水平溢出。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="project-plan">
+				<h2 id="project-plan">步驟一：先規劃內容與結構</h2>
+				<p>先列出網站的主要資訊，再安排章節順序。以下只是內容骨架，應依你的主題修改文字與區塊；先讓 HTML 結構合理，再使用 CSS 設計外觀。</p>
+				<pre data-enlighter-language="html"><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;我的城市散步地圖&lt;/h1&gt;
+    &lt;nav aria-label="主要導覽"&gt;
+      &lt;a href="#places"&gt;推薦地點&lt;/a&gt;
+      &lt;a href="#contact"&gt;聯絡我&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="places"&gt;
+      &lt;h2&gt;推薦地點&lt;/h2&gt;
+      &lt;article&gt;
+        &lt;h3&gt;河岸步道&lt;/h3&gt;
+        &lt;p&gt;介紹地點特色、適合造訪的時間和交通方式。&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contact"&gt;
+      &lt;h2&gt;聯絡我&lt;/h2&gt;
+      &lt;!-- 在此加入具備 label 的表單欄位 --&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;內容作者與資料來源&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+			</section>
+
+			<section aria-labelledby="project-style">
+				<h2 id="project-style">步驟二：安排版面與響應式樣式</h2>
+				<p>先設定整體色彩、文字和間距，再使用 Grid 或 Flexbox 排列內容。手機尺寸先以單欄顯示，空間足夠時再增加欄數；不要用固定寬度把整個頁面鎖死。</p>
+				<pre data-enlighter-language="css"><code>* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  line-height: 1.7;
+}
+
+main {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.place-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 42rem) {
+  .place-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}</code></pre>
+				<p>可再參考 <a href="u02-boxmodel.html">盒模型</a>、<a href="u02-flexbox.html">Flexbox</a>、<a href="u02-grid.html">Grid</a> 和 <a href="u02-rwd.html">RWD</a> 單元，依實際內容選用需要的技巧。</p>
+			</section>
+
+			<section aria-labelledby="project-form">
+				<h2 id="project-form">步驟三：加入可理解的表單</h2>
+				<p>表單至少包含姓名、電子郵件和訊息欄位。讓 <code>label</code> 關聯到欄位的 <code>id</code>，並為資料欄位設定有意義的 <code>name</code>。如果尚未建立伺服器端服務，請清楚告知使用者這是前端展示，不要讓送出按鈕看起來像真的已經寄出資料。</p>
+				<p>表單標籤和瀏覽器原生驗證的完整說明請參考 <a href="u01-form.html">HTML 表單單元</a>。</p>
+			</section>
+
+			<section aria-labelledby="project-checklist">
+				<h2 id="project-checklist">完成前自我檢查</h2>
+				<ul>
+					<li>每頁有描述主題的 title、正確的文件語言，以及清楚的主要標題。</li>
+					<li>導覽連結都能到達對應區段；連結文字能說明目的地。</li>
+					<li>資訊圖片有適當替代文字，純裝飾圖片不重複朗讀多餘內容。</li>
+					<li>表單每個欄位都有標籤，必填欄位有文字提示，錯誤時有清楚說明。</li>
+					<li>以鍵盤操作連結和表單時，焦點可見，操作順序合理。</li>
+					<li>在窄螢幕與寬螢幕檢查版面，文字不被裁切，頁面不出現不必要的水平捲動。</li>
+					<li>HTML 結構經過檢查，CSS 沒有明顯錯誤；圖片、字型等資源路徑正確。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="project-delivery">
+				<h2 id="project-delivery">成果與評量建議</h2>
+				<p>提交 HTML、CSS 與使用到的素材，並附上簡短說明：網站主題、版面設計理由，以及你如何處理行動版和無障礙操作。評量時可從內容完整度、結構語意、版面一致性、響應式呈現及表單可用性檢視。</p>
+				<p>這是一個前端整合練習；表單資料不會自動寄出或儲存。若要正式收集資料，還需要安全的伺服器端處理及資料保護措施。</p>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

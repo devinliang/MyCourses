@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 媒體查詢（Media Queries）｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+	<style>
+		.media-query-demo {
+			margin: 1.5rem 0;
+			border: 1px solid #dbe3ef;
+			border-radius: 1rem;
+			background: #f8fafc;
+			padding: 1rem;
+		}
+
+		.media-query-demo__cards {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 0.75rem;
+		}
+
+		.media-query-demo__card {
+			border: 1px solid #bfdbfe;
+			border-radius: 0.75rem;
+			background: white;
+			padding: 1rem;
+			color: #1e3a8a;
+		}
+
+		@media (min-width: 42rem) {
+			.media-query-demo__cards {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
+		@media (min-width: 64rem) {
+			.media-query-demo__cards {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+	</style>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">CSS 版面配置</span>
+				<span class="text-sm font-semibold text-slate-500">單元 20</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 媒體查詢（Media Queries）</h1>
+			<p class="text-lg md:text-xl">媒體查詢讓 CSS 根據瀏覽視窗、輸出媒介或使用者偏好，選擇性套用樣式。它是響應式網頁常用工具之一；設計時應以內容何時需要調整為依據，而不是猜測訪客使用哪一款手機或電腦。</p>
+
+			<section aria-labelledby="mq-concept">
+				<h2 id="mq-concept">先理解：條件成立時才套用 CSS</h2>
+				<p>媒體查詢可以想成「如果某個條件符合，就使用這一組 CSS」。當條件不符合時，該區塊內的宣告不套用；其他一般 CSS 規則仍照常參與層疊與計算樣式。</p>
+				<pre data-enlighter-language="css"><code>/* 視窗寬度至少 48rem 時，才套用這些樣式 */
+@media (min-width: 48rem) {
+  .page-layout {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}</code></pre>
+				<p>上例的條件是 viewport 寬度至少 <code>48rem</code>。符合條件時，<code>.page-layout</code> 改成側欄加主內容的兩欄版面；條件不符合時，仍使用媒體查詢外的基礎樣式。</p>
+			</section>
+
+			<section aria-labelledby="mq-syntax">
+				<h2 id="mq-syntax">步驟一：讀懂媒體查詢的結構</h2>
+				<p>典型媒體查詢由 <code>@media</code>、媒體類型（可省略）、條件，以及大括號中的 CSS 規則組成。</p>
+				<pre data-enlighter-language="css"><code>@media 媒體類型 and (媒體特徵: 值) {
+  /* 符合條件時套用的 CSS */
+}</code></pre>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">部分</th>
+								<th scope="col">用途</th>
+								<th scope="col">範例</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>@media</code></th>
+								<td>開始宣告一個媒體查詢。</td>
+								<td><code>@media ...</code></td>
+							</tr>
+							<tr>
+								<th scope="row">媒體類型</th>
+								<td>描述樣式要套用的媒介；一般響應式樣式多半不必指定。</td>
+								<td><code>screen</code>、<code>print</code></td>
+							</tr>
+							<tr>
+								<th scope="row">媒體特徵</th>
+								<td>描述環境條件，例如 viewport 寬度或使用者偏好。</td>
+								<td><code>(min-width: 48rem)</code></td>
+							</tr>
+							<tr>
+								<th scope="row">樣式區塊</th>
+								<td>條件成立時套用的一般 CSS 宣告。</td>
+								<td><code>.card { ... }</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p>常見媒體類型包括 <code>all</code>（所有媒介，省略時的預設）、<code>screen</code>（螢幕）與 <code>print</code>（列印或列印預覽）。大多數網站的螢幕樣式可直接使用媒體特徵，不必特別寫上 <code>screen</code>。</p>
+			</section>
+
+			<section aria-labelledby="mq-mobile-first">
+				<h2 id="mq-mobile-first">步驟二：先寫基礎樣式，再逐步擴充</h2>
+				<p>手機優先（mobile-first）的做法是先寫所有尺寸共用、在窄視窗也可使用的基礎樣式，再使用 <code>min-width</code> 為較寬的版面增加配置。這能避免一開始就依賴特定裝置尺寸，也讓 CSS 的擴充方向較清楚。</p>
+				<pre data-enlighter-language="css"><code>/* 1. 基礎樣式：窄視窗先排成一欄 */
+.course-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* 2. 空間足夠時改成兩欄 */
+@media (min-width: 42rem) {
+  .course-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 3. 更寬時改成三欄 */
+@media (min-width: 64rem) {
+  .course-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}</code></pre>
+				<div class="media-query-demo">
+					<p class="m-0 mb-3 font-bold text-slate-800">實際效果：調整瀏覽器視窗寬度，卡片會從一欄增加為兩欄，再增加為三欄。</p>
+					<div class="media-query-demo__cards">
+						<div class="media-query-demo__card"><strong>HTML</strong><br>先安排文件結構與內容。</div>
+						<div class="media-query-demo__card"><strong>CSS</strong><br>設計版面、顏色與文字。</div>
+						<div class="media-query-demo__card"><strong>RWD</strong><br>讓版面配合可用空間調整。</div>
+					</div>
+				</div>
+				<p>範例中的 <code>42rem</code> 和 <code>64rem</code> 是教學用的斷點，不是手機、平板或桌機的通用標準。當卡片開始太窄、文字難讀或留白不合適時，再選擇能改善問題的斷點。</p>
+			</section>
+
+			<section aria-labelledby="mq-width">
+				<h2 id="mq-width">步驟三：使用寬度條件與斷點</h2>
+				<p>最常見的媒體特徵是 viewport 的 <code>width</code>。普遍使用的寫法是 <code>min-width</code> 和 <code>max-width</code>：</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">寫法</th>
+								<th scope="col">含義</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>(min-width: 48rem)</code></th>
+								<td>viewport 寬度大於或等於指定值時符合。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>(max-width: 40rem)</code></th>
+								<td>viewport 寬度小於或等於指定值時符合。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>(width &gt;= 48rem)</code></th>
+								<td>Media Queries Level 4 的範圍語法，表達寬度大於或等於指定值。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>/* 範圍語法也能表達一段寬度區間 */
+@media (40rem &lt;= width &lt;= 70rem) {
+  .article {
+    max-width: 60rem;
+  }
+}</code></pre>
+				<p>剛開始學習時使用 <code>min-width</code> 與 <code>max-width</code> 最容易理解，也適合閱讀既有程式碼。媒體查詢中的寬度是 CSS viewport 寬度，不等同於某個裝置的型號名稱或實體像素數。</p>
+			</section>
+
+			<section aria-labelledby="mq-logic">
+				<h2 id="mq-logic">步驟四：組合條件</h2>
+				<p>可用 <code>and</code> 同時要求多個條件成立；用逗號分隔多個查詢時，任一查詢符合即可套用（類似「或」）。</p>
+				<pre data-enlighter-language="css"><code>/* 寬度夠大，而且視窗為橫向時才符合 */
+@media (min-width: 50rem) and (orientation: landscape) {
+  .video-panel {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+/* 以下兩種情況任一成立，就套用較大的觸控按鈕 */
+@media (max-width: 40rem), (pointer: coarse) {
+  .button {
+    min-height: 2.75rem;
+  }
+}</code></pre>
+				<p>不要為了精準描述某種裝置而堆疊許多條件。每多一個條件，都應能說明它解決了什麼實際的版面或操作問題。</p>
+			</section>
+
+			<section aria-labelledby="mq-features">
+				<h2 id="mq-features">步驟五：依方向、輸入方式與使用者偏好調整</h2>
+				<p>媒體查詢不只判斷寬度，也可回應螢幕方向、指標裝置能力和使用者設定。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">媒體特徵</th>
+								<th scope="col">範例</th>
+								<th scope="col">用途</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>orientation</code></th>
+								<td><code>(orientation: landscape)</code></td>
+								<td>視窗橫向時調整內容配置；它描述 viewport 方向，不是裝置種類。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>hover</code></th>
+								<td><code>(hover: hover)</code></td>
+								<td>主要輸入方式能否方便地懸停；不要把必要操作只設計成 hover 才能使用。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>pointer</code></th>
+								<td><code>(pointer: coarse)</code></td>
+								<td>主要指標是否較不精確，可用來改善點按目標大小。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>prefers-reduced-motion</code></th>
+								<td><code>(prefers-reduced-motion: reduce)</code></td>
+								<td>配合使用者減少動態效果的系統偏好。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>prefers-color-scheme</code></th>
+								<td><code>(prefers-color-scheme: dark)</code></td>
+								<td>配合使用者偏好的淺色或深色配色。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="css"><code>@media (prefers-reduced-motion: reduce) {
+  .animated-banner {
+    animation: none;
+				  }
+
+				  html {
+				    scroll-behavior: auto;
+  }
+}
+
+@media (hover: hover) {
+  .card a:hover {
+    text-decoration: underline;
+  }
+}</code></pre>
+				<p>媒體查詢可增強體驗，但不應成為使用內容的唯一途徑。例如連結不能只有滑鼠懸停才看得出可操作，也要保留鍵盤焦點樣式與觸控操作能力。</p>
+			</section>
+
+			<section aria-labelledby="mq-print">
+				<h2 id="mq-print">步驟六：為列印輸出設計樣式</h2>
+				<p><code>@media print</code> 可在列印或列印預覽時套用樣式，例如隱藏重複導覽、去除裝飾陰影，並避免卡片被切成兩頁。</p>
+				<pre data-enlighter-language="css"><code>@media print {
+  .site-nav,
+  .screen-only {
+    display: none;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}</code></pre>
+				<p>只隱藏列印時不需要的介面，不要把使用者需要閱讀的主要內容一起隱藏。也可在 HTML 中用 <code>&lt;link rel="stylesheet" href="print.css" media="print"&gt;</code> 引用專用列印樣式表。</p>
+			</section>
+
+			<section aria-labelledby="mq-cascade">
+				<h2 id="mq-cascade">媒體查詢仍遵循 CSS 層疊</h2>
+				<p><code>@media</code> 不會自動提高規則的優先權。條件符合後，內部宣告就像一般 CSS 一樣參與層疊；若選擇器特異性相同，來源順序等層疊規則仍會影響最後結果。</p>
+				<pre data-enlighter-language="css"><code>.notice {
+  padding: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .notice {
+    padding: 1.5rem;
+  }
+}</code></pre>
+				<p>建議先整理共用基礎樣式，再按需求加入條件規則。避免在多個互相重疊的查詢中反覆覆寫相同屬性，否則會增加除錯難度。</p>
+			</section>
+
+			<section aria-labelledby="mq-workflow">
+				<h2 id="mq-workflow">實作檢查步驟</h2>
+				<ol>
+					<li>確認文件有 viewport 設定：<code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>。</li>
+					<li>先寫不依賴媒體查詢也能使用的基礎版面。</li>
+					<li>縮放瀏覽器或使用開發者工具調整 viewport，找出內容開始擁擠的寬度。</li>
+					<li>只在版面確實需要變化的位置加入斷點，並測試斷點前後與中間尺寸。</li>
+					<li>檢查鍵盤操作、文字放大、觸控目標、深色偏好或減少動態效果等情境。</li>
+				</ol>
+				<div class="my-5 rounded-xl border border-amber-200 bg-amber-50 p-4">
+					<p class="m-0 font-semibold text-amber-950">常見錯誤：照著某款手機或平板的尺寸硬寫斷點。</p>
+					<p class="m-0 mt-2 text-sm text-amber-950">不同裝置、瀏覽器縮放和文字設定都會影響可用空間。用內容是否清楚、版面是否可操作來決定斷點，通常比記憶裝置尺寸更可靠。</p>
+				</div>
+			</section>
+
+			<section aria-labelledby="mq-rwd">
+				<h2 id="mq-rwd">媒體查詢與 RWD 的關係</h2>
+				<p>媒體查詢是響應式網頁常用的條件工具，但 RWD 不等於「寫很多個斷點」。彈性尺寸、Flexbox、Grid、彈性圖片等，也能讓版面自然適應空間。若要根據某個元件的容器寬度而非整個 viewport 調整，可進一步學習 CSS Container Queries。</p>
+				<ul>
+					<li><a href="u02-rwd.html">回到響應式網頁設計（RWD）單元</a></li>
+					<li><a href="u02-containerquery.html">CSS 容器查詢：依元件容器調整樣式</a></li>
+					<li><a href="u02-flexbox.html">Flexbox：一維彈性版面</a></li>
+					<li><a href="u02-grid.html">Grid：二維格線版面</a></li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="mq-resources">
+				<h2 id="mq-resources">參考資源</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using" target="_blank" rel="noopener noreferrer">MDN：使用媒體查詢</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media" target="_blank" rel="noopener noreferrer">MDN：@media</a></li>
+					<li><a href="https://www.w3.org/TR/mediaqueries-5/" target="_blank" rel="noopener noreferrer">W3C：Media Queries Level 5</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank" rel="noopener noreferrer">MDN：響應式網頁設計</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries" target="_blank" rel="noopener noreferrer">MDN：CSS Container Queries（容器查詢）</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

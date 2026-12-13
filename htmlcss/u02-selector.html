@@ -67,8 +67,10 @@
 						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
 						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
 						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
-						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>內嵌框架 iframe</a></li>
-						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>div 與 span</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
 					</ol>
 				</section>
 				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
@@ -87,6 +89,22 @@
 						<li><a href="u02-selector.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
 						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
 						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
 					</ol>
 				</section>
 				<!-- GENERATED:LESSON_LINKS:END -->
@@ -104,63 +122,8 @@
 
 			<section aria-labelledby="id-class-selectors">
 				<h2 id="id-class-selectors">ID 選擇器與類別選擇器</h2>
-				<p>CSS 選擇器用來指定要套用樣式的 HTML 元素。最常用的兩種選擇器是 ID 選擇器與類別選擇器：前者以元素的 <code>id</code> 屬性定位具唯一識別的元素；後者以 <code>class</code> 屬性套用樣式，方便多個元素共用。</p>
-				<div class="table-scroll">
-					<table class="lesson-table lesson-table--compact">
-						<thead>
-							<tr>
-								<th scope="col">比較項目</th>
-								<th scope="col">ID 選擇器</th>
-								<th scope="col">類別選擇器</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<th scope="row">CSS 寫法</th>
-								<td><code>#site-header</code></td>
-								<td><code>.notice</code></td>
-							</tr>
-							<tr>
-								<th scope="row">HTML 屬性</th>
-								<td><code>id="site-header"</code></td>
-								<td><code>class="notice"</code></td>
-							</tr>
-							<tr>
-								<th scope="row">適用範圍</th>
-								<td>HTML 文件中的 <code>id</code> 應唯一，通常用來選取一個特定元素。</td>
-								<td>同一個類別可套用在多個元素上；單一元素也可以同時具有多個類別。</td>
-							</tr>
-							<tr>
-								<th scope="row">適合時機</th>
-								<td>為頁面中唯一、固定的區域設定專屬樣式，例如主要頁首。</td>
-								<td>建立可重複使用的外觀，例如提示框、按鈕或多個相同版型的區塊。</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-				<pre data-enlighter-language="html"><code>&lt;header id="site-header" class="page-section"&gt;
-  網站頁首
-&lt;/header&gt;
-&lt;section class="page-section notice"&gt;
-  重要提示
-&lt;/section&gt;
-&lt;section class="page-section"&gt;
-  一般內容
-&lt;/section&gt;</code></pre>
-				<pre data-enlighter-language="css"><code>/* 僅指定這個唯一頁首 */
-#site-header {
-  background-color: #1e3a8a;
-}
-
-/* 共用樣式可重複套用 */
-.page-section {
-  padding: 1rem;
-}
-
-.notice {
-  border-left: 4px solid #eab308;
-}</code></pre>
-				<p>在來源、重要性等層疊條件相同時，ID 選擇器的特異性高於類別選擇器；如果樣式需要重複套用，優先使用類別較容易維護。更多關於特異性與層疊順序，請參考<a href="u02-inclusion.html#cascade">第 02 單元</a>。</p>
+				<p>ID 選擇器以井字號（<code>#</code>）搭配 HTML 的 <code>id</code> 屬性選取特定元素；類別選擇器以句點（<code>.</code>）搭配 <code>class</code> 屬性，適合讓多個元素共用樣式。兩者的詳細差異、命名方式與使用情境，請參考<a href="u02-idclass.html">第 09 單元：HTML id 與 class</a>。</p>
+				<p>在其他層疊條件相同時，ID 選擇器的特異性高於類別選擇器；樣式若需要重複套用，通常使用 class 較容易維護。更多關於特異性與層疊順序，請參考<a href="u02-inclusion.html#cascade">第 02 單元</a>。</p>
 			</section>
 
 			<section aria-labelledby="attribute-selectors">

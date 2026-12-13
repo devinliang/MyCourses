@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 顏色｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">CSS 基礎</span>
+				<span class="text-sm font-semibold text-slate-500">單元 07</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 顏色</h1>
+			<p class="text-lg md:text-xl">顏色能建立視覺層次、凸顯重點，也會影響文字的可讀性。本單元介紹常見的 CSS 顏色寫法、透明度與漸層，並示範如何將顏色用在文字、背景與邊框。</p>
+
+			<section aria-labelledby="color-properties">
+				<h2 id="color-properties">顏色可以套用在哪裡？</h2>
+				<p><code>color</code> 設定文字顏色；<code>background-color</code> 設定元素背景；<code>border-color</code> 設定邊框顏色。顏色值可以使用多種格式，選擇適合閱讀與維護的寫法即可。</p>
+				<div class="my-5 grid gap-3 sm:grid-cols-3">
+					<div class="rounded-xl border border-slate-200 p-4" style="color: #1d4ed8">
+						<strong>文字顏色</strong>
+						<p class="m-0">color: #1d4ed8;</p>
+					</div>
+					<div class="rounded-xl border border-slate-200 p-4" style="background-color: #dbeafe">
+						<strong>背景顏色</strong>
+						<p class="m-0">background-color: #dbeafe;</p>
+					</div>
+					<div class="rounded-xl border-2 border-emerald-600 p-4">
+						<strong>邊框顏色</strong>
+						<p class="m-0">border-color: #059669;</p>
+					</div>
+				</div>
+				<pre data-enlighter-language="css"><code>.notice {
+  color: #1e3a8a;
+  background-color: #eff6ff;
+  border: 2px solid #93c5fd;
+}</code></pre>
+			</section>
+
+			<section aria-labelledby="color-formats">
+				<h2 id="color-formats">常見的顏色表示法</h2>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">格式</th>
+								<th scope="col">寫法與說明</th>
+								<th scope="col">範例</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">顏色名稱</th>
+								<td>使用 CSS 支援的英文具名顏色關鍵字，容易閱讀，但不適合精確控制色彩。</td>
+								<td><code>tomato</code>、<code>slateblue</code></td>
+							</tr>
+							<tr>
+								<th scope="row">十六進位</th>
+								<td>以 <code>#RRGGBB</code> 表示紅、綠、藍三色，每組為十六進位的 <code>00</code> 至 <code>FF</code>。簡寫 <code>#RGB</code> 僅適用於每組數字重複的情況。</td>
+								<td><code>#2563eb</code>、<code>#36c</code></td>
+							</tr>
+							<tr>
+								<th scope="row">RGB / RGBA</th>
+								<td>分別指定紅、綠、藍通道；現代語法可在斜線後設定 alpha 透明度。</td>
+								<td><code>rgb(37 99 235)</code><br><code>rgb(37 99 235 / 50%)</code></td>
+							</tr>
+							<tr>
+								<th scope="row">HSL / HSLA</th>
+								<td>以色相、飽和度與明度描述顏色，方便調整色系或明暗；透明度同樣可用斜線設定。</td>
+								<td><code>hsl(221 83% 53%)</code><br><code>hsl(221 83% 53% / 50%)</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="my-5 rounded-xl border border-blue-100 bg-blue-50 p-4">
+					<h3 class="m-0 mb-2 text-lg font-bold text-blue-900">補充：CSS 具名顏色</h3>
+					<p class="m-0">CSS 定義了 148 個具名顏色關鍵字（color keywords），主流現代瀏覽器皆支援。這是關鍵字的數量，不代表有 148 種彼此不同的色值；例如 <code>aqua</code> 與 <code>cyan</code> 都代表 <code>#00ffff</code>，<code>fuchsia</code> 與 <code>magenta</code> 都代表 <code>#ff00ff</code>。</p>
+					<p class="m-0 mt-2">CSS Color Module Level 4 納入了 <code>rebeccapurple</code>，以紀念網頁設計師 Eric Meyer 的女兒 Rebecca。更多名稱與色值可參考 <a href="https://www.w3.org/TR/css-color-4/#named-colors" target="_blank" rel="noopener noreferrer">W3C：CSS Color 4 — Named Colors</a>。</p>
+				</div>
+				<p>RGB 的色彩通道各自表示紅、綠、藍光的強度；HSL 中的色相以角度表示，飽和度與明度以百分比表示。新式空格語法可使用斜線分隔 alpha 值；舊式逗號語法如 <code>rgba(37, 99, 235, 0.5)</code> 仍可在既有教材或程式碼中看到。</p>
+				<pre data-enlighter-language="css"><code>.color-examples {
+  color: rebeccapurple;
+  background-color: #f0f9ff;
+  border-color: rgb(14 116 144);
+  box-shadow: 0 0 0 4px hsl(190 80% 45% / 20%);
+}</code></pre>
+			</section>
+
+			<section aria-labelledby="alpha-colors">
+				<h2 id="alpha-colors">透明度與 currentColor</h2>
+				<p>alpha 通道控制顏色本身的透明程度：<code>0</code> 或 <code>0%</code> 完全透明，<code>1</code> 或 <code>100%</code> 完全不透明。若要讓整個元素（包含文字）一起透明，才使用 <code>opacity</code>；它與只讓背景顏色透明的效果不同。</p>
+				<div class="my-5 grid gap-3 sm:grid-cols-3">
+					<div class="rounded-xl bg-blue-700 p-4 text-white">不透明背景</div>
+					<div class="rounded-xl p-4 text-white" style="background-color: rgb(29 78 216 / 65%)">半透明背景</div>
+					<div class="rounded-xl border-2 border-current p-4 text-emerald-700">currentColor 邊框</div>
+				</div>
+				<p><code>currentColor</code> 代表目前元素計算後的文字顏色，可讓圖示、邊框等裝飾跟著文字顏色變化。</p>
+				<pre data-enlighter-language="css"><code>.badge {
+  color: #166534;
+  border: 1px solid currentColor;
+  background-color: rgb(34 197 94 / 12%);
+}</code></pre>
+			</section>
+
+			<section aria-labelledby="gradients">
+				<h2 id="gradients">線性漸層與放射漸層</h2>
+				<p>漸層不是單一顏色值，而是由兩個以上的色標組成的背景影像。常見函式有 <code>linear-gradient()</code> 與 <code>radial-gradient()</code>，可指定方向、形狀與各色標的位置。</p>
+				<div class="my-5 grid gap-3 sm:grid-cols-2">
+					<div class="rounded-xl p-5 font-bold text-white" style="background-image: linear-gradient(110deg, #2563eb, #06b6d4)">線性漸層</div>
+					<div class="rounded-xl p-5 font-bold text-white" style="background-image: radial-gradient(circle at top left, #f97316, #7c3aed)">放射漸層</div>
+				</div>
+				<pre data-enlighter-language="css"><code>.banner {
+  background-image: linear-gradient(110deg, #2563eb, #06b6d4);
+}
+
+.spotlight {
+  background-image: radial-gradient(circle, #fef08a, #f97316);
+}</code></pre>
+				<p>若漸層上要放置文字，請確認前景與背景有足夠對比，避免文字難以閱讀。</p>
+			</section>
+
+			<section aria-labelledby="color-practice">
+				<h2 id="color-practice">範例：建立提示卡片</h2>
+				<p>以下規則將顏色集中用於文字、背景和邊框。調整主色時，可以一起更新整張卡片的視覺層次。</p>
+				<pre data-enlighter-language="css"><code>.tip {
+  color: #164e63;
+  background-color: #ecfeff;
+  border: 1px solid #a5f3fc;
+  border-left: 5px solid #0891b2;
+  padding: 1rem;
+  border-radius: 0.75rem;
+}</code></pre>
+				<div class="my-5 rounded-xl border border-cyan-200 border-l-[5px] border-l-cyan-600 bg-cyan-50 p-4 text-cyan-950">
+					<strong>顏色提示</strong>
+					<p class="m-0">顏色除了裝飾，也能協助使用者辨認提示、警告或操作狀態。</p>
+				</div>
+			</section>
+
+			<section aria-labelledby="color-accessibility">
+				<h2 id="color-accessibility">使用顏色時的注意事項</h2>
+				<ul>
+					<li>確保文字與背景有足夠的明暗對比，提升閱讀性。</li>
+					<li>不要只靠顏色傳達錯誤、成功等重要狀態，也可搭配文字、圖示或形狀。</li>
+					<li>色彩意義可能因文化、情境或個人視覺而不同，需以清楚的介面提示補充。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="color-references">
+				<h2 id="color-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/color_value" target="_blank" rel="noopener noreferrer">MDN：CSS 顏色值</a></li>
+					<li><a href="https://www.w3.org/TR/css-color-4/" target="_blank" rel="noopener noreferrer">W3C：CSS Color Module Level 4</a></li>
+					<li><a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener noreferrer">WebAIM：對比度檢查工具</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

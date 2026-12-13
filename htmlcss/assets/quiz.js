@@ -14,6 +14,13 @@ const answerKeys = {
 		{ value: "c", explanation: "href 指定連結資源的位置；rel 說明該資源與目前文件的關係。" },
 		{ value: "a", explanation: "CDN 透過分散節點傳送內容；連到外部主機本身不代表該主機是 CDN。" },
 	],
+	background: [
+		{ value: "b", explanation: "background-color 設定元素的背景顏色。" },
+		{ value: "b", explanation: "background-image 設定背景圖片，也可以設定漸層。" },
+		{ value: "c", explanation: "background-repeat 控制背景圖片是否以及如何重複。" },
+		{ value: "b", explanation: "background-position 調整背景圖片在背景區域中的位置。" },
+		{ value: "d", explanation: "no-repeat 讓背景圖片只顯示一次，不在水平或垂直方向平鋪。" },
+	],
 	introduction: [
 		{ value: "c", explanation: "HTML 是以標籤標示內容結構與語意的標記語言。" },
 		{ value: "c", explanation: "HTML 用來描述標題、段落和清單等網頁內容結構。" },

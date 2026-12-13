@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CSS 濾鏡效果｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第二部分</span>
+				<span class="rounded-full bg-amber-50 px-3 py-1 text-sm font-bold text-amber-800">CSS 延伸</span>
+				<span class="text-sm font-semibold text-slate-500">單元 14</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">CSS 濾鏡效果（filter）</h1>
+			<p class="text-lg md:text-xl"><code>filter</code> 能在畫面呈現時調整元素的色彩、明暗、模糊或陰影。本單元會介紹常用的濾鏡函式、組合方式，以及它和透明度、背景模糊的差異。</p>
+
+			<section aria-labelledby="filter-basics">
+				<h2 id="filter-basics">filter 的基本語法</h2>
+				<p><code>filter</code> 接受一個或多個濾鏡函式；沒有套用濾鏡時，預設值是 <code>none</code>。多個函式以空格分隔，會依照寫出的順序逐一套用，順序不同可能改變最後的影像效果。</p>
+				<pre data-enlighter-language="css"><code>.photo {
+  filter: grayscale(40%) contrast(1.1) brightness(1.05);
+}</code></pre>
+				<p>濾鏡會作用在元素的整體視覺結果，包含它的內容與子元素。例如對容器加上灰階，裡面的文字與圖示也會一起變成灰階。若只希望處理圖片，應把濾鏡設在圖片元素，而不是包住整段內容的父容器。</p>
+			</section>
+
+			<section aria-labelledby="filter-functions">
+				<h2 id="filter-functions">常見濾鏡函式</h2>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">函式</th>
+								<th scope="col">效果</th>
+								<th scope="col">範例與說明</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>blur(length)</code></th>
+								<td>模糊</td>
+								<td><code>blur(3px)</code> 使用長度表示模糊量；不可使用百分比，也不能設為負值。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>brightness(amount)</code></th>
+								<td>亮度</td>
+								<td><code>brightness(1)</code> 不變；小於 <code>1</code> 變暗，大於 <code>1</code> 變亮。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>contrast(amount)</code></th>
+								<td>對比度</td>
+								<td><code>contrast(1)</code> 不變；小於 <code>1</code> 降低對比，大於 <code>1</code> 提高對比。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>grayscale(amount)</code></th>
+								<td>灰階</td>
+								<td><code>grayscale(0)</code> 不變；<code>grayscale(100%)</code> 完全轉為灰階。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>hue-rotate(angle)</code></th>
+								<td>色相旋轉</td>
+								<td><code>hue-rotate(90deg)</code> 沿色環轉動色相；參數使用角度。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>invert(amount)</code></th>
+								<td>色彩反相</td>
+								<td><code>invert(100%)</code> 完全反轉色彩；<code>0</code> 或 <code>0%</code> 表示不變。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>opacity(amount)</code></th>
+								<td>透明度</td>
+								<td><code>opacity(50%)</code> 半透明；和 CSS <code>opacity</code> 屬性類似，但此處是濾鏡函式。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>saturate(amount)</code></th>
+								<td>飽和度</td>
+								<td><code>saturate(0)</code> 去除色彩；<code>saturate(1)</code> 不變；大於 <code>1</code> 增加飽和度。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>sepia(amount)</code></th>
+								<td>復古褐色</td>
+								<td><code>sepia(100%)</code> 呈現完整褐色調；<code>0</code> 表示不變。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>drop-shadow()</code></th>
+								<td>依可見輪廓加陰影</td>
+								<td><code>drop-shadow(2px 4px 5px #475569)</code>；不支援 <code>inset</code> 或 <code>spread</code>，和 <code>box-shadow</code> 不同。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p>多數色彩函式接受數值或百分比；例如 <code>brightness(1.2)</code> 和 <code>brightness(120%)</code> 都表示提高亮度。不同函式有各自的參數單位，請依函式使用數字、百分比、角度或長度。</p>
+			</section>
+
+			<section aria-labelledby="filter-examples">
+				<h2 id="filter-examples">比較濾鏡效果</h2>
+				<p>以下示範在色彩區塊上套用不同函式。實際圖片的視覺差異會依原圖的色彩、亮度與透明區域而不同。</p>
+				<div class="my-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+						<p class="m-0 mb-3 font-bold">原始色彩</p>
+						<div class="flex h-24 items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 via-fuchsia-500 to-amber-400 font-bold text-white">filter: none</div>
+					</div>
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+						<p class="m-0 mb-3 font-bold">完全灰階</p>
+						<div class="flex h-24 items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 via-fuchsia-500 to-amber-400 font-bold text-white"
+							style="filter: grayscale(100%);">grayscale(100%)</div>
+					</div>
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+						<p class="m-0 mb-3 font-bold">提高飽和度</p>
+						<div class="flex h-24 items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 via-fuchsia-500 to-amber-400 font-bold text-white"
+							style="filter: saturate(1.8);">saturate(1.8)</div>
+					</div>
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+						<p class="m-0 mb-3 font-bold">褐色調</p>
+						<div class="flex h-24 items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 via-fuchsia-500 to-amber-400 font-bold text-white"
+							style="filter: sepia(100%);">sepia(100%)</div>
+					</div>
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+						<p class="m-0 mb-3 font-bold">柔焦</p>
+						<div class="flex h-24 items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 via-fuchsia-500 to-amber-400 font-bold text-white"
+							style="filter: blur(2px);">blur(2px)</div>
+					</div>
+					<div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+						<p class="m-0 mb-3 font-bold">陰影輪廓</p>
+						<div class="flex h-24 items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 via-fuchsia-500 to-amber-400 font-bold text-white"
+							style="filter: drop-shadow(4px 5px 3px #64748b);">drop-shadow()</div>
+					</div>
+				</div>
+				<pre data-enlighter-language="css"><code>/* 可串接多個函式，依序套用 */
+.photo {
+  filter: brightness(1.05) contrast(1.1) saturate(1.2);
+}
+
+/* 移除所有濾鏡 */
+.photo {
+  filter: none;
+}</code></pre>
+			</section>
+
+			<section aria-labelledby="filter-vs-backdrop">
+				<h2 id="filter-vs-backdrop">filter、opacity 與 backdrop-filter</h2>
+				<ul>
+					<li><code>filter: opacity(50%)</code> 是濾鏡函式；<code>opacity: 0.5</code> 是獨立的 CSS 屬性，兩者都會讓元素及其子內容一起變透明。</li>
+					<li><code>filter</code> 處理元素本身及其子內容的整體呈現；<code>backdrop-filter</code> 則處理元素後方可見的畫面，通常搭配半透明背景才容易看出效果。</li>
+					<li>濾鏡是視覺效果，不會修改原始圖片檔案；若圖片有重要資訊，仍須提供合適的替代文字，不能只靠濾鏡傳達意義。</li>
+					<li>模糊、大範圍或大量濾鏡可能增加繪製負擔，應在目標裝置實際測試，並避免讓必要文字變得難以閱讀。</li>
+				</ul>
+				<pre data-enlighter-language="css"><code>/* 半透明面板可讓後方的畫面模糊 */
+.glass-panel {
+  background: rgb(255 255 255 / 75%);
+  backdrop-filter: blur(10px);
+}</code></pre>
+			</section>
+
+			<section aria-labelledby="filter-references">
+				<h2 id="filter-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/filter" target="_blank" rel="noopener noreferrer">MDN：filter</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/filter-function" target="_blank" rel="noopener noreferrer">MDN：filter 函式</a></li>
+					<li><a href="https://developer.mozilla.org/zh-TW/docs/Web/CSS/backdrop-filter" target="_blank" rel="noopener noreferrer">MDN：backdrop-filter</a></li>
+					<li><a href="https://codepen.io/stoumann/full/MWeNmyb" target="_blank" rel="noopener noreferrer">CSS Filter Editor：濾鏡互動預覽</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>

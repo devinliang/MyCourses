@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HTML 表單｜HTML &amp; CSS 教學課程</title>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-1G5J9GB9B4"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-1G5J9GB9B4');
+	</script>
+	<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen text-slate-900 leading-[1.9] antialiased">
+	<header id="header"
+		class="hero relative grid min-h-[260px] grid-cols-1 items-center gap-3 overflow-hidden px-5 py-9 text-white shadow-[0_12px_40px_rgba(30,55,125,0.16)] md:grid-cols-[0.8fr_1.2fr] md:gap-8 md:px-8 md:py-12 lg:px-[max(24px,calc((100vw-1120px)/2))]">
+		<div class="relative z-10 flex items-center justify-center p-5">
+			<img src="assets/images/web.svg" alt="HTML 與 CSS 教學課程圖示"
+				class="reveal mx-auto block h-[120px] w-[min(290px,85%)] drop-shadow-[0_16px_18px_rgba(12,31,85,0.24)] md:h-[170px]">
+		</div>
+		<div class="relative z-10 text-center md:text-left">
+			<p class="reveal m-0 mb-2.5 text-4xl font-bold leading-tight tracking-wide md:text-5xl">HTML &amp; CSS 教學課程</p>
+			<p class="reveal-delay m-0 text-base text-white/80 md:text-lg">教材編寫 — 文藻外語大學 數位內容應用與管理系 梁丁文</p>
+		</div>
+	</header>
+
+	<main class="lesson-layout mx-auto my-6 w-[calc(100%-24px)] max-w-[1120px] md:my-12 md:mb-[72px] md:w-[calc(100%-40px)]"
+		id="content">
+		<aside class="lesson-sidebar" aria-label="教材單元導覽">
+			<h2 class="lesson-sidebar-title">教材導覽</h2>
+			<button class="lesson-sidebar-toggle" type="button" aria-expanded="false" aria-controls="lesson-nav">
+				<span>教材導覽</span>
+				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<path d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+			<nav class="lesson-sidebar-nav" id="lesson-nav" aria-label="切換教材單元" hidden>
+				<!-- GENERATED:LESSON_LINKS:START -->
+				<section aria-labelledby="lesson-part-html-title">
+					<h3 id="lesson-part-html-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-slate-500">
+						<button class="lesson-part-toggle" type="button" data-part="html" aria-expanded="true" aria-controls="lesson-part-html-lessons">
+							第一部分・HTML
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-html-lessons">
+						<li><a href="u01_introduction.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 HTML</a></li>
+						<li><a href="u01_webconcept.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>網站與網頁</a></li>
+						<li><a href="u01_elementTagAtt.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>元素、標籤、屬性</a></li>
+						<li><a href="u01_filepathname.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>檔案命名與路徑</a></li>
+						<li><a href="u01_textTag.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>常用的文字標籤</a></li>
+						<li><a href="u01_list.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>列表項目</a></li>
+						<li><a href="u01_image.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>網頁影像</a></li>
+						<li><a href="u01_hyperlink.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>超連結</a></li>
+						<li><a href="u01-table.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>表格</a></li>
+						<li><a href="u01-spechar.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>網頁特殊字元</a></li>
+						<li><a href="u01-iframe.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>HTML 多媒體與 iframe</a></li>
+						<li><a href="u01-semantic.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>語意化 HTML 與無障礙</a></li>
+						<li><a href="u01-divspan.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>div 與 span</a></li>
+						<li><a href="u01-form.html" aria-current="page"><span class="lesson-sidebar-number" aria-hidden="true">14</span>HTML 表單</a></li>
+					</ol>
+				</section>
+				<section class="mt-4 border-t border-slate-200 pt-3" aria-labelledby="lesson-part-css-title">
+					<h3 id="lesson-part-css-title" class="mb-2 mt-1 px-2 text-sm font-bold tracking-wide text-blue-800">
+						<button class="lesson-part-toggle" type="button" data-part="css" aria-expanded="true" aria-controls="lesson-part-css-lessons">
+							第二部分・CSS
+							<svg class="lesson-part-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="m6 9 6 6 6-6"></path>
+							</svg>
+						</button>
+					</h3>
+					<ol id="lesson-part-css-lessons">
+						<li><a href="u02-cssintro.html"><span class="lesson-sidebar-number" aria-hidden="true">01</span>認識 CSS</a></li>
+						<li><a href="u02-inclusion.html"><span class="lesson-sidebar-number" aria-hidden="true">02</span>CSS 引用方式</a></li>
+						<li><a href="u02-syntax.html"><span class="lesson-sidebar-number" aria-hidden="true">03</span>CSS 語法與選擇器</a></li>
+						<li><a href="u02-selector.html"><span class="lesson-sidebar-number" aria-hidden="true">04</span>CSS 選擇器進階</a></li>
+						<li><a href="u02-pseudo.html"><span class="lesson-sidebar-number" aria-hidden="true">05</span>CSS 偽類與偽元素</a></li>
+						<li><a href="u02-textfont.html"><span class="lesson-sidebar-number" aria-hidden="true">06</span>CSS 文字、字型與版面</a></li>
+						<li><a href="u02-color.html"><span class="lesson-sidebar-number" aria-hidden="true">07</span>CSS 顏色</a></li>
+						<li><a href="u02-units.html"><span class="lesson-sidebar-number" aria-hidden="true">08</span>CSS 單位、變數與計算</a></li>
+						<li><a href="u02-idclass.html"><span class="lesson-sidebar-number" aria-hidden="true">09</span>HTML id 與 class</a></li>
+						<li><a href="u02-background.html"><span class="lesson-sidebar-number" aria-hidden="true">10</span>CSS 背景圖片</a></li>
+						<li><a href="u02-boxmodel.html"><span class="lesson-sidebar-number" aria-hidden="true">11</span>CSS 盒模型</a></li>
+						<li><a href="u02-transform.html"><span class="lesson-sidebar-number" aria-hidden="true">12</span>CSS 變形效果</a></li>
+						<li><a href="u02-transition.html"><span class="lesson-sidebar-number" aria-hidden="true">13</span>CSS 轉場效果</a></li>
+						<li><a href="u02-filter.html"><span class="lesson-sidebar-number" aria-hidden="true">14</span>CSS 濾鏡效果</a></li>
+						<li><a href="u02-animation.html"><span class="lesson-sidebar-number" aria-hidden="true">15</span>CSS 動畫</a></li>
+						<li><a href="u02-layout.html"><span class="lesson-sidebar-number" aria-hidden="true">16</span>CSS 版面配置與定位</a></li>
+						<li><a href="u02-flexbox.html"><span class="lesson-sidebar-number" aria-hidden="true">17</span>CSS Flexbox</a></li>
+						<li><a href="u02-grid.html"><span class="lesson-sidebar-number" aria-hidden="true">18</span>CSS Grid</a></li>
+						<li><a href="u02-rwd.html"><span class="lesson-sidebar-number" aria-hidden="true">19</span>響應式網頁設計（RWD）</a></li>
+						<li><a href="u02-mediaquery.html"><span class="lesson-sidebar-number" aria-hidden="true">20</span>CSS 媒體查詢</a></li>
+						<li><a href="u02-containerquery.html"><span class="lesson-sidebar-number" aria-hidden="true">21</span>CSS 容器查詢</a></li>
+						<li><a href="u02-capstone.html"><span class="lesson-sidebar-number" aria-hidden="true">22</span>HTML/CSS 整合實作</a></li>
+					</ol>
+				</section>
+				<!-- GENERATED:LESSON_LINKS:END -->
+			</nav>
+		</aside>
+
+		<article id="main" class="table-lesson rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_18px_55px_rgba(39,54,88,0.10)] md:rounded-3xl md:p-12 lg:p-16">
+			<div class="mb-7 flex flex-wrap items-center gap-2">
+				<span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-800">第一部分</span>
+				<span class="rounded-full bg-cyan-50 px-3 py-1 text-sm font-bold text-cyan-800">HTML 表單</span>
+				<span class="text-sm font-semibold text-slate-500">單元 14</span>
+			</div>
+			<h1 class="m-0 mb-5 border-b border-slate-200 pb-[18px] text-4xl font-bold leading-tight md:text-5xl">HTML 表單</h1>
+			<p class="text-lg md:text-xl">表單讓使用者輸入、選擇並提交資料，例如聯絡訊息、搜尋字詞或訂閱資訊。本單元從表單結構開始，逐步認識欄位、標籤、常用屬性與瀏覽器提供的基本驗證。</p>
+
+			<section aria-labelledby="form-structure">
+				<h2 id="form-structure">步驟一：認識表單結構</h2>
+				<p><code>&lt;form&gt;</code> 是表單容器，常搭配標籤、輸入控制項和提交按鈕。每個欄位通常需要明確的標籤，讓使用者知道要填什麼，也讓輔助科技能正確辨識欄位用途。</p>
+				<pre data-enlighter-language="html"><code>&lt;form action="/contact" method="post"&gt;
+  &lt;label for="email"&gt;電子郵件&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+  &lt;button type="submit"&gt;送出&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+				<ul>
+					<li><code>action</code> 指定接收表單資料的網址；實際處理通常需要伺服器端程式。</li>
+					<li><code>method</code> 指定提交方式，常見值為 <code>get</code> 和 <code>post</code>。</li>
+					<li><code>label</code> 的 <code>for</code> 要對應控制項唯一的 <code>id</code>；點標籤也能聚焦到該欄位。</li>
+					<li>控制項的 <code>name</code> 是提交資料時使用的欄位名稱；沒有 <code>name</code> 的欄位通常不會以該欄位名稱送出。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="form-input-types">
+				<h2 id="form-input-types">步驟二：選擇合適的輸入欄位</h2>
+				<p><code>&lt;input&gt;</code> 的 <code>type</code> 決定欄位種類及瀏覽器提供的操作方式。選擇合適類型有助於使用者輸入，也可能讓行動裝置顯示更適合的鍵盤。</p>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">type</th>
+								<th scope="col">用途</th>
+								<th scope="col">常搭配屬性</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>text</code></th>
+								<td>一般單行文字。</td>
+								<td><code>autocomplete</code>、<code>maxlength</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>email</code></th>
+								<td>電子郵件地址，瀏覽器可提供基本格式檢查。</td>
+								<td><code>required</code>、<code>autocomplete="email"</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>password</code></th>
+								<td>輸入密碼；畫面會遮蔽輸入字元，但不代表資料已加密。</td>
+								<td><code>autocomplete</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>number</code></th>
+								<td>數值輸入，可指定可接受的最小值、最大值與步進。</td>
+								<td><code>min</code>、<code>max</code>、<code>step</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>checkbox</code></th>
+								<td>可獨立勾選的選項；同一群組可以選多項。</td>
+								<td><code>checked</code>、<code>value</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>radio</code></th>
+								<td>同一組單選選項中選擇一項；同組欄位使用相同的 <code>name</code>。</td>
+								<td><code>name</code>、<code>value</code></td>
+							</tr>
+							<tr>
+								<th scope="row"><code>date</code></th>
+								<td>日期選擇；實際介面依瀏覽器和作業系統而不同。</td>
+								<td><code>min</code>、<code>max</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p>除了 <code>&lt;input&gt;</code>，也常用 <code>&lt;textarea&gt;</code> 輸入多行文字、<code>&lt;select&gt;</code> 搭配 <code>&lt;option&gt;</code> 建立下拉選單。</p>
+			</section>
+
+			<section aria-labelledby="form-groups">
+				<h2 id="form-groups">步驟三：使用選項群組與多行文字</h2>
+				<p>相關的單選或核取選項可用 <code>&lt;fieldset&gt;</code> 分組，並以 <code>&lt;legend&gt;</code> 提供群組名稱。這能讓使用者清楚知道一組選項共同回答什麼問題。</p>
+				<pre data-enlighter-language="html"><code>&lt;fieldset&gt;
+  &lt;legend&gt;偏好的聯絡方式&lt;/legend&gt;
+
+  &lt;label&gt;
+    &lt;input type="radio" name="contact" value="email" checked&gt;
+    電子郵件
+  &lt;/label&gt;
+  &lt;label&gt;
+    &lt;input type="radio" name="contact" value="phone"&gt;
+    電話
+  &lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;label for="message"&gt;留言&lt;/label&gt;
+&lt;textarea id="message" name="message" rows="4"&gt;&lt;/textarea&gt;</code></pre>
+				<p>同一組 <code>radio</code> 使用相同的 <code>name</code>，才能形成互斥選項；每個選項則需要不同的 <code>value</code>，以區分使用者選了哪一項。</p>
+			</section>
+
+			<section aria-labelledby="form-select">
+				<h2 id="form-select">步驟四：建立下拉選單與按鈕</h2>
+				<pre data-enlighter-language="html"><code>&lt;label for="topic"&gt;詢問主題&lt;/label&gt;
+&lt;select id="topic" name="topic" required&gt;
+  &lt;option value="" selected disabled&gt;請選擇主題&lt;/option&gt;
+  &lt;option value="course"&gt;課程資訊&lt;/option&gt;
+  &lt;option value="other"&gt;其他問題&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;button type="submit"&gt;送出表單&lt;/button&gt;
+&lt;button type="reset"&gt;清除欄位&lt;/button&gt;</code></pre>
+				<p><code>button</code> 放在表單中時，應明確指定 <code>type</code>。<code>submit</code> 送出表單；<code>reset</code> 將欄位恢復成初始值，使用前應確認這種操作對使用者有幫助。</p>
+			</section>
+
+			<section aria-labelledby="form-attributes">
+				<h2 id="form-attributes">步驟五：為欄位設定提示與限制</h2>
+				<div class="table-scroll">
+					<table class="lesson-table lesson-table--compact">
+						<thead>
+							<tr>
+								<th scope="col">屬性</th>
+								<th scope="col">用途</th>
+								<th scope="col">注意事項</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row"><code>required</code></th>
+								<td>表示欄位必填，瀏覽器會在送出時進行基本檢查。</td>
+								<td>應以文字或標記告知使用者欄位必填。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>placeholder</code></th>
+								<td>提供輸入格式或範例提示。</td>
+								<td>不能取代 <code>label</code>；輸入後提示可能消失。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>minlength</code> / <code>maxlength</code></th>
+								<td>限制文字長度範圍。</td>
+								<td>同時提供清楚的長度說明。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>min</code> / <code>max</code> / <code>step</code></th>
+								<td>限制數值或日期的範圍與間隔。</td>
+								<td>依欄位類型設定適用的值。</td>
+							</tr>
+							<tr>
+								<th scope="row"><code>autocomplete</code></th>
+								<td>提示瀏覽器欄位代表的資料類型。</td>
+								<td>例如 <code>name</code>、<code>email</code>、<code>postal-code</code>。</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<pre data-enlighter-language="html"><code>&lt;label for="email"&gt;電子郵件（必填）&lt;/label&gt;
+&lt;input
+  id="email"
+  name="email"
+  type="email"
+  autocomplete="email"
+  required
+  aria-describedby="email-help"&gt;
+&lt;p id="email-help"&gt;請輸入可收信的電子郵件地址。&lt;/p&gt;</code></pre>
+			</section>
+
+			<section aria-labelledby="form-submit">
+				<h2 id="form-submit">步驟六：理解資料如何送出</h2>
+				<ul>
+					<li><code>GET</code> 通常把欄位資料放在網址查詢字串，適合搜尋等非敏感、可分享的查詢。</li>
+					<li><code>POST</code> 會將資料放在 HTTP 請求本文中，常用於建立或更新資料；它本身不等於加密。</li>
+					<li>需要保護傳輸資料時，網站必須使用 HTTPS；密碼等敏感資料不應以 GET 傳送。</li>
+					<li>瀏覽器的原生驗證可改善使用體驗，但客戶端檢查可以被略過，伺服器仍必須自行驗證資料。</li>
+					<li>表單能否真正儲存或寄送資料，取決於 <code>action</code> 指向的服務是否存在；只有 HTML 不會自動建立後端。</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="form-practice">
+				<h2 id="form-practice">練習：建立一份活動報名表</h2>
+				<p>規劃姓名、電子郵件、場次選擇與備註欄位。為每個控制項提供標籤與唯一 id，讓相關選項使用 fieldset/legend 分組，並檢查必填提示、鍵盤操作和送出按鈕文字是否清楚。</p>
+				<div class="my-5 rounded-xl border border-amber-200 bg-amber-50 p-4">
+					<p class="m-0 font-semibold text-amber-950">安全提醒</p>
+					<p class="m-0 mt-2 text-sm text-amber-950">不要把客戶端表單驗證當成安全防護。正式網站需在伺服器端驗證輸入、限制權限，並妥善處理個人資料。</p>
+				</div>
+			</section>
+
+			<section aria-labelledby="form-references">
+				<h2 id="form-references">延伸閱讀</h2>
+				<ul>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms" target="_blank" rel="noopener noreferrer">MDN：Web 表單</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form" target="_blank" rel="noopener noreferrer">MDN：&lt;form&gt;</a></li>
+					<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input" target="_blank" rel="noopener noreferrer">MDN：&lt;input&gt;</a></li>
+					<li><a href="https://www.w3.org/WAI/tutorials/forms/" target="_blank" rel="noopener noreferrer">W3C WAI：表單教學</a></li>
+				</ul>
+			</section>
+		</article>
+	</main>
+
+	<footer id="footer" class="bg-slate-950 px-5 py-8 text-center text-sm text-slate-300">
+		<p class="m-0">Copyright &copy; 2027 Devin Liang. All rights reserved.</p>
+		<p class="m-1">Department of Digital Content Application &amp; Management, Wenzao Ursuline University of Languages</p>
+	</footer>
+
+	<script src="assets/lesson-nav.js"></script>
+</body>
+
+</html>
